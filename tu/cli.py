@@ -1,6 +1,7 @@
 """Command-line interface for tu."""
 
 import argparse
+import os
 import sys
 from typing import Optional
 
@@ -182,7 +183,26 @@ def rename_command_cli(args: argparse.Namespace) -> int:
 
 
 def run_command_cli(args: argparse.Namespace) -> int:
-    """Handle running a command."""
+    """Handle running a command (in the ``--subshell`` directory when given, as
+    ``(cd DIR && tu ...)`` would)."""
+    directory = getattr(args, "subshell", None)
+    if not directory:
+        return _run_command(args)
+    if not os.path.isdir(directory):
+        print_error(f"--subshell: no such directory: {directory}")
+        return 1
+    previous = os.getcwd()
+    os.chdir(directory)
+    try:
+        if getattr(args, "dry_run", False) or getattr(args, "verbose", False):
+            label = "[DRY RUN]" if getattr(args, "dry_run", False) else "[VERBOSE]"
+            print(f"{label}   Working directory: {os.getcwd()}")
+        return _run_command(args)
+    finally:
+        os.chdir(previous)
+
+
+def _run_command(args: argparse.Namespace) -> int:
     try:
         name = args.command
         cmd_args = args.args
@@ -390,7 +410,15 @@ def history_cli(args: argparse.Namespace) -> int:
 
 
 def create_parser() -> argparse.ArgumentParser:
-    """Create the argument parser for tu CLI."""
+    """Create the argument parser for tu CLI.
+
+    Everything after the command name is the command's own, passed on untouched
+    (``tu data:export --format json``).
+    """
+    return _build_parser(command_args_nargs=argparse.REMAINDER)
+
+
+def _build_parser(*, command_args_nargs) -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="tu",
         description="Terminal Utils - unified entry point for scripts and commands",
@@ -621,8 +649,8 @@ def create_parser() -> argparse.ArgumentParser:
 
     parser.add_argument(
         "args",
-        nargs="*",
-        help="Arguments to pass to the command"
+        nargs=command_args_nargs,
+        help="Arguments to pass to the command (everything after its name)"
     )
 
     # For --register, we need the target
@@ -646,6 +674,9 @@ def main(argv: Optional[list[str]] = None) -> int:
     """
     parser = create_parser()
     args = parser.parse_args(argv)
+    if args.register and args.args:
+        # Registering runs nothing: flags after the target are tu's own
+        args = _build_parser(command_args_nargs="*").parse_args(argv)
 
     # Handle different modes
     if args.list:

@@ -75,6 +75,8 @@ tu data:export --format json --output data.json
 tu mypackage.mymodule --arg value
 ```
 
+Everything after the command name goes to the command untouched; put `tu`'s own options (`--dry-run`, `--verbose`, `--subshell DIR`) before it.
+
 ### Manage commands
 
 ```bash
