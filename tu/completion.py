@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 from typing import Optional
 
-from .registry import list_commands
+from .registry import load_layered_registry
 
 
 def get_completion_candidates(partial: str) -> list[str]:
@@ -17,9 +17,8 @@ def get_completion_candidates(partial: str) -> list[str]:
     Returns:
         List of matching command names.
     """
-    commands = list_commands()
-    candidates = [cmd.name for cmd in commands if cmd.name.startswith(partial)]
-    return sorted(candidates)
+    names = load_layered_registry()  # project-local commands too, as listed
+    return sorted(name for name in names if name.startswith(partial))
 
 
 # All tu flags for completion

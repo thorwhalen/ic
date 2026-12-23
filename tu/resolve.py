@@ -1,11 +1,33 @@
 """Command name resolution for tu."""
 
 import difflib
+from pathlib import Path
 from typing import Optional
 
 from .exceptions import InvalidNameError, UnknownCommandError
 from .models import CommandType, RegisteredCommand
-from .registry import get_command, list_commands
+from . import registry as _registry
+from .registry import load_layered_registry
+
+
+def get_command(name: str, path: Optional[Path] = None) -> Optional[RegisteredCommand]:
+    """A command by name: from ``path`` when given, else project-local
+    (``.tu/registry.json``) over global, as ``tu --list`` shows them."""
+    if path is not None:
+        return _registry.get_command(name, path)
+    return load_layered_registry().get(name)
+
+
+def list_commands(
+    pattern: Optional[str] = None, path: Optional[Path] = None
+) -> list[RegisteredCommand]:
+    """Commands by name: from ``path`` when given, else project-local over global."""
+    if path is not None:
+        return _registry.list_commands(pattern, path)
+    commands = sorted(load_layered_registry().values(), key=lambda c: c.name)
+    if pattern is None:
+        return commands
+    return [c for c in commands if pattern.lower() in c.name.lower()]
 
 
 def is_dotted_name(name: str) -> bool:
@@ -133,14 +155,13 @@ def resolve_command(name: str) -> tuple[Optional[RegisteredCommand], bool]:
         If using dotted-name rule: (None, True)
         If not found: (None, False)
     """
-    # First, try to find in registry by name
+    # First, try to find in registry by name (project-local over global)
     command = get_command(name)
     if command is not None:
         return (command, False)
 
     # Try to find by alias
-    all_commands = list_commands()
-    for cmd in all_commands:
+    for cmd in list_commands():
         if name in cmd.aliases:
             return (cmd, False)
 
@@ -162,8 +183,7 @@ def suggest_commands(name: str, max_suggestions: int = 5) -> list[str]:
     Returns:
         List of suggested command names.
     """
-    all_commands = list_commands()
-    all_names = [cmd.name for cmd in all_commands]
+    all_names = [cmd.name for cmd in list_commands()]
 
     # Use difflib to find close matches
     suggestions = difflib.get_close_matches(
