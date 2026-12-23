@@ -2,11 +2,10 @@
 
 > Terminal Utils - unified entry point for scripts and commands
 
-
 ## Pages
 
-- [tu - Terminal Utils](index.html.md): &#42;&#42;Quick access to your favorite scripts and commands&#42;&#42;
-- [API reference](api.html.md): | &#96;tu&#96;   | tu - Terminal Utils: Quick access to your favorite scripts.   |
+- [tu - Terminal Utils](index.html.md): Quick access to your favorite scripts and commands
+- [API reference](api.html.md): | tu | tu - Terminal Utils: Quick access to your favorite scripts. |
 - [tu](_autosummary/tu.html.md): tu - Terminal Utils: Quick access to your favorite scripts.
 - [tu.api](_autosummary/tu.api.html.md): Python API for tu package.
 - [tu.cli](_autosummary/tu.cli.html.md): Command-line interface for tu.
@@ -21,7 +20,7 @@
 - [tu.repl](_autosummary/tu.repl.html.md): Interactive REPL mode for tu.
 - [tu.resolve](_autosummary/tu.resolve.html.md): Command name resolution for tu.
 - [tu.utils](_autosummary/tu.utils.html.md): Utility functions for tu.
-- [About this build](about-this-build.html.md): This documentation was built on &#42;&#42;2026-11-22 19:05 UTC&#42;&#42; from commit &lt;a href="https://github.com/tho...
+- [About this build](about-this-build.html.md): This documentation was built on 2026-12-23 16:18 UTC from commit a5afd74 on branch main, for tu 0.0....
 
 ## Optional
 

@@ -171,7 +171,7 @@
 <td><p>Handle the --rename command.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#tu.cli.run_command_cli" title="tu.cli.run_command_cli"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run_command_cli</span></code></a>(args)</p></td>
-<td><p>Handle running a command.</p></td>
+<td><p>Handle running a command (in the <code class="docutils literal notranslate"><span class="pre">--subshell</span></code> directory when given, as <code class="docutils literal notranslate"><span class="pre">(cd</span> <span class="pre">DIR</span> <span class="pre">&amp;&amp;</span> <span class="pre">tu</span> <span class="pre">...)</span></code> would).</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#tu.cli.show_command_cli" title="tu.cli.show_command_cli"><code class="xref py py-obj docutils literal notranslate"><span class="pre">show_command_cli</span></code></a>(args)</p></td>
 <td><p>Handle the --show command.</p></td>
@@ -221,6 +221,8 @@
 <dt class="sig sig-object py" id="tu.cli.create_parser">
 <span class="sig-prename descclassname"><span class="pre">tu.cli.</span></span><span class="sig-name descname"><span class="pre">create_parser</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/tu/cli.html#create_parser"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#tu.cli.create_parser" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#tu.cli.create_parser'">¶</a></dt>
 <dd><p>Create the argument parser for tu CLI.</p>
+<p>Everything after the command name is the command’s own, passed on untouched
+(<code class="docutils literal notranslate"><span class="pre">tu</span> <span class="pre">data:export</span> <span class="pre">--format</span> <span class="pre">json</span></code>).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/argparse.html#argparse.ArgumentParser" rel="nofollow noopener" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ArgumentParser</span></code><svg fill="currentColor" height="1em" stroke="none" viewbox="0 96 960 960" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M188 868q-11-11-11-28t11-28l436-436H400q-17 0-28.5-11.5T360 336q0-17 11.5-28.5T400 296h320q17 0 28.5 11.5T760 336v320q0 17-11.5 28.5T720 696q-17 0-28.5-11.5T680 656V432L244 868q-11 11-28 11t-28-11Z"></path></svg></a></span></p>
@@ -326,7 +328,8 @@
 <dl class="py function">
 <dt class="sig sig-object py" id="tu.cli.run_command_cli">
 <span class="sig-prename descclassname"><span class="pre">tu.cli.</span></span><span class="sig-name descname"><span class="pre">run_command_cli</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/tu/cli.html#run_command_cli"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#tu.cli.run_command_cli" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#tu.cli.run_command_cli'">¶</a></dt>
-<dd><p>Handle running a command.</p>
+<dd><p>Handle running a command (in the <code class="docutils literal notranslate"><span class="pre">--subshell</span></code> directory when given, as
+<code class="docutils literal notranslate"><span class="pre">(cd</span> <span class="pre">DIR</span> <span class="pre">&amp;&amp;</span> <span class="pre">tu</span> <span class="pre">...)</span></code> would).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" rel="nofollow noopener" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code><svg fill="currentColor" height="1em" stroke="none" viewbox="0 96 960 960" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M188 868q-11-11-11-28t11-28l436-436H400q-17 0-28.5-11.5T360 336q0-17 11.5-28.5T400 296h320q17 0 28.5 11.5T760 336v320q0 17-11.5 28.5T720 696q-17 0-28.5-11.5T680 656V432L244 868q-11 11-28 11t-28-11Z"></path></svg></a></span></p>

@@ -36,7 +36,7 @@ List all registered commands.
 * **Returns:**
   List of RegisteredCommand objects.
 
-### tu.api.register_command(target, , name=None, type=None, description=None, tags=None, aliases=None, depends_on=None, env=None, timeout=None, allow_dot_name=False)
+### tu.api.register_command(target, `*`, name=None, type=None, description=None, tags=None, aliases=None, depends_on=None, env=None, timeout=None, allow_dot_name=False)
 
 Register a new command.
 
@@ -73,7 +73,7 @@ Rename a command.
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
-### tu.api.run(name, args=None, , capture_output=False, dry_run=False, verbose=False, timeout_override=None, log_output=False, log_dir=None, track_history=True)
+### tu.api.run(name, args=None, `*`, capture_output=False, dry_run=False, verbose=False, timeout_override=None, log_output=False, log_dir=None, track_history=True)
 
 Run a command.
 

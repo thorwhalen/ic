@@ -4,25 +4,25 @@ Command-line interface for tu.
 
 ### Functions
 
-| [`complete_cli`](#tu.cli.complete_cli)(args)           | Handle the --complete command (for shell completion).       |
-|-------------------------------------------------------------------------------|-------------------------------------------------------------|
-| [`complete_flags_cli`](#tu.cli.complete_flags_cli)(args)     | Handle the --complete-flags command (for shell completion). |
-| [`completion_script_cli`](#tu.cli.completion_script_cli)(args)  | Handle the --completion-script command.                     |
-| [`create_parser`](#tu.cli.create_parser)()              | Create the argument parser for tu CLI.                      |
-| [`export_registry_cli`](#tu.cli.export_registry_cli)(args)    | Handle the --export command.                                |
-| [`history_cli`](#tu.cli.history_cli)(args)            | Handle the --history command.                               |
-| [`import_registry_cli`](#tu.cli.import_registry_cli)(args)    | Handle the --import command.                                |
-| [`install_completion_cli`](#tu.cli.install_completion_cli)(args) | Handle the --install-completion command.                    |
-| [`list_commands_cli`](#tu.cli.list_commands_cli)(args)      | Handle the --list command.                                  |
-| [`main`](#tu.cli.main)([argv])                 | Main entry point for tu CLI.                                |
-| [`print_error`](#tu.cli.print_error)(message)         | Print an error message to stderr.                           |
-| [`register_command_cli`](#tu.cli.register_command_cli)(args)   | Handle the --register command.                              |
-| [`rename_command_cli`](#tu.cli.rename_command_cli)(args)     | Handle the --rename command.                                |
-| [`run_command_cli`](#tu.cli.run_command_cli)(args)        | Handle running a command.                                   |
-| [`show_command_cli`](#tu.cli.show_command_cli)(args)       | Handle the --show command.                                  |
-| [`stats_cli`](#tu.cli.stats_cli)(args)              | Handle the --stats command.                                 |
-| [`unregister_command_cli`](#tu.cli.unregister_command_cli)(args) | Handle the --unregister command.                            |
-| [`validate_cli`](#tu.cli.validate_cli)(args)           | Handle the --validate command.                              |
+| [`complete_cli`](#tu.cli.complete_cli)(args)           | Handle the --complete command (for shell completion).                                               |
+|-------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|
+| [`complete_flags_cli`](#tu.cli.complete_flags_cli)(args)     | Handle the --complete-flags command (for shell completion).                                         |
+| [`completion_script_cli`](#tu.cli.completion_script_cli)(args)  | Handle the --completion-script command.                                                             |
+| [`create_parser`](#tu.cli.create_parser)()              | Create the argument parser for tu CLI.                                                              |
+| [`export_registry_cli`](#tu.cli.export_registry_cli)(args)    | Handle the --export command.                                                                        |
+| [`history_cli`](#tu.cli.history_cli)(args)            | Handle the --history command.                                                                       |
+| [`import_registry_cli`](#tu.cli.import_registry_cli)(args)    | Handle the --import command.                                                                        |
+| [`install_completion_cli`](#tu.cli.install_completion_cli)(args) | Handle the --install-completion command.                                                            |
+| [`list_commands_cli`](#tu.cli.list_commands_cli)(args)      | Handle the --list command.                                                                          |
+| [`main`](#tu.cli.main)([argv])                 | Main entry point for tu CLI.                                                                        |
+| [`print_error`](#tu.cli.print_error)(message)         | Print an error message to stderr.                                                                   |
+| [`register_command_cli`](#tu.cli.register_command_cli)(args)   | Handle the --register command.                                                                      |
+| [`rename_command_cli`](#tu.cli.rename_command_cli)(args)     | Handle the --rename command.                                                                        |
+| [`run_command_cli`](#tu.cli.run_command_cli)(args)        | Handle running a command (in the `--subshell` directory when given, as `(cd DIR && tu ...)` would). |
+| [`show_command_cli`](#tu.cli.show_command_cli)(args)       | Handle the --show command.                                                                          |
+| [`stats_cli`](#tu.cli.stats_cli)(args)              | Handle the --stats command.                                                                         |
+| [`unregister_command_cli`](#tu.cli.unregister_command_cli)(args) | Handle the --unregister command.                                                                    |
+| [`validate_cli`](#tu.cli.validate_cli)(args)           | Handle the --validate command.                                                                      |
 
 ### tu.cli.complete_cli(args)
 
@@ -48,6 +48,9 @@ Handle the –completion-script command.
 ### tu.cli.create_parser()
 
 Create the argument parser for tu CLI.
+
+Everything after the command name is the command’s own, passed on untouched
+(`tu data:export --format json`).
 
 * **Return type:**
   [`ArgumentParser`](https://docs.python.org/3/library/argparse.html#argparse.ArgumentParser)
@@ -121,7 +124,8 @@ Handle the –rename command.
 
 ### tu.cli.run_command_cli(args)
 
-Handle running a command.
+Handle running a command (in the `--subshell` directory when given, as
+`(cd DIR && tu ...)` would).
 
 * **Return type:**
   [`int`](https://docs.python.org/3/builtins/functions.html#int)

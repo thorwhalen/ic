@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "built_at": "2026-11-22T19:05:13Z",
+  "built_at": "2026-12-23T16:18:24Z",
   "package": {
     "name": "tu",
     "version": "0.0.1",
@@ -9,28 +9,28 @@
   },
   "git": {
     "available": true,
-    "commit": "8a0c1613e4ce1cbc3bd84c11cb13fc095385f04b",
-    "short_commit": "8a0c161",
+    "commit": "a5afd74af4f09e5b9e7af8515ad001bfd30547b7",
+    "short_commit": "a5afd74",
     "branch": "main",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/thorwhalen/tu",
-    "commit_url": "https://github.com/thorwhalen/tu/commit/8a0c1613e4ce1cbc3bd84c11cb13fc095385f04b",
+    "commit_url": "https://github.com/thorwhalen/tu/commit/a5afd74af4f09e5b9e7af8515ad001bfd30547b7",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "thorwhalen/tu",
-    "sha": "8a0c1613e4ce1cbc3bd84c11cb13fc095385f04b",
+    "sha": "a5afd74af4f09e5b9e7af8515ad001bfd30547b7",
     "sha_in_history": true,
     "ref": "refs/heads/main",
     "ref_name": "main",
-    "run_id": "45058579016",
-    "run_url": "https://github.com/thorwhalen/tu/actions/runs/45058579016",
+    "run_id": "51379434800",
+    "run_url": "https://github.com/thorwhalen/tu/actions/runs/51379434800",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.23",
+    "epythet": "0.2.28",
     "sphinx": "9.1.1",
     "docutils": "0.22.4",
     "python": "3.12.16"
@@ -60,16 +60,16 @@
   },
   "pypi": {
     "checked": true,
-    "latest": "0.0.5",
+    "latest": "0.0.6",
     "relation": "behind",
     "error": null
   },
-  "reproduce": "git clone https://github.com/thorwhalen/tu && cd tu\ngit checkout 8a0c1613e4ce1cbc3bd84c11cb13fc095385f04b\npip install \"epythet==0.2.23\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/thorwhalen/tu && cd tu\ngit checkout a5afd74af4f09e5b9e7af8515ad001bfd30547b7\npip install \"epythet==0.2.28\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
     "aligned": false,
     "notes": [
-      "The documented version (0.0.1) is behind the latest release on PyPI (0.0.5): `pip install tu` gives newer code than these docs describe."
+      "The documented version (0.0.1) is behind the latest release on PyPI (0.0.6): `pip install tu` gives newer code than these docs describe."
     ]
   }
 }

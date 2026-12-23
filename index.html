@@ -115,7 +115,7 @@
 <div id="content" role="main">
 
 <section id="tu-terminal-utils">
-<span id="tu---terminal-utils"></span><h1>tu - Terminal Utils<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#tu-terminal-utils">¶</a></h1>
+<h1>tu - Terminal Utils<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#tu-terminal-utils">¶</a></h1>
 <p><strong>Quick access to your favorite scripts and commands</strong></p>
 <p><code class="docutils literal notranslate"><span class="pre">tu</span></code> provides a unified entry point for running scripts and commands under a single, hierarchical namespace. Stop remembering dozens of script locations and complex command patterns - register them once with <code class="docutils literal notranslate"><span class="pre">tu</span></code> and invoke them easily.</p>
 <section id="features">
@@ -187,6 +187,7 @@
 </span><span id="line-8">tu<span class="w"> </span>mypackage.mymodule<span class="w"> </span>--arg<span class="w"> </span>value
 </span></code></pre></div>
 </div>
+<p>Everything after the command name goes to the command untouched; put <code class="docutils literal notranslate"><span class="pre">tu</span></code>’s own options (<code class="docutils literal notranslate"><span class="pre">--dry-run</span></code>, <code class="docutils literal notranslate"><span class="pre">--verbose</span></code>, <code class="docutils literal notranslate"><span class="pre">--subshell</span> <span class="pre">DIR</span></code>) before it.</p>
 </section>
 <section id="manage-commands">
 <h3>Manage commands<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#manage-commands" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#manage-commands'">¶</a></h3>
@@ -310,7 +311,7 @@ where arguments are inserted:</p>
 <section id="global-options">
 <h2>Global Options<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#global-options" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#global-options'">¶</a></h2>
 <section id="subshell">
-<span id="--subshell"></span><h3>–subshell<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#subshell" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#subshell'">¶</a></h3>
+<h3>–subshell<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#subshell" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#subshell'">¶</a></h3>
 <p>Run a command in a specific directory:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><code><span id="line-1">tu<span class="w"> </span>--subshell<span class="w"> </span>/path/to/project<span class="w"> </span>build
 </span></code></pre></div>
@@ -526,7 +527,7 @@ prefer to install it manually.</p>
 
 </section>
 </section>
-<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-11-22 19:05 UTC from <a href="https://github.com/thorwhalen/tu/commit/8a0c1613e4ce1cbc3bd84c11cb13fc095385f04b">8a0c161</a> (main) · tu 0.0.1 · <a href="about-this-build.html">about this build</a></p>
+<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-23 16:18 UTC from <a href="https://github.com/thorwhalen/tu/commit/a5afd74af4f09e5b9e7af8515ad001bfd30547b7">a5afd74</a> (main) · tu 0.0.1 · <a href="about-this-build.html">about this build</a></p>
 </div></div><aside class="hidden text-sm xl:block" id="right-sidebar">
 <div class="sticky top-16 -mt-10 max-h-[calc(100vh-5rem)] h-full overflow-y-auto pt-6 space-y-2"><p class="font-medium">On this page</p>
 <ul>

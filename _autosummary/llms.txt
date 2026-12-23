@@ -2,7 +2,6 @@
 
 > Terminal Utils - unified entry point for scripts and commands
 
-
 ## Pages in this subsection
 
 - [tu](tu.html.md): tu - Terminal Utils: Quick access to your favorite scripts.
