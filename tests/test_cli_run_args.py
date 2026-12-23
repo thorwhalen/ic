@@ -2,6 +2,7 @@
 runs it in the given directory."""
 
 import os
+import sys
 
 from tu.cli import main
 
@@ -37,10 +38,11 @@ def test_register_flags_after_the_target_still_register(temp_registry, monkeypat
 
 def test_subshell_runs_the_command_in_the_directory(temp_registry, monkeypatch, capfd, tmp_path):
     _registry(monkeypatch, temp_registry)
-    main(["--register", "--name", "here", "--type", "shell", "pwd"])
+    print_cwd = f'"{sys.executable}" -c "import os; print(os.getcwd())"'
+    main(["--register", "--name", "here", "--type", "shell", print_cwd])
     before = os.getcwd()
     assert main(["--subshell", str(tmp_path), "here"]) == 0
-    assert capfd.readouterr().out.strip().endswith(str(tmp_path))
+    assert os.path.samefile(capfd.readouterr().out.strip().splitlines()[-1], tmp_path)
     assert os.getcwd() == before
 
 
