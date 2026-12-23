@@ -11,7 +11,7 @@ from .exceptions import InvalidNameError, NameCollisionError, TuError, UnknownCo
 from .execute import execute_plan
 from .models import ExecutionPlan
 from .options import apply_global_options
-from .registry import get_command, get_registry_path
+from .registry import get_command, get_registry_path, load_layered_registry
 from .resolve import is_dotted_name, resolve_command, suggest_commands
 from .utils import (
     export_registry,
@@ -72,7 +72,7 @@ def list_commands_cli(args: argparse.Namespace) -> int:
 def show_command_cli(args: argparse.Namespace) -> int:
     """Handle the --show command."""
     try:
-        cmd = get_command(args.name)
+        cmd = load_layered_registry().get(args.name)  # project-local too, as listed
         if cmd is None:
             print_error(f"Command '{args.name}' not found.")
             return 1
