@@ -1,4 +1,4 @@
-> built 2026-12-23 16:18 UTC from a5afd74 (main) · tu 0.0.1. Details: build_info.json
+> built 2026-12-23 16:34 UTC from 591fc6f (main) · tu 0.0.1. Details: build_info.json
 
 # index.html.md
 
@@ -2095,13 +2095,23 @@ Command name resolution for tu.
 
 ### Functions
 
-| [`infer_command_type`](_autosummary/tu.resolve.html.md#tu.resolve.infer_command_type)(target)                | Infer command type from target string.          |
-|--------------------------------------------------------------------------------------------|-------------------------------------------------|
-| [`infer_default_name`](_autosummary/tu.resolve.html.md#tu.resolve.infer_default_name)(target, command_type)  | Infer a default command name from the target.   |
-| [`is_dotted_name`](_autosummary/tu.resolve.html.md#tu.resolve.is_dotted_name)(name)                      | Check if a name is a dotted Python module name. |
-| [`resolve_command`](_autosummary/tu.resolve.html.md#tu.resolve.resolve_command)(name)                     | Resolve a command name to a RegisteredCommand.  |
-| [`suggest_commands`](_autosummary/tu.resolve.html.md#tu.resolve.suggest_commands)(name[, max_suggestions]) | Suggest similar command names.                  |
-| [`validate_name`](_autosummary/tu.resolve.html.md#tu.resolve.validate_name)(name)                       | Validate a command name.                        |
+| [`get_command`](_autosummary/tu.resolve.html.md#tu.resolve.get_command)(name[, path])                 | A command by name: from `path` when given, else project-local (`.tu/registry.json`) over global, as `tu --list` shows them.   |
+|--------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------|
+| [`infer_command_type`](_autosummary/tu.resolve.html.md#tu.resolve.infer_command_type)(target)                | Infer command type from target string.                                                                                        |
+| [`infer_default_name`](_autosummary/tu.resolve.html.md#tu.resolve.infer_default_name)(target, command_type)  | Infer a default command name from the target.                                                                                 |
+| [`is_dotted_name`](_autosummary/tu.resolve.html.md#tu.resolve.is_dotted_name)(name)                      | Check if a name is a dotted Python module name.                                                                               |
+| [`list_commands`](_autosummary/tu.resolve.html.md#tu.resolve.list_commands)([pattern, path])            | Commands by name: from `path` when given, else project-local over global.                                                     |
+| [`resolve_command`](_autosummary/tu.resolve.html.md#tu.resolve.resolve_command)(name)                     | Resolve a command name to a RegisteredCommand.                                                                                |
+| [`suggest_commands`](_autosummary/tu.resolve.html.md#tu.resolve.suggest_commands)(name[, max_suggestions]) | Suggest similar command names.                                                                                                |
+| [`validate_name`](_autosummary/tu.resolve.html.md#tu.resolve.validate_name)(name)                       | Validate a command name.                                                                                                      |
+
+### tu.resolve.get_command(name, path=None)
+
+A command by name: from `path` when given, else project-local
+(`.tu/registry.json`) over global, as `tu --list` shows them.
+
+* **Return type:**
+  [`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`RegisteredCommand`](_autosummary/tu.models.html.md#tu.models.RegisteredCommand)]
 
 ### tu.resolve.infer_command_type(target)
 
@@ -2136,6 +2146,13 @@ Check if a name is a dotted Python module name.
   [`bool`](https://docs.python.org/3/builtins/functions.html#bool)
 * **Returns:**
   True if the name contains a dot (potential Python module).
+
+### tu.resolve.list_commands(pattern=None, path=None)
+
+Commands by name: from `path` when given, else project-local over global.
+
+* **Return type:**
+  [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`RegisteredCommand`](_autosummary/tu.models.html.md#tu.models.RegisteredCommand)]
 
 ### tu.resolve.resolve_command(name)
 
@@ -2253,18 +2270,18 @@ Validate that a command’s target exists and is executable.
 
 # About this build
 
-This documentation was built on **2026-12-23 16:18 UTC** from commit a5afd74 on branch main, for **tu 0.0.1** (from pyproject.toml).
+This documentation was built on **2026-12-23 16:34 UTC** from commit 591fc6f on branch main, for **tu 0.0.1** (from pyproject.toml).
 
 #### WARNING
 The documentation and the package may be misaligned:
 
-- The documented version (0.0.1) is behind the latest release on PyPI (0.0.6): `pip install tu` gives newer code than these docs describe.
+- The documented version (0.0.1) is behind the latest release on PyPI (0.0.7): `pip install tu` gives newer code than these docs describe.
 
 ## Source
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | a5afd74af4f09e5b9e7af8515ad001bfd30547b7 |
+| Commit              | 591fc6f5c6e4e1250dc9b5118fa5e8342cf33278 |
 | Branch              | main                                     |
 | Tags at this commit | none                                     |
 | Working tree        | clean                                    |
@@ -2275,9 +2292,9 @@ The documentation and the package may be misaligned:
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | thorwhalen/tu                                                                 |
-| Run          | 51379434800                                                                   |
+| Run          | 51382836378                                                                   |
 | Ref          | refs/heads/main                                                               |
-| Event commit | a5afd74af4f09e5b9e7af8515ad001bfd30547b7 (in the history of the built commit) |
+| Event commit | 591fc6f5c6e4e1250dc9b5118fa5e8342cf33278 (in the history of the built commit) |
 
 ## Tools
 
@@ -2302,13 +2319,13 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: 0.0.6, newer than the documented version (0.0.1).
+Latest release: 0.0.7, newer than the documented version (0.0.1).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/thorwhalen/tu && cd tu
-git checkout a5afd74af4f09e5b9e7af8515ad001bfd30547b7
+git checkout 591fc6f5c6e4e1250dc9b5118fa5e8342cf33278
 pip install "epythet==0.2.28"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```

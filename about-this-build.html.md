@@ -1,17 +1,17 @@
 # About this build
 
-This documentation was built on **2026-12-23 16:18 UTC** from commit a5afd74 on branch main, for **tu 0.0.1** (from pyproject.toml).
+This documentation was built on **2026-12-23 16:34 UTC** from commit 591fc6f on branch main, for **tu 0.0.1** (from pyproject.toml).
 
 #### WARNING
 The documentation and the package may be misaligned:
 
-- The documented version (0.0.1) is behind the latest release on PyPI (0.0.6): `pip install tu` gives newer code than these docs describe.
+- The documented version (0.0.1) is behind the latest release on PyPI (0.0.7): `pip install tu` gives newer code than these docs describe.
 
 ## Source
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | a5afd74af4f09e5b9e7af8515ad001bfd30547b7 |
+| Commit              | 591fc6f5c6e4e1250dc9b5118fa5e8342cf33278 |
 | Branch              | main                                     |
 | Tags at this commit | none                                     |
 | Working tree        | clean                                    |
@@ -22,9 +22,9 @@ The documentation and the package may be misaligned:
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | thorwhalen/tu                                                                 |
-| Run          | 51379434800                                                                   |
+| Run          | 51382836378                                                                   |
 | Ref          | refs/heads/main                                                               |
-| Event commit | a5afd74af4f09e5b9e7af8515ad001bfd30547b7 (in the history of the built commit) |
+| Event commit | 591fc6f5c6e4e1250dc9b5118fa5e8342cf33278 (in the history of the built commit) |
 
 ## Tools
 
@@ -49,13 +49,13 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: 0.0.6, newer than the documented version (0.0.1).
+Latest release: 0.0.7, newer than the documented version (0.0.1).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/thorwhalen/tu && cd tu
-git checkout a5afd74af4f09e5b9e7af8515ad001bfd30547b7
+git checkout 591fc6f5c6e4e1250dc9b5118fa5e8342cf33278
 pip install "epythet==0.2.28"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```

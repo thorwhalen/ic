@@ -4,13 +4,23 @@ Command name resolution for tu.
 
 ### Functions
 
-| [`infer_command_type`](#tu.resolve.infer_command_type)(target)                | Infer command type from target string.          |
-|--------------------------------------------------------------------------------------------|-------------------------------------------------|
-| [`infer_default_name`](#tu.resolve.infer_default_name)(target, command_type)  | Infer a default command name from the target.   |
-| [`is_dotted_name`](#tu.resolve.is_dotted_name)(name)                      | Check if a name is a dotted Python module name. |
-| [`resolve_command`](#tu.resolve.resolve_command)(name)                     | Resolve a command name to a RegisteredCommand.  |
-| [`suggest_commands`](#tu.resolve.suggest_commands)(name[, max_suggestions]) | Suggest similar command names.                  |
-| [`validate_name`](#tu.resolve.validate_name)(name)                       | Validate a command name.                        |
+| [`get_command`](#tu.resolve.get_command)(name[, path])                 | A command by name: from `path` when given, else project-local (`.tu/registry.json`) over global, as `tu --list` shows them.   |
+|--------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------|
+| [`infer_command_type`](#tu.resolve.infer_command_type)(target)                | Infer command type from target string.                                                                                        |
+| [`infer_default_name`](#tu.resolve.infer_default_name)(target, command_type)  | Infer a default command name from the target.                                                                                 |
+| [`is_dotted_name`](#tu.resolve.is_dotted_name)(name)                      | Check if a name is a dotted Python module name.                                                                               |
+| [`list_commands`](#tu.resolve.list_commands)([pattern, path])            | Commands by name: from `path` when given, else project-local over global.                                                     |
+| [`resolve_command`](#tu.resolve.resolve_command)(name)                     | Resolve a command name to a RegisteredCommand.                                                                                |
+| [`suggest_commands`](#tu.resolve.suggest_commands)(name[, max_suggestions]) | Suggest similar command names.                                                                                                |
+| [`validate_name`](#tu.resolve.validate_name)(name)                       | Validate a command name.                                                                                                      |
+
+### tu.resolve.get_command(name, path=None)
+
+A command by name: from `path` when given, else project-local
+(`.tu/registry.json`) over global, as `tu --list` shows them.
+
+* **Return type:**
+  [`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`RegisteredCommand`](tu.models.html.md#tu.models.RegisteredCommand)]
 
 ### tu.resolve.infer_command_type(target)
 
@@ -45,6 +55,13 @@ Check if a name is a dotted Python module name.
   [`bool`](https://docs.python.org/3/builtins/functions.html#bool)
 * **Returns:**
   True if the name contains a dot (potential Python module).
+
+### tu.resolve.list_commands(pattern=None, path=None)
+
+Commands by name: from `path` when given, else project-local over global.
+
+* **Return type:**
+  [`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`RegisteredCommand`](tu.models.html.md#tu.models.RegisteredCommand)]
 
 ### tu.resolve.resolve_command(name)
 

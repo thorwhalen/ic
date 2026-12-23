@@ -8,9 +8,11 @@ tu.resolve
 
    .. autosummary::
    
+      get_command
       infer_command_type
       infer_default_name
       is_dotted_name
+      list_commands
       resolve_command
       suggest_commands
       validate_name

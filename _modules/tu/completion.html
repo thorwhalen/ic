@@ -180,7 +180,7 @@
 </span><span id="line-5"><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 </span><span id="line-6"><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span>
 </span><span id="line-7">
-</span><span id="line-8"><span class="kn">from</span><span class="w"> </span><span class="nn">.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">list_commands</span>
+</span><span id="line-8"><span class="kn">from</span><span class="w"> </span><span class="nn">.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_layered_registry</span>
 </span><span id="line-9">
 </span><span id="line-10">
 <div class="viewcode-block" id="get_completion_candidates">
@@ -194,400 +194,399 @@
 </span><span id="line-17"><span class="sd">    Returns:</span>
 </span><span id="line-18"><span class="sd">        List of matching command names.</span>
 </span><span id="line-19"><span class="sd">    """</span>
-</span><span id="line-20">    <span class="n">commands</span> <span class="o">=</span> <span class="n">list_commands</span><span class="p">()</span>
-</span><span id="line-21">    <span class="n">candidates</span> <span class="o">=</span> <span class="p">[</span><span class="n">cmd</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">cmd</span> <span class="ow">in</span> <span class="n">commands</span> <span class="k">if</span> <span class="n">cmd</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">partial</span><span class="p">)]</span>
-</span><span id="line-22">    <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">candidates</span><span class="p">)</span></div>
+</span><span id="line-20">    <span class="n">names</span> <span class="o">=</span> <span class="n">load_layered_registry</span><span class="p">()</span>  <span class="c1"># project-local commands too, as listed</span>
+</span><span id="line-21">    <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span> <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">partial</span><span class="p">))</span></div>
 
+</span><span id="line-22">
 </span><span id="line-23">
-</span><span id="line-24">
-</span><span id="line-25"><span class="c1"># All tu flags for completion</span>
-</span><span id="line-26"><span class="n">TU_FLAGS</span> <span class="o">=</span> <span class="p">[</span>
-</span><span id="line-27">    <span class="s2">"--help"</span><span class="p">,</span>
-</span><span id="line-28">    <span class="s2">"--list"</span><span class="p">,</span>
-</span><span id="line-29">    <span class="s2">"--filter"</span><span class="p">,</span>
-</span><span id="line-30">    <span class="s2">"--show"</span><span class="p">,</span>
-</span><span id="line-31">    <span class="s2">"--register"</span><span class="p">,</span>
-</span><span id="line-32">    <span class="s2">"--unregister"</span><span class="p">,</span>
-</span><span id="line-33">    <span class="s2">"--rename"</span><span class="p">,</span>
-</span><span id="line-34">    <span class="s2">"--name"</span><span class="p">,</span>
-</span><span id="line-35">    <span class="s2">"--type"</span><span class="p">,</span>
-</span><span id="line-36">    <span class="s2">"--description"</span><span class="p">,</span>
-</span><span id="line-37">    <span class="s2">"--tags"</span><span class="p">,</span>
-</span><span id="line-38">    <span class="s2">"--force-dot-name"</span><span class="p">,</span>
-</span><span id="line-39">    <span class="s2">"--aliases"</span><span class="p">,</span>
-</span><span id="line-40">    <span class="s2">"--depends-on"</span><span class="p">,</span>
-</span><span id="line-41">    <span class="s2">"--env"</span><span class="p">,</span>
-</span><span id="line-42">    <span class="s2">"--timeout"</span><span class="p">,</span>
-</span><span id="line-43">    <span class="s2">"--subshell"</span><span class="p">,</span>
-</span><span id="line-44">    <span class="s2">"--dry-run"</span><span class="p">,</span>
-</span><span id="line-45">    <span class="s2">"--verbose"</span><span class="p">,</span>
-</span><span id="line-46">    <span class="s2">"--timeout-override"</span><span class="p">,</span>
-</span><span id="line-47">    <span class="s2">"--log"</span><span class="p">,</span>
-</span><span id="line-48">    <span class="s2">"--complete"</span><span class="p">,</span>
-</span><span id="line-49">    <span class="s2">"--completion-script"</span><span class="p">,</span>
-</span><span id="line-50">    <span class="s2">"--install-completion"</span><span class="p">,</span>
-</span><span id="line-51">    <span class="s2">"--export"</span><span class="p">,</span>
-</span><span id="line-52">    <span class="s2">"--import"</span><span class="p">,</span>
-</span><span id="line-53">    <span class="s2">"--merge"</span><span class="p">,</span>
-</span><span id="line-54">    <span class="s2">"--validate"</span><span class="p">,</span>
-</span><span id="line-55">    <span class="s2">"--stats"</span><span class="p">,</span>
-</span><span id="line-56">    <span class="s2">"--history"</span><span class="p">,</span>
-</span><span id="line-57">    <span class="s2">"--history-limit"</span><span class="p">,</span>
-</span><span id="line-58">    <span class="s2">"--interactive"</span><span class="p">,</span>
-</span><span id="line-59"><span class="p">]</span>
+</span><span id="line-24"><span class="c1"># All tu flags for completion</span>
+</span><span id="line-25"><span class="n">TU_FLAGS</span> <span class="o">=</span> <span class="p">[</span>
+</span><span id="line-26">    <span class="s2">"--help"</span><span class="p">,</span>
+</span><span id="line-27">    <span class="s2">"--list"</span><span class="p">,</span>
+</span><span id="line-28">    <span class="s2">"--filter"</span><span class="p">,</span>
+</span><span id="line-29">    <span class="s2">"--show"</span><span class="p">,</span>
+</span><span id="line-30">    <span class="s2">"--register"</span><span class="p">,</span>
+</span><span id="line-31">    <span class="s2">"--unregister"</span><span class="p">,</span>
+</span><span id="line-32">    <span class="s2">"--rename"</span><span class="p">,</span>
+</span><span id="line-33">    <span class="s2">"--name"</span><span class="p">,</span>
+</span><span id="line-34">    <span class="s2">"--type"</span><span class="p">,</span>
+</span><span id="line-35">    <span class="s2">"--description"</span><span class="p">,</span>
+</span><span id="line-36">    <span class="s2">"--tags"</span><span class="p">,</span>
+</span><span id="line-37">    <span class="s2">"--force-dot-name"</span><span class="p">,</span>
+</span><span id="line-38">    <span class="s2">"--aliases"</span><span class="p">,</span>
+</span><span id="line-39">    <span class="s2">"--depends-on"</span><span class="p">,</span>
+</span><span id="line-40">    <span class="s2">"--env"</span><span class="p">,</span>
+</span><span id="line-41">    <span class="s2">"--timeout"</span><span class="p">,</span>
+</span><span id="line-42">    <span class="s2">"--subshell"</span><span class="p">,</span>
+</span><span id="line-43">    <span class="s2">"--dry-run"</span><span class="p">,</span>
+</span><span id="line-44">    <span class="s2">"--verbose"</span><span class="p">,</span>
+</span><span id="line-45">    <span class="s2">"--timeout-override"</span><span class="p">,</span>
+</span><span id="line-46">    <span class="s2">"--log"</span><span class="p">,</span>
+</span><span id="line-47">    <span class="s2">"--complete"</span><span class="p">,</span>
+</span><span id="line-48">    <span class="s2">"--completion-script"</span><span class="p">,</span>
+</span><span id="line-49">    <span class="s2">"--install-completion"</span><span class="p">,</span>
+</span><span id="line-50">    <span class="s2">"--export"</span><span class="p">,</span>
+</span><span id="line-51">    <span class="s2">"--import"</span><span class="p">,</span>
+</span><span id="line-52">    <span class="s2">"--merge"</span><span class="p">,</span>
+</span><span id="line-53">    <span class="s2">"--validate"</span><span class="p">,</span>
+</span><span id="line-54">    <span class="s2">"--stats"</span><span class="p">,</span>
+</span><span id="line-55">    <span class="s2">"--history"</span><span class="p">,</span>
+</span><span id="line-56">    <span class="s2">"--history-limit"</span><span class="p">,</span>
+</span><span id="line-57">    <span class="s2">"--interactive"</span><span class="p">,</span>
+</span><span id="line-58"><span class="p">]</span>
+</span><span id="line-59">
 </span><span id="line-60">
-</span><span id="line-61">
 <div class="viewcode-block" id="get_flag_candidates">
 <a class="viewcode-back" href="../../_autosummary/tu.completion.html#tu.completion.get_flag_candidates">[docs]</a>
-</span><span id="line-62"><span class="k">def</span><span class="w"> </span><span class="nf">get_flag_candidates</span><span class="p">(</span><span class="n">partial</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-</span><span id="line-63"><span class="w">    </span><span class="sd">"""Get flag candidates for completion.</span>
-</span><span id="line-64">
-</span><span id="line-65"><span class="sd">    Args:</span>
-</span><span id="line-66"><span class="sd">        partial: Partial flag typed by user (e.g. '--n' or '--').</span>
-</span><span id="line-67">
-</span><span id="line-68"><span class="sd">    Returns:</span>
-</span><span id="line-69"><span class="sd">        List of matching flags.</span>
-</span><span id="line-70"><span class="sd">    """</span>
-</span><span id="line-71">    <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">TU_FLAGS</span> <span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">partial</span><span class="p">))</span></div>
+</span><span id="line-61"><span class="k">def</span><span class="w"> </span><span class="nf">get_flag_candidates</span><span class="p">(</span><span class="n">partial</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+</span><span id="line-62"><span class="w">    </span><span class="sd">"""Get flag candidates for completion.</span>
+</span><span id="line-63">
+</span><span id="line-64"><span class="sd">    Args:</span>
+</span><span id="line-65"><span class="sd">        partial: Partial flag typed by user (e.g. '--n' or '--').</span>
+</span><span id="line-66">
+</span><span id="line-67"><span class="sd">    Returns:</span>
+</span><span id="line-68"><span class="sd">        List of matching flags.</span>
+</span><span id="line-69"><span class="sd">    """</span>
+</span><span id="line-70">    <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">f</span> <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="n">TU_FLAGS</span> <span class="k">if</span> <span class="n">f</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">partial</span><span class="p">))</span></div>
 
+</span><span id="line-71">
 </span><span id="line-72">
-</span><span id="line-73">
-</span><span id="line-74"><span class="n">BASH_COMPLETION_SCRIPT</span> <span class="o">=</span> <span class="s2">"""</span>
-</span><span id="line-75"><span class="s2"># Bash completion for tu</span>
-</span><span id="line-76"><span class="s2">_tu_completion() {</span>
-</span><span id="line-77"><span class="s2">    local cur prev</span>
-</span><span id="line-78"><span class="s2">    COMPREPLY=()</span>
-</span><span id="line-79"><span class="s2">    cur="$</span><span class="si">{COMP_WORDS[COMP_CWORD]}</span><span class="s2">"</span>
-</span><span id="line-80"><span class="s2">    prev="$</span><span class="si">{COMP_WORDS[COMP_CWORD-1]}</span><span class="s2">"</span>
-</span><span id="line-81">
-</span><span id="line-82"><span class="s2">    # Complete flags</span>
-</span><span id="line-83"><span class="s2">    if [[ "$cur" == -* ]]; then</span>
-</span><span id="line-84"><span class="s2">        local flags=$(tu --complete-flags="$cur" 2&gt;/dev/null)</span>
-</span><span id="line-85"><span class="s2">        COMPREPLY=( $(compgen -W "$flags" -- "$cur") )</span>
-</span><span id="line-86"><span class="s2">        return 0</span>
-</span><span id="line-87"><span class="s2">    fi</span>
-</span><span id="line-88">
-</span><span id="line-89"><span class="s2">    # Complete command names for first positional argument</span>
-</span><span id="line-90"><span class="s2">    if [ $COMP_CWORD -eq 1 ]; then</span>
-</span><span id="line-91"><span class="s2">        local candidates=$(tu --complete "$cur" 2&gt;/dev/null)</span>
-</span><span id="line-92"><span class="s2">        COMPREPLY=( $(compgen -W "$candidates" -- "$cur") )</span>
-</span><span id="line-93"><span class="s2">        return 0</span>
-</span><span id="line-94"><span class="s2">    fi</span>
-</span><span id="line-95">
-</span><span id="line-96"><span class="s2">    # Complete command names after certain flags</span>
-</span><span id="line-97"><span class="s2">    case "$prev" in</span>
-</span><span id="line-98"><span class="s2">        --show|--unregister|--validate)</span>
-</span><span id="line-99"><span class="s2">            local candidates=$(tu --complete "$cur" 2&gt;/dev/null)</span>
-</span><span id="line-100"><span class="s2">            COMPREPLY=( $(compgen -W "$candidates" -- "$cur") )</span>
-</span><span id="line-101"><span class="s2">            return 0</span>
-</span><span id="line-102"><span class="s2">            ;;</span>
-</span><span id="line-103"><span class="s2">        --type)</span>
-</span><span id="line-104"><span class="s2">            COMPREPLY=( $(compgen -W "shell python_module python_callable" -- "$cur") )</span>
-</span><span id="line-105"><span class="s2">            return 0</span>
-</span><span id="line-106"><span class="s2">            ;;</span>
-</span><span id="line-107"><span class="s2">        --completion-script|--install-completion)</span>
-</span><span id="line-108"><span class="s2">            COMPREPLY=( $(compgen -W "bash zsh fish" -- "$cur") )</span>
-</span><span id="line-109"><span class="s2">            return 0</span>
-</span><span id="line-110"><span class="s2">            ;;</span>
-</span><span id="line-111"><span class="s2">    esac</span>
-</span><span id="line-112">
-</span><span id="line-113"><span class="s2">    # Default to file completion for arguments</span>
-</span><span id="line-114"><span class="s2">    COMPREPLY=( $(compgen -f -- "$cur") )</span>
-</span><span id="line-115"><span class="s2">    return 0</span>
-</span><span id="line-116"><span class="s2">}</span>
-</span><span id="line-117">
-</span><span id="line-118"><span class="s2">complete -F _tu_completion tu</span>
-</span><span id="line-119"><span class="s2">"""</span>
+</span><span id="line-73"><span class="n">BASH_COMPLETION_SCRIPT</span> <span class="o">=</span> <span class="s2">"""</span>
+</span><span id="line-74"><span class="s2"># Bash completion for tu</span>
+</span><span id="line-75"><span class="s2">_tu_completion() {</span>
+</span><span id="line-76"><span class="s2">    local cur prev</span>
+</span><span id="line-77"><span class="s2">    COMPREPLY=()</span>
+</span><span id="line-78"><span class="s2">    cur="$</span><span class="si">{COMP_WORDS[COMP_CWORD]}</span><span class="s2">"</span>
+</span><span id="line-79"><span class="s2">    prev="$</span><span class="si">{COMP_WORDS[COMP_CWORD-1]}</span><span class="s2">"</span>
+</span><span id="line-80">
+</span><span id="line-81"><span class="s2">    # Complete flags</span>
+</span><span id="line-82"><span class="s2">    if [[ "$cur" == -* ]]; then</span>
+</span><span id="line-83"><span class="s2">        local flags=$(tu --complete-flags="$cur" 2&gt;/dev/null)</span>
+</span><span id="line-84"><span class="s2">        COMPREPLY=( $(compgen -W "$flags" -- "$cur") )</span>
+</span><span id="line-85"><span class="s2">        return 0</span>
+</span><span id="line-86"><span class="s2">    fi</span>
+</span><span id="line-87">
+</span><span id="line-88"><span class="s2">    # Complete command names for first positional argument</span>
+</span><span id="line-89"><span class="s2">    if [ $COMP_CWORD -eq 1 ]; then</span>
+</span><span id="line-90"><span class="s2">        local candidates=$(tu --complete "$cur" 2&gt;/dev/null)</span>
+</span><span id="line-91"><span class="s2">        COMPREPLY=( $(compgen -W "$candidates" -- "$cur") )</span>
+</span><span id="line-92"><span class="s2">        return 0</span>
+</span><span id="line-93"><span class="s2">    fi</span>
+</span><span id="line-94">
+</span><span id="line-95"><span class="s2">    # Complete command names after certain flags</span>
+</span><span id="line-96"><span class="s2">    case "$prev" in</span>
+</span><span id="line-97"><span class="s2">        --show|--unregister|--validate)</span>
+</span><span id="line-98"><span class="s2">            local candidates=$(tu --complete "$cur" 2&gt;/dev/null)</span>
+</span><span id="line-99"><span class="s2">            COMPREPLY=( $(compgen -W "$candidates" -- "$cur") )</span>
+</span><span id="line-100"><span class="s2">            return 0</span>
+</span><span id="line-101"><span class="s2">            ;;</span>
+</span><span id="line-102"><span class="s2">        --type)</span>
+</span><span id="line-103"><span class="s2">            COMPREPLY=( $(compgen -W "shell python_module python_callable" -- "$cur") )</span>
+</span><span id="line-104"><span class="s2">            return 0</span>
+</span><span id="line-105"><span class="s2">            ;;</span>
+</span><span id="line-106"><span class="s2">        --completion-script|--install-completion)</span>
+</span><span id="line-107"><span class="s2">            COMPREPLY=( $(compgen -W "bash zsh fish" -- "$cur") )</span>
+</span><span id="line-108"><span class="s2">            return 0</span>
+</span><span id="line-109"><span class="s2">            ;;</span>
+</span><span id="line-110"><span class="s2">    esac</span>
+</span><span id="line-111">
+</span><span id="line-112"><span class="s2">    # Default to file completion for arguments</span>
+</span><span id="line-113"><span class="s2">    COMPREPLY=( $(compgen -f -- "$cur") )</span>
+</span><span id="line-114"><span class="s2">    return 0</span>
+</span><span id="line-115"><span class="s2">}</span>
+</span><span id="line-116">
+</span><span id="line-117"><span class="s2">complete -F _tu_completion tu</span>
+</span><span id="line-118"><span class="s2">"""</span>
+</span><span id="line-119">
 </span><span id="line-120">
-</span><span id="line-121">
-</span><span id="line-122"><span class="n">ZSH_COMPLETION_SCRIPT</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"""#compdef tu</span>
-</span><span id="line-123">
-</span><span id="line-124"><span class="s2"># Zsh completion for tu - supports command names, flags, and menu selection</span>
-</span><span id="line-125"><span class="s2"># Install: tu --install-completion zsh</span>
-</span><span id="line-126">
-</span><span id="line-127"><span class="s2">_tu() {</span>
-</span><span id="line-128"><span class="s2">    local -a commands flags</span>
-</span><span id="line-129">
-</span><span id="line-130"><span class="s2">    # Get registered command names dynamically</span>
-</span><span id="line-131"><span class="s2">    commands=(${(f)"$(tu --complete '' 2&gt;/dev/null)"})</span>
-</span><span id="line-132">
-</span><span id="line-133"><span class="s2">    flags=(</span>
-</span><span id="line-134"><span class="s2">        '--help[Show help message and exit]'</span>
-</span><span id="line-135"><span class="s2">        '-h[Show help message and exit]'</span>
-</span><span id="line-136"><span class="s2">        '--list[List all registered commands]'</span>
-</span><span id="line-137"><span class="s2">        '-l[List all registered commands]'</span>
-</span><span id="line-138"><span class="s2">        '--filter[Filter commands by pattern]:pattern:'</span>
-</span><span id="line-139"><span class="s2">        '--show[Show details of a command]:command name:($commands)'</span>
-</span><span id="line-140"><span class="s2">        '--register[Register a new command]'</span>
-</span><span id="line-141"><span class="s2">        '--unregister[Unregister a command]:command name:($commands)'</span>
-</span><span id="line-142"><span class="s2">        '--rename[Rename a command]:old name:($commands):new name:'</span>
-</span><span id="line-143"><span class="s2">        '--name[Name for the registered command]:name:'</span>
-</span><span id="line-144"><span class="s2">        '--type[Type of command]:type:(shell python_module python_callable)'</span>
-</span><span id="line-145"><span class="s2">        '--description[Description of the command]:description:'</span>
-</span><span id="line-146"><span class="s2">        '--tags[Comma-separated tags]:tags:'</span>
-</span><span id="line-147"><span class="s2">        '--force-dot-name[Allow dotted names without confirmation]'</span>
-</span><span id="line-148"><span class="s2">        '--aliases[Comma-separated aliases]:aliases:'</span>
-</span><span id="line-149"><span class="s2">        '--depends-on[Comma-separated dependencies]:deps:($commands)'</span>
-</span><span id="line-150"><span class="s2">        '--env[KEY=VALUE environment variables]:env:'</span>
-</span><span id="line-151"><span class="s2">        '--timeout[Timeout in seconds]:seconds:'</span>
-</span><span id="line-152"><span class="s2">        '--subshell[Run command in a subdirectory]:directory:_directories'</span>
-</span><span id="line-153"><span class="s2">        '--dry-run[Show what would execute without running]'</span>
-</span><span id="line-154"><span class="s2">        '--verbose[Show detailed execution information]'</span>
-</span><span id="line-155"><span class="s2">        '-v[Show detailed execution information]'</span>
-</span><span id="line-156"><span class="s2">        '--timeout-override[Override command timeout]:seconds:'</span>
-</span><span id="line-157"><span class="s2">        '--log[Write command output to log file]'</span>
-</span><span id="line-158"><span class="s2">        '--completion-script[Print completion script]:shell:(bash zsh fish)'</span>
-</span><span id="line-159"><span class="s2">        '--install-completion[Install completion for shell]:shell:(bash zsh fish)'</span>
-</span><span id="line-160"><span class="s2">        '--export[Export registry to a file]:file:_files'</span>
-</span><span id="line-161"><span class="s2">        '--import[Import registry from a file]:file:_files'</span>
-</span><span id="line-162"><span class="s2">        '--merge[Merge when importing]'</span>
-</span><span id="line-163"><span class="s2">        '--validate[Validate commands]:command name:($commands)'</span>
-</span><span id="line-164"><span class="s2">        '--stats[Show registry statistics]'</span>
-</span><span id="line-165"><span class="s2">        '--history[Show command history]:command name:($commands)'</span>
-</span><span id="line-166"><span class="s2">        '--history-limit[Number of history entries]:limit:'</span>
-</span><span id="line-167"><span class="s2">        '--interactive[Enter interactive REPL mode]'</span>
-</span><span id="line-168"><span class="s2">        '-i[Enter interactive REPL mode]'</span>
-</span><span id="line-169"><span class="s2">    )</span>
-</span><span id="line-170">
-</span><span id="line-171"><span class="s2">    _arguments -s \</span>
-</span><span id="line-172"><span class="s2">        $flags \</span>
-</span><span id="line-173"><span class="s2">        '1:command:($commands)' \</span>
-</span><span id="line-174"><span class="s2">        '*:args:_files'</span>
-</span><span id="line-175"><span class="s2">}</span>
-</span><span id="line-176">
-</span><span id="line-177"><span class="s2">_tu "$@"</span>
-</span><span id="line-178"><span class="s2">"""</span>
+</span><span id="line-121"><span class="n">ZSH_COMPLETION_SCRIPT</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"""#compdef tu</span>
+</span><span id="line-122">
+</span><span id="line-123"><span class="s2"># Zsh completion for tu - supports command names, flags, and menu selection</span>
+</span><span id="line-124"><span class="s2"># Install: tu --install-completion zsh</span>
+</span><span id="line-125">
+</span><span id="line-126"><span class="s2">_tu() {</span>
+</span><span id="line-127"><span class="s2">    local -a commands flags</span>
+</span><span id="line-128">
+</span><span id="line-129"><span class="s2">    # Get registered command names dynamically</span>
+</span><span id="line-130"><span class="s2">    commands=(${(f)"$(tu --complete '' 2&gt;/dev/null)"})</span>
+</span><span id="line-131">
+</span><span id="line-132"><span class="s2">    flags=(</span>
+</span><span id="line-133"><span class="s2">        '--help[Show help message and exit]'</span>
+</span><span id="line-134"><span class="s2">        '-h[Show help message and exit]'</span>
+</span><span id="line-135"><span class="s2">        '--list[List all registered commands]'</span>
+</span><span id="line-136"><span class="s2">        '-l[List all registered commands]'</span>
+</span><span id="line-137"><span class="s2">        '--filter[Filter commands by pattern]:pattern:'</span>
+</span><span id="line-138"><span class="s2">        '--show[Show details of a command]:command name:($commands)'</span>
+</span><span id="line-139"><span class="s2">        '--register[Register a new command]'</span>
+</span><span id="line-140"><span class="s2">        '--unregister[Unregister a command]:command name:($commands)'</span>
+</span><span id="line-141"><span class="s2">        '--rename[Rename a command]:old name:($commands):new name:'</span>
+</span><span id="line-142"><span class="s2">        '--name[Name for the registered command]:name:'</span>
+</span><span id="line-143"><span class="s2">        '--type[Type of command]:type:(shell python_module python_callable)'</span>
+</span><span id="line-144"><span class="s2">        '--description[Description of the command]:description:'</span>
+</span><span id="line-145"><span class="s2">        '--tags[Comma-separated tags]:tags:'</span>
+</span><span id="line-146"><span class="s2">        '--force-dot-name[Allow dotted names without confirmation]'</span>
+</span><span id="line-147"><span class="s2">        '--aliases[Comma-separated aliases]:aliases:'</span>
+</span><span id="line-148"><span class="s2">        '--depends-on[Comma-separated dependencies]:deps:($commands)'</span>
+</span><span id="line-149"><span class="s2">        '--env[KEY=VALUE environment variables]:env:'</span>
+</span><span id="line-150"><span class="s2">        '--timeout[Timeout in seconds]:seconds:'</span>
+</span><span id="line-151"><span class="s2">        '--subshell[Run command in a subdirectory]:directory:_directories'</span>
+</span><span id="line-152"><span class="s2">        '--dry-run[Show what would execute without running]'</span>
+</span><span id="line-153"><span class="s2">        '--verbose[Show detailed execution information]'</span>
+</span><span id="line-154"><span class="s2">        '-v[Show detailed execution information]'</span>
+</span><span id="line-155"><span class="s2">        '--timeout-override[Override command timeout]:seconds:'</span>
+</span><span id="line-156"><span class="s2">        '--log[Write command output to log file]'</span>
+</span><span id="line-157"><span class="s2">        '--completion-script[Print completion script]:shell:(bash zsh fish)'</span>
+</span><span id="line-158"><span class="s2">        '--install-completion[Install completion for shell]:shell:(bash zsh fish)'</span>
+</span><span id="line-159"><span class="s2">        '--export[Export registry to a file]:file:_files'</span>
+</span><span id="line-160"><span class="s2">        '--import[Import registry from a file]:file:_files'</span>
+</span><span id="line-161"><span class="s2">        '--merge[Merge when importing]'</span>
+</span><span id="line-162"><span class="s2">        '--validate[Validate commands]:command name:($commands)'</span>
+</span><span id="line-163"><span class="s2">        '--stats[Show registry statistics]'</span>
+</span><span id="line-164"><span class="s2">        '--history[Show command history]:command name:($commands)'</span>
+</span><span id="line-165"><span class="s2">        '--history-limit[Number of history entries]:limit:'</span>
+</span><span id="line-166"><span class="s2">        '--interactive[Enter interactive REPL mode]'</span>
+</span><span id="line-167"><span class="s2">        '-i[Enter interactive REPL mode]'</span>
+</span><span id="line-168"><span class="s2">    )</span>
+</span><span id="line-169">
+</span><span id="line-170"><span class="s2">    _arguments -s \</span>
+</span><span id="line-171"><span class="s2">        $flags \</span>
+</span><span id="line-172"><span class="s2">        '1:command:($commands)' \</span>
+</span><span id="line-173"><span class="s2">        '*:args:_files'</span>
+</span><span id="line-174"><span class="s2">}</span>
+</span><span id="line-175">
+</span><span id="line-176"><span class="s2">_tu "$@"</span>
+</span><span id="line-177"><span class="s2">"""</span>
+</span><span id="line-178">
 </span><span id="line-179">
-</span><span id="line-180">
-</span><span id="line-181"><span class="n">FISH_COMPLETION_SCRIPT</span> <span class="o">=</span> <span class="s2">"""</span>
-</span><span id="line-182"><span class="s2"># Fish completion for tu</span>
-</span><span id="line-183"><span class="s2">function __fish_tu_complete_commands</span>
-</span><span id="line-184"><span class="s2">    tu --complete (commandline -ct) 2&gt;/dev/null</span>
-</span><span id="line-185"><span class="s2">end</span>
-</span><span id="line-186">
-</span><span id="line-187"><span class="s2">function __fish_tu_needs_command</span>
-</span><span id="line-188"><span class="s2">    set -l cmd (commandline -opc)</span>
-</span><span id="line-189"><span class="s2">    test (count $cmd) -eq 1</span>
-</span><span id="line-190"><span class="s2">end</span>
-</span><span id="line-191">
-</span><span id="line-192"><span class="s2"># Command names</span>
-</span><span id="line-193"><span class="s2">complete -c tu -f -n '__fish_tu_needs_command' -a '(__fish_tu_complete_commands)'</span>
-</span><span id="line-194">
-</span><span id="line-195"><span class="s2"># Flags (available everywhere)</span>
-</span><span id="line-196"><span class="s2">complete -c tu -l help -s h -d 'Show help message and exit'</span>
-</span><span id="line-197"><span class="s2">complete -c tu -l list -s l -d 'List all registered commands'</span>
-</span><span id="line-198"><span class="s2">complete -c tu -l filter -r -d 'Filter commands by pattern'</span>
-</span><span id="line-199"><span class="s2">complete -c tu -l show -r -a '(__fish_tu_complete_commands)' -d 'Show command details'</span>
-</span><span id="line-200"><span class="s2">complete -c tu -l register -d 'Register a new command'</span>
-</span><span id="line-201"><span class="s2">complete -c tu -l unregister -r -a '(__fish_tu_complete_commands)' -d 'Unregister a command'</span>
-</span><span id="line-202"><span class="s2">complete -c tu -l name -r -d 'Name for the registered command'</span>
-</span><span id="line-203"><span class="s2">complete -c tu -l type -r -a 'shell python_module python_callable' -d 'Type of command'</span>
-</span><span id="line-204"><span class="s2">complete -c tu -l description -r -d 'Description of the command'</span>
-</span><span id="line-205"><span class="s2">complete -c tu -l tags -r -d 'Comma-separated tags'</span>
-</span><span id="line-206"><span class="s2">complete -c tu -l force-dot-name -d 'Allow dotted names'</span>
-</span><span id="line-207"><span class="s2">complete -c tu -l aliases -r -d 'Comma-separated aliases'</span>
-</span><span id="line-208"><span class="s2">complete -c tu -l depends-on -r -d 'Dependencies'</span>
-</span><span id="line-209"><span class="s2">complete -c tu -l env -r -d 'Environment variables'</span>
-</span><span id="line-210"><span class="s2">complete -c tu -l timeout -r -d 'Timeout in seconds'</span>
-</span><span id="line-211"><span class="s2">complete -c tu -l subshell -r -F -d 'Run in subdirectory'</span>
-</span><span id="line-212"><span class="s2">complete -c tu -l dry-run -d 'Show what would execute'</span>
-</span><span id="line-213"><span class="s2">complete -c tu -l verbose -s v -d 'Verbose output'</span>
-</span><span id="line-214"><span class="s2">complete -c tu -l timeout-override -r -d 'Override timeout'</span>
-</span><span id="line-215"><span class="s2">complete -c tu -l log -d 'Log command output'</span>
-</span><span id="line-216"><span class="s2">complete -c tu -l completion-script -r -a 'bash zsh fish' -d 'Print completion script'</span>
-</span><span id="line-217"><span class="s2">complete -c tu -l install-completion -r -a 'bash zsh fish' -d 'Install completion'</span>
-</span><span id="line-218"><span class="s2">complete -c tu -l export -r -F -d 'Export registry'</span>
-</span><span id="line-219"><span class="s2">complete -c tu -l import -r -F -d 'Import registry'</span>
-</span><span id="line-220"><span class="s2">complete -c tu -l merge -d 'Merge when importing'</span>
-</span><span id="line-221"><span class="s2">complete -c tu -l validate -a '(__fish_tu_complete_commands)' -d 'Validate commands'</span>
-</span><span id="line-222"><span class="s2">complete -c tu -l stats -d 'Show statistics'</span>
-</span><span id="line-223"><span class="s2">complete -c tu -l history -a '(__fish_tu_complete_commands)' -d 'Show history'</span>
-</span><span id="line-224"><span class="s2">complete -c tu -l history-limit -r -d 'History entry limit'</span>
-</span><span id="line-225"><span class="s2">complete -c tu -l interactive -s i -d 'Interactive REPL mode'</span>
-</span><span id="line-226"><span class="s2">"""</span>
+</span><span id="line-180"><span class="n">FISH_COMPLETION_SCRIPT</span> <span class="o">=</span> <span class="s2">"""</span>
+</span><span id="line-181"><span class="s2"># Fish completion for tu</span>
+</span><span id="line-182"><span class="s2">function __fish_tu_complete_commands</span>
+</span><span id="line-183"><span class="s2">    tu --complete (commandline -ct) 2&gt;/dev/null</span>
+</span><span id="line-184"><span class="s2">end</span>
+</span><span id="line-185">
+</span><span id="line-186"><span class="s2">function __fish_tu_needs_command</span>
+</span><span id="line-187"><span class="s2">    set -l cmd (commandline -opc)</span>
+</span><span id="line-188"><span class="s2">    test (count $cmd) -eq 1</span>
+</span><span id="line-189"><span class="s2">end</span>
+</span><span id="line-190">
+</span><span id="line-191"><span class="s2"># Command names</span>
+</span><span id="line-192"><span class="s2">complete -c tu -f -n '__fish_tu_needs_command' -a '(__fish_tu_complete_commands)'</span>
+</span><span id="line-193">
+</span><span id="line-194"><span class="s2"># Flags (available everywhere)</span>
+</span><span id="line-195"><span class="s2">complete -c tu -l help -s h -d 'Show help message and exit'</span>
+</span><span id="line-196"><span class="s2">complete -c tu -l list -s l -d 'List all registered commands'</span>
+</span><span id="line-197"><span class="s2">complete -c tu -l filter -r -d 'Filter commands by pattern'</span>
+</span><span id="line-198"><span class="s2">complete -c tu -l show -r -a '(__fish_tu_complete_commands)' -d 'Show command details'</span>
+</span><span id="line-199"><span class="s2">complete -c tu -l register -d 'Register a new command'</span>
+</span><span id="line-200"><span class="s2">complete -c tu -l unregister -r -a '(__fish_tu_complete_commands)' -d 'Unregister a command'</span>
+</span><span id="line-201"><span class="s2">complete -c tu -l name -r -d 'Name for the registered command'</span>
+</span><span id="line-202"><span class="s2">complete -c tu -l type -r -a 'shell python_module python_callable' -d 'Type of command'</span>
+</span><span id="line-203"><span class="s2">complete -c tu -l description -r -d 'Description of the command'</span>
+</span><span id="line-204"><span class="s2">complete -c tu -l tags -r -d 'Comma-separated tags'</span>
+</span><span id="line-205"><span class="s2">complete -c tu -l force-dot-name -d 'Allow dotted names'</span>
+</span><span id="line-206"><span class="s2">complete -c tu -l aliases -r -d 'Comma-separated aliases'</span>
+</span><span id="line-207"><span class="s2">complete -c tu -l depends-on -r -d 'Dependencies'</span>
+</span><span id="line-208"><span class="s2">complete -c tu -l env -r -d 'Environment variables'</span>
+</span><span id="line-209"><span class="s2">complete -c tu -l timeout -r -d 'Timeout in seconds'</span>
+</span><span id="line-210"><span class="s2">complete -c tu -l subshell -r -F -d 'Run in subdirectory'</span>
+</span><span id="line-211"><span class="s2">complete -c tu -l dry-run -d 'Show what would execute'</span>
+</span><span id="line-212"><span class="s2">complete -c tu -l verbose -s v -d 'Verbose output'</span>
+</span><span id="line-213"><span class="s2">complete -c tu -l timeout-override -r -d 'Override timeout'</span>
+</span><span id="line-214"><span class="s2">complete -c tu -l log -d 'Log command output'</span>
+</span><span id="line-215"><span class="s2">complete -c tu -l completion-script -r -a 'bash zsh fish' -d 'Print completion script'</span>
+</span><span id="line-216"><span class="s2">complete -c tu -l install-completion -r -a 'bash zsh fish' -d 'Install completion'</span>
+</span><span id="line-217"><span class="s2">complete -c tu -l export -r -F -d 'Export registry'</span>
+</span><span id="line-218"><span class="s2">complete -c tu -l import -r -F -d 'Import registry'</span>
+</span><span id="line-219"><span class="s2">complete -c tu -l merge -d 'Merge when importing'</span>
+</span><span id="line-220"><span class="s2">complete -c tu -l validate -a '(__fish_tu_complete_commands)' -d 'Validate commands'</span>
+</span><span id="line-221"><span class="s2">complete -c tu -l stats -d 'Show statistics'</span>
+</span><span id="line-222"><span class="s2">complete -c tu -l history -a '(__fish_tu_complete_commands)' -d 'Show history'</span>
+</span><span id="line-223"><span class="s2">complete -c tu -l history-limit -r -d 'History entry limit'</span>
+</span><span id="line-224"><span class="s2">complete -c tu -l interactive -s i -d 'Interactive REPL mode'</span>
+</span><span id="line-225"><span class="s2">"""</span>
+</span><span id="line-226">
 </span><span id="line-227">
-</span><span id="line-228">
 <div class="viewcode-block" id="get_completion_script">
 <a class="viewcode-back" href="../../_autosummary/tu.completion.html#tu.completion.get_completion_script">[docs]</a>
-</span><span id="line-229"><span class="k">def</span><span class="w"> </span><span class="nf">get_completion_script</span><span class="p">(</span><span class="n">shell</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-</span><span id="line-230"><span class="w">    </span><span class="sd">"""Get completion script for a specific shell.</span>
-</span><span id="line-231">
-</span><span id="line-232"><span class="sd">    Args:</span>
-</span><span id="line-233"><span class="sd">        shell: Shell name (bash, zsh, fish).</span>
-</span><span id="line-234">
-</span><span id="line-235"><span class="sd">    Returns:</span>
-</span><span id="line-236"><span class="sd">        Completion script content.</span>
-</span><span id="line-237">
-</span><span id="line-238"><span class="sd">    Raises:</span>
-</span><span id="line-239"><span class="sd">        ValueError: If shell is not supported.</span>
-</span><span id="line-240"><span class="sd">    """</span>
-</span><span id="line-241">    <span class="n">scripts</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"bash"</span><span class="p">:</span> <span class="n">BASH_COMPLETION_SCRIPT</span><span class="p">,</span> <span class="s2">"zsh"</span><span class="p">:</span> <span class="n">ZSH_COMPLETION_SCRIPT</span><span class="p">,</span> <span class="s2">"fish"</span><span class="p">:</span> <span class="n">FISH_COMPLETION_SCRIPT</span><span class="p">}</span>
-</span><span id="line-242">    <span class="k">if</span> <span class="n">shell</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">scripts</span><span class="p">:</span>
-</span><span id="line-243">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported shell: </span><span class="si">{</span><span class="n">shell</span><span class="si">}</span><span class="s2">. Supported: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">scripts</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</span><span id="line-244">    <span class="k">return</span> <span class="n">scripts</span><span class="p">[</span><span class="n">shell</span><span class="p">]</span></div>
+</span><span id="line-228"><span class="k">def</span><span class="w"> </span><span class="nf">get_completion_script</span><span class="p">(</span><span class="n">shell</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="line-229"><span class="w">    </span><span class="sd">"""Get completion script for a specific shell.</span>
+</span><span id="line-230">
+</span><span id="line-231"><span class="sd">    Args:</span>
+</span><span id="line-232"><span class="sd">        shell: Shell name (bash, zsh, fish).</span>
+</span><span id="line-233">
+</span><span id="line-234"><span class="sd">    Returns:</span>
+</span><span id="line-235"><span class="sd">        Completion script content.</span>
+</span><span id="line-236">
+</span><span id="line-237"><span class="sd">    Raises:</span>
+</span><span id="line-238"><span class="sd">        ValueError: If shell is not supported.</span>
+</span><span id="line-239"><span class="sd">    """</span>
+</span><span id="line-240">    <span class="n">scripts</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"bash"</span><span class="p">:</span> <span class="n">BASH_COMPLETION_SCRIPT</span><span class="p">,</span> <span class="s2">"zsh"</span><span class="p">:</span> <span class="n">ZSH_COMPLETION_SCRIPT</span><span class="p">,</span> <span class="s2">"fish"</span><span class="p">:</span> <span class="n">FISH_COMPLETION_SCRIPT</span><span class="p">}</span>
+</span><span id="line-241">    <span class="k">if</span> <span class="n">shell</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">scripts</span><span class="p">:</span>
+</span><span id="line-242">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported shell: </span><span class="si">{</span><span class="n">shell</span><span class="si">}</span><span class="s2">. Supported: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">scripts</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="line-243">    <span class="k">return</span> <span class="n">scripts</span><span class="p">[</span><span class="n">shell</span><span class="p">]</span></div>
 
+</span><span id="line-244">
 </span><span id="line-245">
-</span><span id="line-246">
-</span><span id="line-247"><span class="c1"># ---------------------------------------------------------------------------</span>
-</span><span id="line-248"><span class="c1"># Completion installation</span>
-</span><span id="line-249"><span class="c1"># ---------------------------------------------------------------------------</span>
-</span><span id="line-250">
-</span><span id="line-251"><span class="k">def</span><span class="w"> </span><span class="nf">_detect_shell</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-</span><span id="line-252"><span class="w">    </span><span class="sd">"""Detect the current shell."""</span>
-</span><span id="line-253">    <span class="n">shell</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"SHELL"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
-</span><span id="line-254">    <span class="k">if</span> <span class="s2">"zsh"</span> <span class="ow">in</span> <span class="n">shell</span><span class="p">:</span>
-</span><span id="line-255">        <span class="k">return</span> <span class="s2">"zsh"</span>
-</span><span id="line-256">    <span class="k">elif</span> <span class="s2">"fish"</span> <span class="ow">in</span> <span class="n">shell</span><span class="p">:</span>
-</span><span id="line-257">        <span class="k">return</span> <span class="s2">"fish"</span>
-</span><span id="line-258">    <span class="k">elif</span> <span class="s2">"bash"</span> <span class="ow">in</span> <span class="n">shell</span><span class="p">:</span>
-</span><span id="line-259">        <span class="k">return</span> <span class="s2">"bash"</span>
-</span><span id="line-260">    <span class="k">return</span> <span class="s2">"zsh"</span>  <span class="c1"># default on macOS</span>
+</span><span id="line-246"><span class="c1"># ---------------------------------------------------------------------------</span>
+</span><span id="line-247"><span class="c1"># Completion installation</span>
+</span><span id="line-248"><span class="c1"># ---------------------------------------------------------------------------</span>
+</span><span id="line-249">
+</span><span id="line-250"><span class="k">def</span><span class="w"> </span><span class="nf">_detect_shell</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="line-251"><span class="w">    </span><span class="sd">"""Detect the current shell."""</span>
+</span><span id="line-252">    <span class="n">shell</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"SHELL"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+</span><span id="line-253">    <span class="k">if</span> <span class="s2">"zsh"</span> <span class="ow">in</span> <span class="n">shell</span><span class="p">:</span>
+</span><span id="line-254">        <span class="k">return</span> <span class="s2">"zsh"</span>
+</span><span id="line-255">    <span class="k">elif</span> <span class="s2">"fish"</span> <span class="ow">in</span> <span class="n">shell</span><span class="p">:</span>
+</span><span id="line-256">        <span class="k">return</span> <span class="s2">"fish"</span>
+</span><span id="line-257">    <span class="k">elif</span> <span class="s2">"bash"</span> <span class="ow">in</span> <span class="n">shell</span><span class="p">:</span>
+</span><span id="line-258">        <span class="k">return</span> <span class="s2">"bash"</span>
+</span><span id="line-259">    <span class="k">return</span> <span class="s2">"zsh"</span>  <span class="c1"># default on macOS</span>
+</span><span id="line-260">
 </span><span id="line-261">
-</span><span id="line-262">
-</span><span id="line-263"><span class="k">def</span><span class="w"> </span><span class="nf">_find_zsh_completion_dir</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
-</span><span id="line-264"><span class="w">    </span><span class="sd">"""Find the best directory to install zsh completions.</span>
-</span><span id="line-265">
-</span><span id="line-266"><span class="sd">    Checks (in order):</span>
-</span><span id="line-267"><span class="sd">    1. oh-my-zsh completions dir</span>
-</span><span id="line-268"><span class="sd">    2. ~/.zsh/completion (conventional user dir)</span>
-</span><span id="line-269"><span class="sd">    3. /usr/local/share/zsh/site-functions (system, may need sudo)</span>
-</span><span id="line-270"><span class="sd">    """</span>
-</span><span id="line-271">    <span class="c1"># oh-my-zsh</span>
-</span><span id="line-272">    <span class="n">omz</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".oh-my-zsh"</span> <span class="o">/</span> <span class="s2">"completions"</span>
-</span><span id="line-273">    <span class="k">if</span> <span class="n">omz</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
-</span><span id="line-274">        <span class="k">return</span> <span class="n">omz</span>
-</span><span id="line-275">
-</span><span id="line-276">    <span class="c1"># User-local conventional dir</span>
-</span><span id="line-277">    <span class="k">return</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".zsh"</span> <span class="o">/</span> <span class="s2">"completion"</span>
+</span><span id="line-262"><span class="k">def</span><span class="w"> </span><span class="nf">_find_zsh_completion_dir</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+</span><span id="line-263"><span class="w">    </span><span class="sd">"""Find the best directory to install zsh completions.</span>
+</span><span id="line-264">
+</span><span id="line-265"><span class="sd">    Checks (in order):</span>
+</span><span id="line-266"><span class="sd">    1. oh-my-zsh completions dir</span>
+</span><span id="line-267"><span class="sd">    2. ~/.zsh/completion (conventional user dir)</span>
+</span><span id="line-268"><span class="sd">    3. /usr/local/share/zsh/site-functions (system, may need sudo)</span>
+</span><span id="line-269"><span class="sd">    """</span>
+</span><span id="line-270">    <span class="c1"># oh-my-zsh</span>
+</span><span id="line-271">    <span class="n">omz</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".oh-my-zsh"</span> <span class="o">/</span> <span class="s2">"completions"</span>
+</span><span id="line-272">    <span class="k">if</span> <span class="n">omz</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+</span><span id="line-273">        <span class="k">return</span> <span class="n">omz</span>
+</span><span id="line-274">
+</span><span id="line-275">    <span class="c1"># User-local conventional dir</span>
+</span><span id="line-276">    <span class="k">return</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".zsh"</span> <span class="o">/</span> <span class="s2">"completion"</span>
+</span><span id="line-277">
 </span><span id="line-278">
-</span><span id="line-279">
-</span><span id="line-280"><span class="k">def</span><span class="w"> </span><span class="nf">_find_bash_completion_dir</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
-</span><span id="line-281"><span class="w">    </span><span class="sd">"""Find directory for bash completions."""</span>
-</span><span id="line-282">    <span class="c1"># Check common locations</span>
-</span><span id="line-283">    <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="p">[</span>
-</span><span id="line-284">        <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".bash_completion.d"</span><span class="p">,</span>
-</span><span id="line-285">        <span class="n">Path</span><span class="p">(</span><span class="s2">"/etc/bash_completion.d"</span><span class="p">),</span>
-</span><span id="line-286">        <span class="n">Path</span><span class="p">(</span><span class="s2">"/usr/local/etc/bash_completion.d"</span><span class="p">),</span>
-</span><span id="line-287">    <span class="p">]:</span>
-</span><span id="line-288">        <span class="k">if</span> <span class="n">d</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
-</span><span id="line-289">            <span class="k">return</span> <span class="n">d</span>
-</span><span id="line-290">    <span class="k">return</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".bash_completion.d"</span>
+</span><span id="line-279"><span class="k">def</span><span class="w"> </span><span class="nf">_find_bash_completion_dir</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+</span><span id="line-280"><span class="w">    </span><span class="sd">"""Find directory for bash completions."""</span>
+</span><span id="line-281">    <span class="c1"># Check common locations</span>
+</span><span id="line-282">    <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="p">[</span>
+</span><span id="line-283">        <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".bash_completion.d"</span><span class="p">,</span>
+</span><span id="line-284">        <span class="n">Path</span><span class="p">(</span><span class="s2">"/etc/bash_completion.d"</span><span class="p">),</span>
+</span><span id="line-285">        <span class="n">Path</span><span class="p">(</span><span class="s2">"/usr/local/etc/bash_completion.d"</span><span class="p">),</span>
+</span><span id="line-286">    <span class="p">]:</span>
+</span><span id="line-287">        <span class="k">if</span> <span class="n">d</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+</span><span id="line-288">            <span class="k">return</span> <span class="n">d</span>
+</span><span id="line-289">    <span class="k">return</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".bash_completion.d"</span>
+</span><span id="line-290">
 </span><span id="line-291">
-</span><span id="line-292">
-</span><span id="line-293"><span class="k">def</span><span class="w"> </span><span class="nf">_find_fish_completion_dir</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
-</span><span id="line-294"><span class="w">    </span><span class="sd">"""Find directory for fish completions."""</span>
-</span><span id="line-295">    <span class="k">return</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".config"</span> <span class="o">/</span> <span class="s2">"fish"</span> <span class="o">/</span> <span class="s2">"completions"</span>
+</span><span id="line-292"><span class="k">def</span><span class="w"> </span><span class="nf">_find_fish_completion_dir</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+</span><span id="line-293"><span class="w">    </span><span class="sd">"""Find directory for fish completions."""</span>
+</span><span id="line-294">    <span class="k">return</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".config"</span> <span class="o">/</span> <span class="s2">"fish"</span> <span class="o">/</span> <span class="s2">"completions"</span>
+</span><span id="line-295">
 </span><span id="line-296">
-</span><span id="line-297">
-</span><span id="line-298"><span class="k">def</span><span class="w"> </span><span class="nf">_get_completion_install_path</span><span class="p">(</span><span class="n">shell</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
-</span><span id="line-299"><span class="w">    </span><span class="sd">"""Get the target path for installing completion for a given shell."""</span>
-</span><span id="line-300">    <span class="k">if</span> <span class="n">shell</span> <span class="o">==</span> <span class="s2">"zsh"</span><span class="p">:</span>
-</span><span id="line-301">        <span class="k">return</span> <span class="n">_find_zsh_completion_dir</span><span class="p">()</span> <span class="o">/</span> <span class="s2">"_tu"</span>
-</span><span id="line-302">    <span class="k">elif</span> <span class="n">shell</span> <span class="o">==</span> <span class="s2">"bash"</span><span class="p">:</span>
-</span><span id="line-303">        <span class="k">return</span> <span class="n">_find_bash_completion_dir</span><span class="p">()</span> <span class="o">/</span> <span class="s2">"tu"</span>
-</span><span id="line-304">    <span class="k">elif</span> <span class="n">shell</span> <span class="o">==</span> <span class="s2">"fish"</span><span class="p">:</span>
-</span><span id="line-305">        <span class="k">return</span> <span class="n">_find_fish_completion_dir</span><span class="p">()</span> <span class="o">/</span> <span class="s2">"tu.fish"</span>
-</span><span id="line-306">    <span class="k">else</span><span class="p">:</span>
-</span><span id="line-307">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported shell: </span><span class="si">{</span><span class="n">shell</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="line-297"><span class="k">def</span><span class="w"> </span><span class="nf">_get_completion_install_path</span><span class="p">(</span><span class="n">shell</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+</span><span id="line-298"><span class="w">    </span><span class="sd">"""Get the target path for installing completion for a given shell."""</span>
+</span><span id="line-299">    <span class="k">if</span> <span class="n">shell</span> <span class="o">==</span> <span class="s2">"zsh"</span><span class="p">:</span>
+</span><span id="line-300">        <span class="k">return</span> <span class="n">_find_zsh_completion_dir</span><span class="p">()</span> <span class="o">/</span> <span class="s2">"_tu"</span>
+</span><span id="line-301">    <span class="k">elif</span> <span class="n">shell</span> <span class="o">==</span> <span class="s2">"bash"</span><span class="p">:</span>
+</span><span id="line-302">        <span class="k">return</span> <span class="n">_find_bash_completion_dir</span><span class="p">()</span> <span class="o">/</span> <span class="s2">"tu"</span>
+</span><span id="line-303">    <span class="k">elif</span> <span class="n">shell</span> <span class="o">==</span> <span class="s2">"fish"</span><span class="p">:</span>
+</span><span id="line-304">        <span class="k">return</span> <span class="n">_find_fish_completion_dir</span><span class="p">()</span> <span class="o">/</span> <span class="s2">"tu.fish"</span>
+</span><span id="line-305">    <span class="k">else</span><span class="p">:</span>
+</span><span id="line-306">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported shell: </span><span class="si">{</span><span class="n">shell</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="line-307">
 </span><span id="line-308">
-</span><span id="line-309">
 <div class="viewcode-block" id="is_completion_installed">
 <a class="viewcode-back" href="../../_autosummary/tu.completion.html#tu.completion.is_completion_installed">[docs]</a>
-</span><span id="line-310"><span class="k">def</span><span class="w"> </span><span class="nf">is_completion_installed</span><span class="p">(</span><span class="n">shell</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-</span><span id="line-311"><span class="w">    </span><span class="sd">"""Check whether the tu completion script is installed for the given shell."""</span>
-</span><span id="line-312">    <span class="k">if</span> <span class="n">shell</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="line-313">        <span class="n">shell</span> <span class="o">=</span> <span class="n">_detect_shell</span><span class="p">()</span>
-</span><span id="line-314">    <span class="k">try</span><span class="p">:</span>
-</span><span id="line-315">        <span class="n">path</span> <span class="o">=</span> <span class="n">_get_completion_install_path</span><span class="p">(</span><span class="n">shell</span><span class="p">)</span>
-</span><span id="line-316">        <span class="k">return</span> <span class="n">path</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span>
-</span><span id="line-317">    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
-</span><span id="line-318">        <span class="k">return</span> <span class="kc">False</span></div>
+</span><span id="line-309"><span class="k">def</span><span class="w"> </span><span class="nf">is_completion_installed</span><span class="p">(</span><span class="n">shell</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+</span><span id="line-310"><span class="w">    </span><span class="sd">"""Check whether the tu completion script is installed for the given shell."""</span>
+</span><span id="line-311">    <span class="k">if</span> <span class="n">shell</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="line-312">        <span class="n">shell</span> <span class="o">=</span> <span class="n">_detect_shell</span><span class="p">()</span>
+</span><span id="line-313">    <span class="k">try</span><span class="p">:</span>
+</span><span id="line-314">        <span class="n">path</span> <span class="o">=</span> <span class="n">_get_completion_install_path</span><span class="p">(</span><span class="n">shell</span><span class="p">)</span>
+</span><span id="line-315">        <span class="k">return</span> <span class="n">path</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span>
+</span><span id="line-316">    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+</span><span id="line-317">        <span class="k">return</span> <span class="kc">False</span></div>
 
+</span><span id="line-318">
 </span><span id="line-319">
-</span><span id="line-320">
 <div class="viewcode-block" id="install_completion">
 <a class="viewcode-back" href="../../_autosummary/tu.completion.html#tu.completion.install_completion">[docs]</a>
-</span><span id="line-321"><span class="k">def</span><span class="w"> </span><span class="nf">install_completion</span><span class="p">(</span><span class="n">shell</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">yes</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-</span><span id="line-322"><span class="w">    </span><span class="sd">"""Install the completion script for the given shell.</span>
-</span><span id="line-323">
-</span><span id="line-324"><span class="sd">    Finds the appropriate directory, asks for confirmation, writes the file.</span>
-</span><span id="line-325">
-</span><span id="line-326"><span class="sd">    Args:</span>
-</span><span id="line-327"><span class="sd">        shell: Shell name (bash, zsh, fish).</span>
-</span><span id="line-328"><span class="sd">        yes: Skip confirmation prompt.</span>
-</span><span id="line-329">
-</span><span id="line-330"><span class="sd">    Returns:</span>
-</span><span id="line-331"><span class="sd">        Status message describing what was done.</span>
-</span><span id="line-332"><span class="sd">    """</span>
-</span><span id="line-333">    <span class="n">script</span> <span class="o">=</span> <span class="n">get_completion_script</span><span class="p">(</span><span class="n">shell</span><span class="p">)</span>
-</span><span id="line-334">    <span class="n">target</span> <span class="o">=</span> <span class="n">_get_completion_install_path</span><span class="p">(</span><span class="n">shell</span><span class="p">)</span>
-</span><span id="line-335">
-</span><span id="line-336">    <span class="c1"># Show what we're about to do</span>
-</span><span id="line-337">    <span class="n">action</span> <span class="o">=</span> <span class="s2">"Overwrite"</span> <span class="k">if</span> <span class="n">target</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"Create"</span>
-</span><span id="line-338">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">action</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</span><span id="line-339">
-</span><span id="line-340">    <span class="k">if</span> <span class="ow">not</span> <span class="n">yes</span><span class="p">:</span>
-</span><span id="line-341">        <span class="k">try</span><span class="p">:</span>
-</span><span id="line-342">            <span class="n">response</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Proceed? [Y/n] "</span><span class="p">)</span>
-</span><span id="line-343">        <span class="k">except</span> <span class="p">(</span><span class="ne">EOFError</span><span class="p">,</span> <span class="ne">KeyboardInterrupt</span><span class="p">):</span>
-</span><span id="line-344">            <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">Installation cancelled."</span>
-</span><span id="line-345">        <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"n"</span><span class="p">,</span> <span class="s2">"no"</span><span class="p">):</span>
-</span><span id="line-346">            <span class="k">return</span> <span class="s2">"Installation cancelled."</span>
-</span><span id="line-347">
-</span><span id="line-348">    <span class="c1"># Write the file</span>
-</span><span id="line-349">    <span class="n">target</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-</span><span id="line-350">    <span class="n">target</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">script</span><span class="p">)</span>
-</span><span id="line-351">
-</span><span id="line-352">    <span class="c1"># Shell-specific post-install notes</span>
-</span><span id="line-353">    <span class="n">extra</span> <span class="o">=</span> <span class="s2">""</span>
-</span><span id="line-354">    <span class="k">if</span> <span class="n">shell</span> <span class="o">==</span> <span class="s2">"zsh"</span><span class="p">:</span>
-</span><span id="line-355">        <span class="c1"># Check if the dir is in fpath (via oh-my-zsh or manual config)</span>
-</span><span id="line-356">        <span class="n">omz_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".oh-my-zsh"</span>
-</span><span id="line-357">        <span class="k">if</span> <span class="ow">not</span> <span class="n">omz_dir</span><span class="o">.</span><span class="n">is_dir</span><span class="p">()</span> <span class="ow">and</span> <span class="s2">"~/.zsh/completion"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"FPATH"</span><span class="p">,</span> <span class="s2">""</span><span class="p">):</span>
-</span><span id="line-358">            <span class="n">extra</span> <span class="o">=</span> <span class="p">(</span>
-</span><span id="line-359">                <span class="s2">"</span><span class="se">\n\n</span><span class="s2">Note: You may need to add this to your ~/.zshrc:</span><span class="se">\n</span><span class="s2">"</span>
-</span><span id="line-360">                <span class="s2">"    fpath=(~/.zsh/completion $fpath)</span><span class="se">\n</span><span class="s2">"</span>
-</span><span id="line-361">                <span class="s2">"    autoload -Uz compinit &amp;&amp; compinit"</span>
-</span><span id="line-362">            <span class="p">)</span>
-</span><span id="line-363">        <span class="n">extra</span> <span class="o">+=</span> <span class="s2">"</span><span class="se">\n\n</span><span class="s2">Restart your shell or run: exec zsh"</span>
-</span><span id="line-364">    <span class="k">elif</span> <span class="n">shell</span> <span class="o">==</span> <span class="s2">"bash"</span><span class="p">:</span>
-</span><span id="line-365">        <span class="n">extra</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n\n</span><span class="s2">Restart your shell or run: source ~/.bashrc"</span>
-</span><span id="line-366">    <span class="k">elif</span> <span class="n">shell</span> <span class="o">==</span> <span class="s2">"fish"</span><span class="p">:</span>
-</span><span id="line-367">        <span class="n">extra</span> <span class="o">=</span> <span class="s2">""</span>  <span class="c1"># fish auto-loads from completions dir</span>
-</span><span id="line-368">
-</span><span id="line-369">    <span class="k">return</span> <span class="sa">f</span><span class="s2">"Completion installed to </span><span class="si">{</span><span class="n">target</span><span class="si">}{</span><span class="n">extra</span><span class="si">}</span><span class="s2">"</span></div>
+</span><span id="line-320"><span class="k">def</span><span class="w"> </span><span class="nf">install_completion</span><span class="p">(</span><span class="n">shell</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">yes</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="line-321"><span class="w">    </span><span class="sd">"""Install the completion script for the given shell.</span>
+</span><span id="line-322">
+</span><span id="line-323"><span class="sd">    Finds the appropriate directory, asks for confirmation, writes the file.</span>
+</span><span id="line-324">
+</span><span id="line-325"><span class="sd">    Args:</span>
+</span><span id="line-326"><span class="sd">        shell: Shell name (bash, zsh, fish).</span>
+</span><span id="line-327"><span class="sd">        yes: Skip confirmation prompt.</span>
+</span><span id="line-328">
+</span><span id="line-329"><span class="sd">    Returns:</span>
+</span><span id="line-330"><span class="sd">        Status message describing what was done.</span>
+</span><span id="line-331"><span class="sd">    """</span>
+</span><span id="line-332">    <span class="n">script</span> <span class="o">=</span> <span class="n">get_completion_script</span><span class="p">(</span><span class="n">shell</span><span class="p">)</span>
+</span><span id="line-333">    <span class="n">target</span> <span class="o">=</span> <span class="n">_get_completion_install_path</span><span class="p">(</span><span class="n">shell</span><span class="p">)</span>
+</span><span id="line-334">
+</span><span id="line-335">    <span class="c1"># Show what we're about to do</span>
+</span><span id="line-336">    <span class="n">action</span> <span class="o">=</span> <span class="s2">"Overwrite"</span> <span class="k">if</span> <span class="n">target</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"Create"</span>
+</span><span id="line-337">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">action</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="line-338">
+</span><span id="line-339">    <span class="k">if</span> <span class="ow">not</span> <span class="n">yes</span><span class="p">:</span>
+</span><span id="line-340">        <span class="k">try</span><span class="p">:</span>
+</span><span id="line-341">            <span class="n">response</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Proceed? [Y/n] "</span><span class="p">)</span>
+</span><span id="line-342">        <span class="k">except</span> <span class="p">(</span><span class="ne">EOFError</span><span class="p">,</span> <span class="ne">KeyboardInterrupt</span><span class="p">):</span>
+</span><span id="line-343">            <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">Installation cancelled."</span>
+</span><span id="line-344">        <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"n"</span><span class="p">,</span> <span class="s2">"no"</span><span class="p">):</span>
+</span><span id="line-345">            <span class="k">return</span> <span class="s2">"Installation cancelled."</span>
+</span><span id="line-346">
+</span><span id="line-347">    <span class="c1"># Write the file</span>
+</span><span id="line-348">    <span class="n">target</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="line-349">    <span class="n">target</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">script</span><span class="p">)</span>
+</span><span id="line-350">
+</span><span id="line-351">    <span class="c1"># Shell-specific post-install notes</span>
+</span><span id="line-352">    <span class="n">extra</span> <span class="o">=</span> <span class="s2">""</span>
+</span><span id="line-353">    <span class="k">if</span> <span class="n">shell</span> <span class="o">==</span> <span class="s2">"zsh"</span><span class="p">:</span>
+</span><span id="line-354">        <span class="c1"># Check if the dir is in fpath (via oh-my-zsh or manual config)</span>
+</span><span id="line-355">        <span class="n">omz_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".oh-my-zsh"</span>
+</span><span id="line-356">        <span class="k">if</span> <span class="ow">not</span> <span class="n">omz_dir</span><span class="o">.</span><span class="n">is_dir</span><span class="p">()</span> <span class="ow">and</span> <span class="s2">"~/.zsh/completion"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"FPATH"</span><span class="p">,</span> <span class="s2">""</span><span class="p">):</span>
+</span><span id="line-357">            <span class="n">extra</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="line-358">                <span class="s2">"</span><span class="se">\n\n</span><span class="s2">Note: You may need to add this to your ~/.zshrc:</span><span class="se">\n</span><span class="s2">"</span>
+</span><span id="line-359">                <span class="s2">"    fpath=(~/.zsh/completion $fpath)</span><span class="se">\n</span><span class="s2">"</span>
+</span><span id="line-360">                <span class="s2">"    autoload -Uz compinit &amp;&amp; compinit"</span>
+</span><span id="line-361">            <span class="p">)</span>
+</span><span id="line-362">        <span class="n">extra</span> <span class="o">+=</span> <span class="s2">"</span><span class="se">\n\n</span><span class="s2">Restart your shell or run: exec zsh"</span>
+</span><span id="line-363">    <span class="k">elif</span> <span class="n">shell</span> <span class="o">==</span> <span class="s2">"bash"</span><span class="p">:</span>
+</span><span id="line-364">        <span class="n">extra</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n\n</span><span class="s2">Restart your shell or run: source ~/.bashrc"</span>
+</span><span id="line-365">    <span class="k">elif</span> <span class="n">shell</span> <span class="o">==</span> <span class="s2">"fish"</span><span class="p">:</span>
+</span><span id="line-366">        <span class="n">extra</span> <span class="o">=</span> <span class="s2">""</span>  <span class="c1"># fish auto-loads from completions dir</span>
+</span><span id="line-367">
+</span><span id="line-368">    <span class="k">return</span> <span class="sa">f</span><span class="s2">"Completion installed to </span><span class="si">{</span><span class="n">target</span><span class="si">}{</span><span class="n">extra</span><span class="si">}</span><span class="s2">"</span></div>
 
+</span><span id="line-369">
 </span><span id="line-370">
-</span><span id="line-371">
 <div class="viewcode-block" id="check_completion_hint">
 <a class="viewcode-back" href="../../_autosummary/tu.completion.html#tu.completion.check_completion_hint">[docs]</a>
-</span><span id="line-372"><span class="k">def</span><span class="w"> </span><span class="nf">check_completion_hint</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-</span><span id="line-373"><span class="w">    </span><span class="sd">"""Return a hint string if completion is not installed, else None.</span>
-</span><span id="line-374">
-</span><span id="line-375"><span class="sd">    Uses a stamp file to avoid nagging on every invocation — shows the hint</span>
-</span><span id="line-376"><span class="sd">    at most once per day.</span>
-</span><span id="line-377"><span class="sd">    """</span>
-</span><span id="line-378">    <span class="n">shell</span> <span class="o">=</span> <span class="n">_detect_shell</span><span class="p">()</span>
-</span><span id="line-379">
-</span><span id="line-380">    <span class="k">if</span> <span class="n">is_completion_installed</span><span class="p">(</span><span class="n">shell</span><span class="p">):</span>
-</span><span id="line-381">        <span class="k">return</span> <span class="kc">None</span>
-</span><span id="line-382">
-</span><span id="line-383">    <span class="c1"># Rate-limit: check at most once per day using a stamp file</span>
-</span><span id="line-384">    <span class="n">stamp</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".config"</span> <span class="o">/</span> <span class="s2">"tu"</span> <span class="o">/</span> <span class="s2">".completion_hint_stamp"</span>
-</span><span id="line-385">    <span class="k">if</span> <span class="n">stamp</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
-</span><span id="line-386">        <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
-</span><span id="line-387">        <span class="n">age</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">stamp</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_mtime</span>
-</span><span id="line-388">        <span class="k">if</span> <span class="n">age</span> <span class="o">&lt;</span> <span class="mi">86400</span><span class="p">:</span>  <span class="c1"># 24 hours</span>
-</span><span id="line-389">            <span class="k">return</span> <span class="kc">None</span>
-</span><span id="line-390">
-</span><span id="line-391">    <span class="c1"># Update stamp</span>
-</span><span id="line-392">    <span class="n">stamp</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-</span><span id="line-393">    <span class="n">stamp</span><span class="o">.</span><span class="n">touch</span><span class="p">()</span>
-</span><span id="line-394">
-</span><span id="line-395">    <span class="k">return</span> <span class="p">(</span>
-</span><span id="line-396">        <span class="sa">f</span><span class="s2">"Tip: Enable tab-completion for tu by running:</span><span class="se">\n</span><span class="s2">"</span>
-</span><span id="line-397">        <span class="sa">f</span><span class="s2">"    tu --install-completion </span><span class="si">{</span><span class="n">shell</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
-</span><span id="line-398">    <span class="p">)</span></div>
+</span><span id="line-371"><span class="k">def</span><span class="w"> </span><span class="nf">check_completion_hint</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+</span><span id="line-372"><span class="w">    </span><span class="sd">"""Return a hint string if completion is not installed, else None.</span>
+</span><span id="line-373">
+</span><span id="line-374"><span class="sd">    Uses a stamp file to avoid nagging on every invocation — shows the hint</span>
+</span><span id="line-375"><span class="sd">    at most once per day.</span>
+</span><span id="line-376"><span class="sd">    """</span>
+</span><span id="line-377">    <span class="n">shell</span> <span class="o">=</span> <span class="n">_detect_shell</span><span class="p">()</span>
+</span><span id="line-378">
+</span><span id="line-379">    <span class="k">if</span> <span class="n">is_completion_installed</span><span class="p">(</span><span class="n">shell</span><span class="p">):</span>
+</span><span id="line-380">        <span class="k">return</span> <span class="kc">None</span>
+</span><span id="line-381">
+</span><span id="line-382">    <span class="c1"># Rate-limit: check at most once per day using a stamp file</span>
+</span><span id="line-383">    <span class="n">stamp</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".config"</span> <span class="o">/</span> <span class="s2">"tu"</span> <span class="o">/</span> <span class="s2">".completion_hint_stamp"</span>
+</span><span id="line-384">    <span class="k">if</span> <span class="n">stamp</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+</span><span id="line-385">        <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+</span><span id="line-386">        <span class="n">age</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">stamp</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_mtime</span>
+</span><span id="line-387">        <span class="k">if</span> <span class="n">age</span> <span class="o">&lt;</span> <span class="mi">86400</span><span class="p">:</span>  <span class="c1"># 24 hours</span>
+</span><span id="line-388">            <span class="k">return</span> <span class="kc">None</span>
+</span><span id="line-389">
+</span><span id="line-390">    <span class="c1"># Update stamp</span>
+</span><span id="line-391">    <span class="n">stamp</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="line-392">    <span class="n">stamp</span><span class="o">.</span><span class="n">touch</span><span class="p">()</span>
+</span><span id="line-393">
+</span><span id="line-394">    <span class="k">return</span> <span class="p">(</span>
+</span><span id="line-395">        <span class="sa">f</span><span class="s2">"Tip: Enable tab-completion for tu by running:</span><span class="se">\n</span><span class="s2">"</span>
+</span><span id="line-396">        <span class="sa">f</span><span class="s2">"    tu --install-completion </span><span class="si">{</span><span class="n">shell</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
+</span><span id="line-397">    <span class="p">)</span></div>
 
 </span></code></pre></div>
     </div></div>

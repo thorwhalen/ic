@@ -131,14 +131,20 @@
 <p class="rubric">Functions</p>
 <table class="autosummary longtable docutils align-default">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#tu.resolve.infer_command_type" title="tu.resolve.infer_command_type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">infer_command_type</span></code></a>(target)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#tu.resolve.get_command" title="tu.resolve.get_command"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_command</span></code></a>(name[, path])</p></td>
+<td><p>A command by name: from <code class="docutils literal notranslate"><span class="pre">path</span></code> when given, else project-local (<code class="docutils literal notranslate"><span class="pre">.tu/registry.json</span></code>) over global, as <code class="docutils literal notranslate"><span class="pre">tu</span> <span class="pre">--list</span></code> shows them.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#tu.resolve.infer_command_type" title="tu.resolve.infer_command_type"><code class="xref py py-obj docutils literal notranslate"><span class="pre">infer_command_type</span></code></a>(target)</p></td>
 <td><p>Infer command type from target string.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#tu.resolve.infer_default_name" title="tu.resolve.infer_default_name"><code class="xref py py-obj docutils literal notranslate"><span class="pre">infer_default_name</span></code></a>(target, command_type)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#tu.resolve.infer_default_name" title="tu.resolve.infer_default_name"><code class="xref py py-obj docutils literal notranslate"><span class="pre">infer_default_name</span></code></a>(target, command_type)</p></td>
 <td><p>Infer a default command name from the target.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#tu.resolve.is_dotted_name" title="tu.resolve.is_dotted_name"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_dotted_name</span></code></a>(name)</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#tu.resolve.is_dotted_name" title="tu.resolve.is_dotted_name"><code class="xref py py-obj docutils literal notranslate"><span class="pre">is_dotted_name</span></code></a>(name)</p></td>
 <td><p>Check if a name is a dotted Python module name.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#tu.resolve.list_commands" title="tu.resolve.list_commands"><code class="xref py py-obj docutils literal notranslate"><span class="pre">list_commands</span></code></a>([pattern, path])</p></td>
+<td><p>Commands by name: from <code class="docutils literal notranslate"><span class="pre">path</span></code> when given, else project-local over global.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#tu.resolve.resolve_command" title="tu.resolve.resolve_command"><code class="xref py py-obj docutils literal notranslate"><span class="pre">resolve_command</span></code></a>(name)</p></td>
 <td><p>Resolve a command name to a RegisteredCommand.</p></td>
@@ -151,6 +157,17 @@
 </tr>
 </tbody>
 </table>
+<dl class="py function">
+<dt class="sig sig-object py" id="tu.resolve.get_command">
+<span class="sig-prename descclassname"><span class="pre">tu.resolve.</span></span><span class="sig-name descname"><span class="pre">get_command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/tu/resolve.html#get_command"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#tu.resolve.get_command" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#tu.resolve.get_command'">¶</a></dt>
+<dd><p>A command by name: from <code class="docutils literal notranslate"><span class="pre">path</span></code> when given, else project-local
+(<code class="docutils literal notranslate"><span class="pre">.tu/registry.json</span></code>) over global, as <code class="docutils literal notranslate"><span class="pre">tu</span> <span class="pre">--list</span></code> shows them.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Optional" rel="nofollow noopener" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Optional</span></code><svg fill="currentColor" height="1em" stroke="none" viewbox="0 96 960 960" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M188 868q-11-11-11-28t11-28l436-436H400q-17 0-28.5-11.5T360 336q0-17 11.5-28.5T400 296h320q17 0 28.5 11.5T760 336v320q0 17-11.5 28.5T720 696q-17 0-28.5-11.5T680 656V432L244 868q-11 11-28 11t-28-11Z"></path></svg></a>[<a class="reference internal" href="tu.models.html#tu.models.RegisteredCommand" title="tu.models.RegisteredCommand"><code class="xref py py-class docutils literal notranslate"><span class="pre">RegisteredCommand</span></code></a>]</span></p>
+</dd>
+</dl>
+</dd></dl>
 <dl class="py function">
 <dt class="sig sig-object py" id="tu.resolve.infer_command_type">
 <span class="sig-prename descclassname"><span class="pre">tu.resolve.</span></span><span class="sig-name descname"><span class="pre">infer_command_type</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/tu/resolve.html#infer_command_type"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#tu.resolve.infer_command_type" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#tu.resolve.infer_command_type'">¶</a></dt>
@@ -199,6 +216,16 @@
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>True if the name contains a dot (potential Python module).</p>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py function">
+<dt class="sig sig-object py" id="tu.resolve.list_commands">
+<span class="sig-prename descclassname"><span class="pre">tu.resolve.</span></span><span class="sig-name descname"><span class="pre">list_commands</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pattern</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/tu/resolve.html#list_commands"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#tu.resolve.list_commands" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#tu.resolve.list_commands'">¶</a></dt>
+<dd><p>Commands by name: from <code class="docutils literal notranslate"><span class="pre">path</span></code> when given, else project-local over global.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" rel="nofollow noopener" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code><svg fill="currentColor" height="1em" stroke="none" viewbox="0 96 960 960" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M188 868q-11-11-11-28t11-28l436-436H400q-17 0-28.5-11.5T360 336q0-17 11.5-28.5T400 296h320q17 0 28.5 11.5T760 336v320q0 17-11.5 28.5T720 696q-17 0-28.5-11.5T680 656V432L244 868q-11 11-28 11t-28-11Z"></path></svg></a>[<a class="reference internal" href="tu.models.html#tu.models.RegisteredCommand" title="tu.models.RegisteredCommand"><code class="xref py py-class docutils literal notranslate"><span class="pre">RegisteredCommand</span></code></a>]</span></p>
 </dd>
 </dl>
 </dd></dl>
@@ -261,9 +288,11 @@ If not found: (None, False)</p>
 </div></div><aside class="hidden text-sm xl:block" id="right-sidebar">
 <div class="sticky top-16 -mt-10 max-h-[calc(100vh-5rem)] h-full overflow-y-auto pt-6 space-y-2"><p class="font-medium">On this page</p>
 <ul>
+<li><a :data-current="activeSection === '#tu.resolve.get_command'" class="reference internal" href="#tu.resolve.get_command"><code class="docutils literal notranslate"><span class="pre">get_command()</span></code></a></li>
 <li><a :data-current="activeSection === '#tu.resolve.infer_command_type'" class="reference internal" href="#tu.resolve.infer_command_type"><code class="docutils literal notranslate"><span class="pre">infer_command_type()</span></code></a></li>
 <li><a :data-current="activeSection === '#tu.resolve.infer_default_name'" class="reference internal" href="#tu.resolve.infer_default_name"><code class="docutils literal notranslate"><span class="pre">infer_default_name()</span></code></a></li>
 <li><a :data-current="activeSection === '#tu.resolve.is_dotted_name'" class="reference internal" href="#tu.resolve.is_dotted_name"><code class="docutils literal notranslate"><span class="pre">is_dotted_name()</span></code></a></li>
+<li><a :data-current="activeSection === '#tu.resolve.list_commands'" class="reference internal" href="#tu.resolve.list_commands"><code class="docutils literal notranslate"><span class="pre">list_commands()</span></code></a></li>
 <li><a :data-current="activeSection === '#tu.resolve.resolve_command'" class="reference internal" href="#tu.resolve.resolve_command"><code class="docutils literal notranslate"><span class="pre">resolve_command()</span></code></a></li>
 <li><a :data-current="activeSection === '#tu.resolve.suggest_commands'" class="reference internal" href="#tu.resolve.suggest_commands"><code class="docutils literal notranslate"><span class="pre">suggest_commands()</span></code></a></li>
 <li><a :data-current="activeSection === '#tu.resolve.validate_name'" class="reference internal" href="#tu.resolve.validate_name"><code class="docutils literal notranslate"><span class="pre">validate_name()</span></code></a></li>

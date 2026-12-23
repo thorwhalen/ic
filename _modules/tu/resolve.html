@@ -176,196 +176,222 @@
 <span></span><code><span id="line-1"><span class="sd">"""Command name resolution for tu."""</span>
 </span><span id="line-2">
 </span><span id="line-3"><span class="kn">import</span><span class="w"> </span><span class="nn">difflib</span>
-</span><span id="line-4"><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span>
-</span><span id="line-5">
-</span><span id="line-6"><span class="kn">from</span><span class="w"> </span><span class="nn">.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">InvalidNameError</span><span class="p">,</span> <span class="n">UnknownCommandError</span>
-</span><span id="line-7"><span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">CommandType</span><span class="p">,</span> <span class="n">RegisteredCommand</span>
-</span><span id="line-8"><span class="kn">from</span><span class="w"> </span><span class="nn">.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_command</span><span class="p">,</span> <span class="n">list_commands</span>
-</span><span id="line-9">
-</span><span id="line-10">
+</span><span id="line-4"><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+</span><span id="line-5"><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span>
+</span><span id="line-6">
+</span><span id="line-7"><span class="kn">from</span><span class="w"> </span><span class="nn">.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">InvalidNameError</span><span class="p">,</span> <span class="n">UnknownCommandError</span>
+</span><span id="line-8"><span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">CommandType</span><span class="p">,</span> <span class="n">RegisteredCommand</span>
+</span><span id="line-9"><span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">registry</span> <span class="k">as</span> <span class="n">_registry</span>
+</span><span id="line-10"><span class="kn">from</span><span class="w"> </span><span class="nn">.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_layered_registry</span>
+</span><span id="line-11">
+</span><span id="line-12">
+<div class="viewcode-block" id="get_command">
+<a class="viewcode-back" href="../../_autosummary/tu.resolve.html#tu.resolve.get_command">[docs]</a>
+</span><span id="line-13"><span class="k">def</span><span class="w"> </span><span class="nf">get_command</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">RegisteredCommand</span><span class="p">]:</span>
+</span><span id="line-14"><span class="w">    </span><span class="sd">"""A command by name: from ``path`` when given, else project-local</span>
+</span><span id="line-15"><span class="sd">    (``.tu/registry.json``) over global, as ``tu --list`` shows them."""</span>
+</span><span id="line-16">    <span class="k">if</span> <span class="n">path</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="line-17">        <span class="k">return</span> <span class="n">_registry</span><span class="o">.</span><span class="n">get_command</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span>
+</span><span id="line-18">    <span class="k">return</span> <span class="n">load_layered_registry</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></div>
+
+</span><span id="line-19">
+</span><span id="line-20">
+<div class="viewcode-block" id="list_commands">
+<a class="viewcode-back" href="../../_autosummary/tu.resolve.html#tu.resolve.list_commands">[docs]</a>
+</span><span id="line-21"><span class="k">def</span><span class="w"> </span><span class="nf">list_commands</span><span class="p">(</span>
+</span><span id="line-22">    <span class="n">pattern</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span id="line-23"><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">RegisteredCommand</span><span class="p">]:</span>
+</span><span id="line-24"><span class="w">    </span><span class="sd">"""Commands by name: from ``path`` when given, else project-local over global."""</span>
+</span><span id="line-25">    <span class="k">if</span> <span class="n">path</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="line-26">        <span class="k">return</span> <span class="n">_registry</span><span class="o">.</span><span class="n">list_commands</span><span class="p">(</span><span class="n">pattern</span><span class="p">,</span> <span class="n">path</span><span class="p">)</span>
+</span><span id="line-27">    <span class="n">commands</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">load_layered_registry</span><span class="p">()</span><span class="o">.</span><span class="n">values</span><span class="p">(),</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">c</span><span class="p">:</span> <span class="n">c</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+</span><span id="line-28">    <span class="k">if</span> <span class="n">pattern</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="line-29">        <span class="k">return</span> <span class="n">commands</span>
+</span><span id="line-30">    <span class="k">return</span> <span class="p">[</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">commands</span> <span class="k">if</span> <span class="n">pattern</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="n">c</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()]</span></div>
+
+</span><span id="line-31">
+</span><span id="line-32">
 <div class="viewcode-block" id="is_dotted_name">
 <a class="viewcode-back" href="../../_autosummary/tu.resolve.html#tu.resolve.is_dotted_name">[docs]</a>
-</span><span id="line-11"><span class="k">def</span><span class="w"> </span><span class="nf">is_dotted_name</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-</span><span id="line-12"><span class="w">    </span><span class="sd">"""Check if a name is a dotted Python module name.</span>
-</span><span id="line-13">
-</span><span id="line-14"><span class="sd">    Args:</span>
-</span><span id="line-15"><span class="sd">        name: Command name to check.</span>
-</span><span id="line-16">
-</span><span id="line-17"><span class="sd">    Returns:</span>
-</span><span id="line-18"><span class="sd">        True if the name contains a dot (potential Python module).</span>
-</span><span id="line-19"><span class="sd">    """</span>
-</span><span id="line-20">    <span class="k">return</span> <span class="s2">"."</span> <span class="ow">in</span> <span class="n">name</span></div>
+</span><span id="line-33"><span class="k">def</span><span class="w"> </span><span class="nf">is_dotted_name</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+</span><span id="line-34"><span class="w">    </span><span class="sd">"""Check if a name is a dotted Python module name.</span>
+</span><span id="line-35">
+</span><span id="line-36"><span class="sd">    Args:</span>
+</span><span id="line-37"><span class="sd">        name: Command name to check.</span>
+</span><span id="line-38">
+</span><span id="line-39"><span class="sd">    Returns:</span>
+</span><span id="line-40"><span class="sd">        True if the name contains a dot (potential Python module).</span>
+</span><span id="line-41"><span class="sd">    """</span>
+</span><span id="line-42">    <span class="k">return</span> <span class="s2">"."</span> <span class="ow">in</span> <span class="n">name</span></div>
 
-</span><span id="line-21">
-</span><span id="line-22">
+</span><span id="line-43">
+</span><span id="line-44">
 <div class="viewcode-block" id="validate_name">
 <a class="viewcode-back" href="../../_autosummary/tu.resolve.html#tu.resolve.validate_name">[docs]</a>
-</span><span id="line-23"><span class="k">def</span><span class="w"> </span><span class="nf">validate_name</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="line-24"><span class="w">    </span><span class="sd">"""Validate a command name.</span>
-</span><span id="line-25">
-</span><span id="line-26"><span class="sd">    Args:</span>
-</span><span id="line-27"><span class="sd">        name: Command name to validate.</span>
-</span><span id="line-28">
-</span><span id="line-29"><span class="sd">    Raises:</span>
-</span><span id="line-30"><span class="sd">        InvalidNameError: If the name is invalid.</span>
-</span><span id="line-31"><span class="sd">    """</span>
-</span><span id="line-32">    <span class="k">if</span> <span class="ow">not</span> <span class="n">name</span><span class="p">:</span>
-</span><span id="line-33">        <span class="k">raise</span> <span class="n">InvalidNameError</span><span class="p">(</span><span class="s2">"Command name cannot be empty."</span><span class="p">)</span>
-</span><span id="line-34">
-</span><span id="line-35">    <span class="c1"># Check for invalid characters</span>
-</span><span id="line-36">    <span class="c1"># Allow: alphanumeric, underscore, dash, dot, colon</span>
-</span><span id="line-37">    <span class="c1"># Colon is used for namespace separators</span>
-</span><span id="line-38">    <span class="n">valid_chars</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="s2">"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-.:"</span><span class="p">)</span>
-</span><span id="line-39">    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">c</span> <span class="ow">in</span> <span class="n">valid_chars</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">name</span><span class="p">):</span>
-</span><span id="line-40">        <span class="k">raise</span> <span class="n">InvalidNameError</span><span class="p">(</span>
-</span><span id="line-41">            <span class="sa">f</span><span class="s2">"Invalid command name '</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">'. "</span>
-</span><span id="line-42">            <span class="s2">"Only alphanumeric characters, underscores, dashes, dots, and colons are allowed."</span>
-</span><span id="line-43">        <span class="p">)</span>
-</span><span id="line-44">
-</span><span id="line-45">    <span class="c1"># Check for consecutive colons</span>
-</span><span id="line-46">    <span class="k">if</span> <span class="s2">"::"</span> <span class="ow">in</span> <span class="n">name</span><span class="p">:</span>
-</span><span id="line-47">        <span class="k">raise</span> <span class="n">InvalidNameError</span><span class="p">(</span>
-</span><span id="line-48">            <span class="sa">f</span><span class="s2">"Invalid command name '</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">'. "</span>
-</span><span id="line-49">            <span class="s2">"Double colons are not allowed."</span>
-</span><span id="line-50">        <span class="p">)</span>
-</span><span id="line-51">
-</span><span id="line-52">    <span class="c1"># Check for leading/trailing colons</span>
-</span><span id="line-53">    <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">":"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">name</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">":"</span><span class="p">):</span>
-</span><span id="line-54">        <span class="k">raise</span> <span class="n">InvalidNameError</span><span class="p">(</span>
-</span><span id="line-55">            <span class="sa">f</span><span class="s2">"Invalid command name '</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">'. "</span>
-</span><span id="line-56">            <span class="s2">"Command names cannot start or end with a colon."</span>
-</span><span id="line-57">        <span class="p">)</span></div>
+</span><span id="line-45"><span class="k">def</span><span class="w"> </span><span class="nf">validate_name</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="line-46"><span class="w">    </span><span class="sd">"""Validate a command name.</span>
+</span><span id="line-47">
+</span><span id="line-48"><span class="sd">    Args:</span>
+</span><span id="line-49"><span class="sd">        name: Command name to validate.</span>
+</span><span id="line-50">
+</span><span id="line-51"><span class="sd">    Raises:</span>
+</span><span id="line-52"><span class="sd">        InvalidNameError: If the name is invalid.</span>
+</span><span id="line-53"><span class="sd">    """</span>
+</span><span id="line-54">    <span class="k">if</span> <span class="ow">not</span> <span class="n">name</span><span class="p">:</span>
+</span><span id="line-55">        <span class="k">raise</span> <span class="n">InvalidNameError</span><span class="p">(</span><span class="s2">"Command name cannot be empty."</span><span class="p">)</span>
+</span><span id="line-56">
+</span><span id="line-57">    <span class="c1"># Check for invalid characters</span>
+</span><span id="line-58">    <span class="c1"># Allow: alphanumeric, underscore, dash, dot, colon</span>
+</span><span id="line-59">    <span class="c1"># Colon is used for namespace separators</span>
+</span><span id="line-60">    <span class="n">valid_chars</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="s2">"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-.:"</span><span class="p">)</span>
+</span><span id="line-61">    <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="n">c</span> <span class="ow">in</span> <span class="n">valid_chars</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">name</span><span class="p">):</span>
+</span><span id="line-62">        <span class="k">raise</span> <span class="n">InvalidNameError</span><span class="p">(</span>
+</span><span id="line-63">            <span class="sa">f</span><span class="s2">"Invalid command name '</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">'. "</span>
+</span><span id="line-64">            <span class="s2">"Only alphanumeric characters, underscores, dashes, dots, and colons are allowed."</span>
+</span><span id="line-65">        <span class="p">)</span>
+</span><span id="line-66">
+</span><span id="line-67">    <span class="c1"># Check for consecutive colons</span>
+</span><span id="line-68">    <span class="k">if</span> <span class="s2">"::"</span> <span class="ow">in</span> <span class="n">name</span><span class="p">:</span>
+</span><span id="line-69">        <span class="k">raise</span> <span class="n">InvalidNameError</span><span class="p">(</span>
+</span><span id="line-70">            <span class="sa">f</span><span class="s2">"Invalid command name '</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">'. "</span>
+</span><span id="line-71">            <span class="s2">"Double colons are not allowed."</span>
+</span><span id="line-72">        <span class="p">)</span>
+</span><span id="line-73">
+</span><span id="line-74">    <span class="c1"># Check for leading/trailing colons</span>
+</span><span id="line-75">    <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">":"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">name</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">":"</span><span class="p">):</span>
+</span><span id="line-76">        <span class="k">raise</span> <span class="n">InvalidNameError</span><span class="p">(</span>
+</span><span id="line-77">            <span class="sa">f</span><span class="s2">"Invalid command name '</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">'. "</span>
+</span><span id="line-78">            <span class="s2">"Command names cannot start or end with a colon."</span>
+</span><span id="line-79">        <span class="p">)</span></div>
 
-</span><span id="line-58">
-</span><span id="line-59">
+</span><span id="line-80">
+</span><span id="line-81">
 <div class="viewcode-block" id="infer_command_type">
 <a class="viewcode-back" href="../../_autosummary/tu.resolve.html#tu.resolve.infer_command_type">[docs]</a>
-</span><span id="line-60"><span class="k">def</span><span class="w"> </span><span class="nf">infer_command_type</span><span class="p">(</span><span class="n">target</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CommandType</span><span class="p">:</span>
-</span><span id="line-61"><span class="w">    </span><span class="sd">"""Infer command type from target string.</span>
-</span><span id="line-62">
-</span><span id="line-63"><span class="sd">    Args:</span>
-</span><span id="line-64"><span class="sd">        target: Target string to analyze.</span>
-</span><span id="line-65">
-</span><span id="line-66"><span class="sd">    Returns:</span>
-</span><span id="line-67"><span class="sd">        Inferred command type.</span>
-</span><span id="line-68"><span class="sd">    """</span>
-</span><span id="line-69">    <span class="c1"># Check for python_callable pattern: module:function</span>
-</span><span id="line-70">    <span class="c1"># Format is module:function or package.module:function</span>
-</span><span id="line-71">    <span class="k">if</span> <span class="s2">":"</span> <span class="ow">in</span> <span class="n">target</span> <span class="ow">and</span> <span class="s2">" "</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">target</span><span class="p">:</span>
-</span><span id="line-72">        <span class="c1"># Looks like module:function</span>
-</span><span id="line-73">        <span class="n">parts</span> <span class="o">=</span> <span class="n">target</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">":"</span><span class="p">)</span>
-</span><span id="line-74">        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
-</span><span id="line-75">            <span class="c1"># If it has a colon and no spaces, treat as callable</span>
-</span><span id="line-76">            <span class="k">return</span> <span class="s2">"python_callable"</span>
-</span><span id="line-77">
-</span><span id="line-78">    <span class="c1"># Check for python_module pattern: dotted name</span>
-</span><span id="line-79">    <span class="k">if</span> <span class="s2">"."</span> <span class="ow">in</span> <span class="n">target</span> <span class="ow">and</span> <span class="s2">" "</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">target</span><span class="p">:</span>
-</span><span id="line-80">        <span class="c1"># Try to import to confirm it's a module</span>
-</span><span id="line-81">        <span class="k">try</span><span class="p">:</span>
-</span><span id="line-82">            <span class="c1"># Don't actually import, just check the pattern</span>
-</span><span id="line-83">            <span class="c1"># A simple heuristic: if it looks like a.b.c and no slashes, it's probably a module</span>
-</span><span id="line-84">            <span class="k">if</span> <span class="s2">"/"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">target</span> <span class="ow">and</span> <span class="s2">"</span><span class="se">\\</span><span class="s2">"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">target</span><span class="p">:</span>
-</span><span id="line-85">                <span class="k">return</span> <span class="s2">"python_module"</span>
-</span><span id="line-86">        <span class="k">except</span><span class="p">:</span>
-</span><span id="line-87">            <span class="k">pass</span>
-</span><span id="line-88">
-</span><span id="line-89">    <span class="c1"># Default to shell command</span>
-</span><span id="line-90">    <span class="k">return</span> <span class="s2">"shell"</span></div>
+</span><span id="line-82"><span class="k">def</span><span class="w"> </span><span class="nf">infer_command_type</span><span class="p">(</span><span class="n">target</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CommandType</span><span class="p">:</span>
+</span><span id="line-83"><span class="w">    </span><span class="sd">"""Infer command type from target string.</span>
+</span><span id="line-84">
+</span><span id="line-85"><span class="sd">    Args:</span>
+</span><span id="line-86"><span class="sd">        target: Target string to analyze.</span>
+</span><span id="line-87">
+</span><span id="line-88"><span class="sd">    Returns:</span>
+</span><span id="line-89"><span class="sd">        Inferred command type.</span>
+</span><span id="line-90"><span class="sd">    """</span>
+</span><span id="line-91">    <span class="c1"># Check for python_callable pattern: module:function</span>
+</span><span id="line-92">    <span class="c1"># Format is module:function or package.module:function</span>
+</span><span id="line-93">    <span class="k">if</span> <span class="s2">":"</span> <span class="ow">in</span> <span class="n">target</span> <span class="ow">and</span> <span class="s2">" "</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">target</span><span class="p">:</span>
+</span><span id="line-94">        <span class="c1"># Looks like module:function</span>
+</span><span id="line-95">        <span class="n">parts</span> <span class="o">=</span> <span class="n">target</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">":"</span><span class="p">)</span>
+</span><span id="line-96">        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span><span class="p">:</span>
+</span><span id="line-97">            <span class="c1"># If it has a colon and no spaces, treat as callable</span>
+</span><span id="line-98">            <span class="k">return</span> <span class="s2">"python_callable"</span>
+</span><span id="line-99">
+</span><span id="line-100">    <span class="c1"># Check for python_module pattern: dotted name</span>
+</span><span id="line-101">    <span class="k">if</span> <span class="s2">"."</span> <span class="ow">in</span> <span class="n">target</span> <span class="ow">and</span> <span class="s2">" "</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">target</span><span class="p">:</span>
+</span><span id="line-102">        <span class="c1"># Try to import to confirm it's a module</span>
+</span><span id="line-103">        <span class="k">try</span><span class="p">:</span>
+</span><span id="line-104">            <span class="c1"># Don't actually import, just check the pattern</span>
+</span><span id="line-105">            <span class="c1"># A simple heuristic: if it looks like a.b.c and no slashes, it's probably a module</span>
+</span><span id="line-106">            <span class="k">if</span> <span class="s2">"/"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">target</span> <span class="ow">and</span> <span class="s2">"</span><span class="se">\\</span><span class="s2">"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">target</span><span class="p">:</span>
+</span><span id="line-107">                <span class="k">return</span> <span class="s2">"python_module"</span>
+</span><span id="line-108">        <span class="k">except</span><span class="p">:</span>
+</span><span id="line-109">            <span class="k">pass</span>
+</span><span id="line-110">
+</span><span id="line-111">    <span class="c1"># Default to shell command</span>
+</span><span id="line-112">    <span class="k">return</span> <span class="s2">"shell"</span></div>
 
-</span><span id="line-91">
-</span><span id="line-92">
+</span><span id="line-113">
+</span><span id="line-114">
 <div class="viewcode-block" id="infer_default_name">
 <a class="viewcode-back" href="../../_autosummary/tu.resolve.html#tu.resolve.infer_default_name">[docs]</a>
-</span><span id="line-93"><span class="k">def</span><span class="w"> </span><span class="nf">infer_default_name</span><span class="p">(</span><span class="n">target</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">command_type</span><span class="p">:</span> <span class="n">CommandType</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-</span><span id="line-94"><span class="w">    </span><span class="sd">"""Infer a default command name from the target.</span>
-</span><span id="line-95">
-</span><span id="line-96"><span class="sd">    Args:</span>
-</span><span id="line-97"><span class="sd">        target: Target string.</span>
-</span><span id="line-98"><span class="sd">        command_type: Type of command.</span>
-</span><span id="line-99">
-</span><span id="line-100"><span class="sd">    Returns:</span>
-</span><span id="line-101"><span class="sd">        Inferred default name.</span>
-</span><span id="line-102"><span class="sd">    """</span>
-</span><span id="line-103">    <span class="k">if</span> <span class="n">command_type</span> <span class="o">==</span> <span class="s2">"python_module"</span><span class="p">:</span>
-</span><span id="line-104">        <span class="c1"># Use last segment: mypkg.mymodule -&gt; mymodule</span>
-</span><span id="line-105">        <span class="k">return</span> <span class="n">target</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"."</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
-</span><span id="line-106">
-</span><span id="line-107">    <span class="k">elif</span> <span class="n">command_type</span> <span class="o">==</span> <span class="s2">"python_callable"</span><span class="p">:</span>
-</span><span id="line-108">        <span class="c1"># Use function name: mypkg.mymodule:main -&gt; main</span>
-</span><span id="line-109">        <span class="k">if</span> <span class="s2">":"</span> <span class="ow">in</span> <span class="n">target</span><span class="p">:</span>
-</span><span id="line-110">            <span class="k">return</span> <span class="n">target</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">":"</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
-</span><span id="line-111">        <span class="k">return</span> <span class="n">target</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"."</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
-</span><span id="line-112">
-</span><span id="line-113">    <span class="k">else</span><span class="p">:</span>  <span class="c1"># shell</span>
-</span><span id="line-114">        <span class="c1"># If it's a path, use basename</span>
-</span><span id="line-115">        <span class="k">if</span> <span class="s2">"/"</span> <span class="ow">in</span> <span class="n">target</span> <span class="ow">or</span> <span class="s2">"</span><span class="se">\\</span><span class="s2">"</span> <span class="ow">in</span> <span class="n">target</span><span class="p">:</span>
-</span><span id="line-116">            <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-</span><span id="line-117">            <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
-</span><span id="line-118">        <span class="c1"># If it's a simple command, use as-is</span>
-</span><span id="line-119">        <span class="k">return</span> <span class="n">target</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="s2">" "</span> <span class="ow">in</span> <span class="n">target</span> <span class="k">else</span> <span class="n">target</span></div>
-
-</span><span id="line-120">
+</span><span id="line-115"><span class="k">def</span><span class="w"> </span><span class="nf">infer_default_name</span><span class="p">(</span><span class="n">target</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">command_type</span><span class="p">:</span> <span class="n">CommandType</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="line-116"><span class="w">    </span><span class="sd">"""Infer a default command name from the target.</span>
+</span><span id="line-117">
+</span><span id="line-118"><span class="sd">    Args:</span>
+</span><span id="line-119"><span class="sd">        target: Target string.</span>
+</span><span id="line-120"><span class="sd">        command_type: Type of command.</span>
 </span><span id="line-121">
+</span><span id="line-122"><span class="sd">    Returns:</span>
+</span><span id="line-123"><span class="sd">        Inferred default name.</span>
+</span><span id="line-124"><span class="sd">    """</span>
+</span><span id="line-125">    <span class="k">if</span> <span class="n">command_type</span> <span class="o">==</span> <span class="s2">"python_module"</span><span class="p">:</span>
+</span><span id="line-126">        <span class="c1"># Use last segment: mypkg.mymodule -&gt; mymodule</span>
+</span><span id="line-127">        <span class="k">return</span> <span class="n">target</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"."</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+</span><span id="line-128">
+</span><span id="line-129">    <span class="k">elif</span> <span class="n">command_type</span> <span class="o">==</span> <span class="s2">"python_callable"</span><span class="p">:</span>
+</span><span id="line-130">        <span class="c1"># Use function name: mypkg.mymodule:main -&gt; main</span>
+</span><span id="line-131">        <span class="k">if</span> <span class="s2">":"</span> <span class="ow">in</span> <span class="n">target</span><span class="p">:</span>
+</span><span id="line-132">            <span class="k">return</span> <span class="n">target</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">":"</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+</span><span id="line-133">        <span class="k">return</span> <span class="n">target</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"."</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+</span><span id="line-134">
+</span><span id="line-135">    <span class="k">else</span><span class="p">:</span>  <span class="c1"># shell</span>
+</span><span id="line-136">        <span class="c1"># If it's a path, use basename</span>
+</span><span id="line-137">        <span class="k">if</span> <span class="s2">"/"</span> <span class="ow">in</span> <span class="n">target</span> <span class="ow">or</span> <span class="s2">"</span><span class="se">\\</span><span class="s2">"</span> <span class="ow">in</span> <span class="n">target</span><span class="p">:</span>
+</span><span id="line-138">            <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+</span><span id="line-139">            <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">basename</span><span class="p">(</span><span class="n">target</span><span class="p">)</span>
+</span><span id="line-140">        <span class="c1"># If it's a simple command, use as-is</span>
+</span><span id="line-141">        <span class="k">return</span> <span class="n">target</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="s2">" "</span> <span class="ow">in</span> <span class="n">target</span> <span class="k">else</span> <span class="n">target</span></div>
+
+</span><span id="line-142">
+</span><span id="line-143">
 <div class="viewcode-block" id="resolve_command">
 <a class="viewcode-back" href="../../_autosummary/tu.resolve.html#tu.resolve.resolve_command">[docs]</a>
-</span><span id="line-122"><span class="k">def</span><span class="w"> </span><span class="nf">resolve_command</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Optional</span><span class="p">[</span><span class="n">RegisteredCommand</span><span class="p">],</span> <span class="nb">bool</span><span class="p">]:</span>
-</span><span id="line-123"><span class="w">    </span><span class="sd">"""Resolve a command name to a RegisteredCommand.</span>
-</span><span id="line-124">
-</span><span id="line-125"><span class="sd">    Supports resolving by command name or alias.</span>
-</span><span id="line-126">
-</span><span id="line-127"><span class="sd">    Args:</span>
-</span><span id="line-128"><span class="sd">        name: Command name or alias to resolve.</span>
-</span><span id="line-129">
-</span><span id="line-130"><span class="sd">    Returns:</span>
-</span><span id="line-131"><span class="sd">        Tuple of (RegisteredCommand or None, is_dotted_fallback).</span>
-</span><span id="line-132"><span class="sd">        If found in registry: (command, False)</span>
-</span><span id="line-133"><span class="sd">        If using dotted-name rule: (None, True)</span>
-</span><span id="line-134"><span class="sd">        If not found: (None, False)</span>
-</span><span id="line-135"><span class="sd">    """</span>
-</span><span id="line-136">    <span class="c1"># First, try to find in registry by name</span>
-</span><span id="line-137">    <span class="n">command</span> <span class="o">=</span> <span class="n">get_command</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
-</span><span id="line-138">    <span class="k">if</span> <span class="n">command</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="line-139">        <span class="k">return</span> <span class="p">(</span><span class="n">command</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
-</span><span id="line-140">
-</span><span id="line-141">    <span class="c1"># Try to find by alias</span>
-</span><span id="line-142">    <span class="n">all_commands</span> <span class="o">=</span> <span class="n">list_commands</span><span class="p">()</span>
-</span><span id="line-143">    <span class="k">for</span> <span class="n">cmd</span> <span class="ow">in</span> <span class="n">all_commands</span><span class="p">:</span>
-</span><span id="line-144">        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">cmd</span><span class="o">.</span><span class="n">aliases</span><span class="p">:</span>
-</span><span id="line-145">            <span class="k">return</span> <span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+</span><span id="line-144"><span class="k">def</span><span class="w"> </span><span class="nf">resolve_command</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Optional</span><span class="p">[</span><span class="n">RegisteredCommand</span><span class="p">],</span> <span class="nb">bool</span><span class="p">]:</span>
+</span><span id="line-145"><span class="w">    </span><span class="sd">"""Resolve a command name to a RegisteredCommand.</span>
 </span><span id="line-146">
-</span><span id="line-147">    <span class="c1"># If not found and contains a dot, use dotted-name rule</span>
-</span><span id="line-148">    <span class="k">if</span> <span class="n">is_dotted_name</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
-</span><span id="line-149">        <span class="k">return</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
-</span><span id="line-150">
-</span><span id="line-151">    <span class="c1"># Not found</span>
-</span><span id="line-152">    <span class="k">return</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span></div>
+</span><span id="line-147"><span class="sd">    Supports resolving by command name or alias.</span>
+</span><span id="line-148">
+</span><span id="line-149"><span class="sd">    Args:</span>
+</span><span id="line-150"><span class="sd">        name: Command name or alias to resolve.</span>
+</span><span id="line-151">
+</span><span id="line-152"><span class="sd">    Returns:</span>
+</span><span id="line-153"><span class="sd">        Tuple of (RegisteredCommand or None, is_dotted_fallback).</span>
+</span><span id="line-154"><span class="sd">        If found in registry: (command, False)</span>
+</span><span id="line-155"><span class="sd">        If using dotted-name rule: (None, True)</span>
+</span><span id="line-156"><span class="sd">        If not found: (None, False)</span>
+</span><span id="line-157"><span class="sd">    """</span>
+</span><span id="line-158">    <span class="c1"># First, try to find in registry by name (project-local over global)</span>
+</span><span id="line-159">    <span class="n">command</span> <span class="o">=</span> <span class="n">get_command</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+</span><span id="line-160">    <span class="k">if</span> <span class="n">command</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="line-161">        <span class="k">return</span> <span class="p">(</span><span class="n">command</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+</span><span id="line-162">
+</span><span id="line-163">    <span class="c1"># Try to find by alias</span>
+</span><span id="line-164">    <span class="k">for</span> <span class="n">cmd</span> <span class="ow">in</span> <span class="n">list_commands</span><span class="p">():</span>
+</span><span id="line-165">        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">cmd</span><span class="o">.</span><span class="n">aliases</span><span class="p">:</span>
+</span><span id="line-166">            <span class="k">return</span> <span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+</span><span id="line-167">
+</span><span id="line-168">    <span class="c1"># If not found and contains a dot, use dotted-name rule</span>
+</span><span id="line-169">    <span class="k">if</span> <span class="n">is_dotted_name</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+</span><span id="line-170">        <span class="k">return</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">True</span><span class="p">)</span>
+</span><span id="line-171">
+</span><span id="line-172">    <span class="c1"># Not found</span>
+</span><span id="line-173">    <span class="k">return</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span></div>
 
-</span><span id="line-153">
-</span><span id="line-154">
+</span><span id="line-174">
+</span><span id="line-175">
 <div class="viewcode-block" id="suggest_commands">
 <a class="viewcode-back" href="../../_autosummary/tu.resolve.html#tu.resolve.suggest_commands">[docs]</a>
-</span><span id="line-155"><span class="k">def</span><span class="w"> </span><span class="nf">suggest_commands</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">max_suggestions</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-</span><span id="line-156"><span class="w">    </span><span class="sd">"""Suggest similar command names.</span>
-</span><span id="line-157">
-</span><span id="line-158"><span class="sd">    Args:</span>
-</span><span id="line-159"><span class="sd">        name: Command name that wasn't found.</span>
-</span><span id="line-160"><span class="sd">        max_suggestions: Maximum number of suggestions to return.</span>
-</span><span id="line-161">
-</span><span id="line-162"><span class="sd">    Returns:</span>
-</span><span id="line-163"><span class="sd">        List of suggested command names.</span>
-</span><span id="line-164"><span class="sd">    """</span>
-</span><span id="line-165">    <span class="n">all_commands</span> <span class="o">=</span> <span class="n">list_commands</span><span class="p">()</span>
-</span><span id="line-166">    <span class="n">all_names</span> <span class="o">=</span> <span class="p">[</span><span class="n">cmd</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">cmd</span> <span class="ow">in</span> <span class="n">all_commands</span><span class="p">]</span>
-</span><span id="line-167">
-</span><span id="line-168">    <span class="c1"># Use difflib to find close matches</span>
-</span><span id="line-169">    <span class="n">suggestions</span> <span class="o">=</span> <span class="n">difflib</span><span class="o">.</span><span class="n">get_close_matches</span><span class="p">(</span>
-</span><span id="line-170">        <span class="n">name</span><span class="p">,</span>
-</span><span id="line-171">        <span class="n">all_names</span><span class="p">,</span>
-</span><span id="line-172">        <span class="n">n</span><span class="o">=</span><span class="n">max_suggestions</span><span class="p">,</span>
-</span><span id="line-173">        <span class="n">cutoff</span><span class="o">=</span><span class="mf">0.6</span>
-</span><span id="line-174">    <span class="p">)</span>
-</span><span id="line-175">
-</span><span id="line-176">    <span class="k">return</span> <span class="n">suggestions</span></div>
+</span><span id="line-176"><span class="k">def</span><span class="w"> </span><span class="nf">suggest_commands</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">max_suggestions</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+</span><span id="line-177"><span class="w">    </span><span class="sd">"""Suggest similar command names.</span>
+</span><span id="line-178">
+</span><span id="line-179"><span class="sd">    Args:</span>
+</span><span id="line-180"><span class="sd">        name: Command name that wasn't found.</span>
+</span><span id="line-181"><span class="sd">        max_suggestions: Maximum number of suggestions to return.</span>
+</span><span id="line-182">
+</span><span id="line-183"><span class="sd">    Returns:</span>
+</span><span id="line-184"><span class="sd">        List of suggested command names.</span>
+</span><span id="line-185"><span class="sd">    """</span>
+</span><span id="line-186">    <span class="n">all_names</span> <span class="o">=</span> <span class="p">[</span><span class="n">cmd</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">cmd</span> <span class="ow">in</span> <span class="n">list_commands</span><span class="p">()]</span>
+</span><span id="line-187">
+</span><span id="line-188">    <span class="c1"># Use difflib to find close matches</span>
+</span><span id="line-189">    <span class="n">suggestions</span> <span class="o">=</span> <span class="n">difflib</span><span class="o">.</span><span class="n">get_close_matches</span><span class="p">(</span>
+</span><span id="line-190">        <span class="n">name</span><span class="p">,</span>
+</span><span id="line-191">        <span class="n">all_names</span><span class="p">,</span>
+</span><span id="line-192">        <span class="n">n</span><span class="o">=</span><span class="n">max_suggestions</span><span class="p">,</span>
+</span><span id="line-193">        <span class="n">cutoff</span><span class="o">=</span><span class="mf">0.6</span>
+</span><span id="line-194">    <span class="p">)</span>
+</span><span id="line-195">
+</span><span id="line-196">    <span class="k">return</span> <span class="n">suggestions</span></div>
 
 </span></code></pre></div>
     </div></div>
