@@ -125,3 +125,28 @@ def test_the_message_on_a_registry_that_cannot_be_read_names_it(
     assert main(["--register", "--name", "x", "echo"]) == 0
     assert str(file) in capsys.readouterr().err
     assert "x" in load_registry(temp_registry)
+
+
+@pytest.mark.parametrize("change", CHANGES)
+def test_a_project_registry_that_cannot_be_read_says_what_to_do(
+    tmp_path, monkeypatch, temp_registry, change
+):
+    _project(tmp_path, monkeypatch, temp_registry)
+    _global(temp_registry, "x")
+    (tmp_path / "proj" / ".tu" / "registry.json").write_text("{")
+    with pytest.raises(RegistryCorruptedError, match="outside the project"):
+        change("x")
+    assert "x" in load_registry(temp_registry)
+
+
+def test_the_repl_goes_on_after_a_registry_that_cannot_be_read(
+    tmp_path, monkeypatch, temp_registry, capsys
+):
+    _project(tmp_path, monkeypatch, temp_registry)
+    (tmp_path / "proj" / ".tu" / "registry.json").write_text("{")
+    lines = iter(["validate x", "exit"])
+    monkeypatch.setattr("builtins.input", lambda *_: next(lines))
+    assert repl.repl() == 0
+    printed = capsys.readouterr()
+    assert "Error: Registry file is corrupted" in printed.out
+    assert "Traceback" not in printed.out + printed.err

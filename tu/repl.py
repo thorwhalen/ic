@@ -301,7 +301,10 @@ def repl() -> int:
                 handle_stats(args)
 
             elif command == "validate":
-                handle_validate(args)
+                try:
+                    handle_validate(args)
+                except TuError as e:
+                    print(f"Error: {e}")
 
             else:
                 print(f"Unknown command: {command}")

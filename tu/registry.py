@@ -112,7 +112,12 @@ def _project_registry_with(name: str) -> Optional[Path]:
 
 def _refuse_if_of_project(name: str) -> None:
     """Refuse to change the global ``name`` where the project's is the one in use."""
-    path = _project_registry_with(name)
+    try:
+        path = _project_registry_with(name)
+    except RegistryCorruptedError as e:
+        raise RegistryCorruptedError(
+            f"{e} To change a global command, run this from outside the project."
+        ) from e
     if path is not None:
         raise UnknownCommandError(
             f"Here, '{name}' is a command of the project, in {path}: edit that file to "
