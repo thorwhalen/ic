@@ -6,7 +6,12 @@ from pathlib import Path
 from typing import Optional
 
 from .models import RegisteredCommand
-from .registry import get_registry_path, load_registry, save_registry
+from .registry import (
+    get_registry_path,
+    load_layered_registry,
+    load_registry,
+    save_registry,
+)
 
 
 def export_registry(output_path: Path, registry_path: Optional[Path] = None) -> None:
@@ -147,12 +152,16 @@ def validate_all_commands(
     """Validate all commands in the registry.
 
     Args:
-        registry_path: Optional path to registry file.
+        registry_path: Optional path to registry file. If None, the commands that run
+            here: the project's over the global ones.
 
     Returns:
         Dictionary mapping command names to error messages (None if valid).
     """
-    commands = load_registry(registry_path)
+    if registry_path is None:
+        commands = load_layered_registry()
+    else:
+        commands = load_registry(registry_path)
     results = {}
 
     for name, command in commands.items():

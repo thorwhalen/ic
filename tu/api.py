@@ -17,6 +17,7 @@ from .models import (
     RunResult,
 )
 from .registry import (
+    _refuse_if_of_project,
     add_command as _add_command,
     get_command,
     list_commands as _list_commands,
@@ -165,31 +166,34 @@ def register_command(
 
 
 def unregister_command(name: str) -> None:
-    """Unregister a command.
+    """Unregister a command of the global registry.
 
     Args:
         name: Command name to unregister.
 
     Raises:
-        UnknownCommandError: If the command doesn't exist.
+        UnknownCommandError: If the command doesn't exist, or is the project's.
     """
+    _refuse_if_of_project(name)
     remove_command(name)
 
 
 def rename_command(old_name: str, new_name: str) -> None:
-    """Rename a command.
+    """Rename a command of the global registry.
 
     Args:
         old_name: Current name of the command.
         new_name: New name for the command.
 
     Raises:
-        UnknownCommandError: If the old command doesn't exist.
+        UnknownCommandError: If the old command doesn't exist, or is the project's.
         NameCollisionError: If the new name already exists.
         InvalidNameError: If the new name is invalid.
     """
     # Validate new name
     validate_name(new_name)
+
+    _refuse_if_of_project(old_name)
 
     # Rename in registry
     _rename_command(old_name, new_name)

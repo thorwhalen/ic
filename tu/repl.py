@@ -5,6 +5,7 @@ from typing import Optional
 
 from . import api
 from .exceptions import TuError
+from .registry import _hidden_name_warning
 
 
 def print_welcome():
@@ -124,6 +125,8 @@ def handle_register(args: list[str]) -> None:
     try:
         cmd = api.register_command(target=args[0])
         print(f"Registered: {cmd.name} ({cmd.type})")
+        if warning := _hidden_name_warning(cmd.name):
+            print(warning)
     except TuError as e:
         print(f"Error: {e}")
 
@@ -150,6 +153,8 @@ def handle_rename(args: list[str]) -> None:
     try:
         api.rename_command(args[0], args[1])
         print(f"Renamed: {args[0]} -> {args[1]}")
+        if warning := _hidden_name_warning(args[1]):
+            print(warning)
     except TuError as e:
         print(f"Error: {e}")
 
@@ -211,11 +216,11 @@ def handle_stats(args: list[str]) -> None:
 def handle_validate(args: list[str]) -> None:
     """Handle validate command."""
     from .utils import validate_all_commands, validate_command
-    from .registry import get_command
+    from .resolve import resolve_command
 
     if args:
-        # Validate specific command
-        cmd = get_command(args[0])
+        # Validate a specific command: the one that runs
+        cmd, _ = resolve_command(args[0])
         if cmd is None:
             print(f"Error: Command '{args[0]}' not found.")
             return

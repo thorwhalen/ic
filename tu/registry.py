@@ -77,7 +77,7 @@ def load_registry(path: Optional[Path] = None) -> dict[str, RegisteredCommand]:
         version = data.get("version", 1)
         if version != 1:
             raise RegistryCorruptedError(
-                f"Unsupported registry version: {version}. "
+                f"Unsupported registry version in {path}: {version}. "
                 "Please back up and recreate your registry."
             )
 
@@ -88,15 +88,47 @@ def load_registry(path: Optional[Path] = None) -> dict[str, RegisteredCommand]:
 
         return commands
 
+    except RegistryCorruptedError:
+        raise
     except json.JSONDecodeError as e:
         raise RegistryCorruptedError(
-            f"Registry file is corrupted: {e}. "
+            f"Registry file is corrupted: {path}: {e}. "
             "Please back up and recreate your registry."
         )
     except Exception as e:
         raise RegistryCorruptedError(
-            f"Failed to load registry: {e}. Please check your registry file."
+            f"Failed to load registry {path}: {e}. "
+            "Please check your registry file."
         )
+
+
+def _project_registry_with(name: str) -> Optional[Path]:
+    """The project's registry file if it has a command ``name`` (hiding a global one)."""
+    path = get_project_registry_path()
+    if path is None or path.resolve() == get_registry_path().resolve():
+        return None
+    return path if name in load_registry(path) else None
+
+
+def _refuse_if_of_project(name: str) -> None:
+    """Refuse to change the global ``name`` where the project's is the one in use."""
+    path = _project_registry_with(name)
+    if path is not None:
+        raise UnknownCommandError(
+            f"Here, '{name}' is a command of the project, in {path}: edit that file to "
+            f"change it. For a global '{name}', run this from outside the project."
+        )
+
+
+def _hidden_name_warning(name: str) -> Optional[str]:
+    """What to say of a global command ``name`` that the project hides, if it does."""
+    try:
+        path = _project_registry_with(name)
+    except RegistryCorruptedError as e:
+        return f"Warning: {e}"
+    if path is None:
+        return None
+    return f"Warning: Here, '{name}' runs the project's command of that name, in {path}."
 
 
 def load_layered_registry() -> dict[str, RegisteredCommand]:

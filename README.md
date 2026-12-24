@@ -221,6 +221,8 @@ This is equivalent to:
 (cd /path/to/project && tu build)
 ```
 
+so the project's own commands (`.tu/registry.json`) are those of that directory.
+
 ## Shell Completion
 
 `tu` supports tab completion for command names and flags. Install it with one command:
@@ -290,6 +292,8 @@ You can override this location with the `IC_REGISTERED_SCRIPTS_JSON_FILE` enviro
 ```bash
 export IC_REGISTERED_SCRIPTS_JSON_FILE=/custom/path/registry.json
 ```
+
+A project can have commands of its own, in a `.tu/registry.json` file at its root. In the project's folders they come before the global ones of the same name. `--register`, `--unregister` and `--rename` change the global registry only: a command of the project is changed in its file.
 
 ### Registry Format
 
