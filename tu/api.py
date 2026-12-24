@@ -9,7 +9,13 @@ from .exceptions import InvalidNameError, UnknownCommandError
 from .execute import execute_plan
 from .history import add_history_entry
 from .log import write_log
-from .models import CommandType, ExecutionPlan, HistoryEntry, RegisteredCommand, RunResult
+from .models import (
+    CommandType,
+    ExecutionPlan,
+    HistoryEntry,
+    RegisteredCommand,
+    RunResult,
+)
 from .registry import (
     add_command as _add_command,
     get_command,
@@ -28,7 +34,9 @@ from .resolve import (
 )
 
 
-def list_commands(pattern: Optional[str] = None, use_layered: bool = True) -> list[RegisteredCommand]:
+def list_commands(
+    pattern: Optional[str] = None, use_layered: bool = True
+) -> list[RegisteredCommand]:
     """List all registered commands.
 
     Args:
@@ -50,13 +58,15 @@ def list_commands(pattern: Optional[str] = None, use_layered: bool = True) -> li
         pattern_lower = pattern.lower()
         return sorted(
             [c for c in commands if pattern_lower in c.name.lower()],
-            key=lambda c: c.name
+            key=lambda c: c.name,
         )
     else:
         return _list_commands(pattern=pattern)
 
 
-def get_command_info(name: str, use_layered: bool = True) -> Optional[RegisteredCommand]:
+def get_command_info(
+    name: str, use_layered: bool = True
+) -> Optional[RegisteredCommand]:
     """Get information about a registered command.
 
     Args:
@@ -85,7 +95,7 @@ def register_command(
     depends_on: Optional[list[str]] = None,
     env: Optional[dict[str, str]] = None,
     timeout: Optional[int] = None,
-    allow_dot_name: bool = False
+    allow_dot_name: bool = False,
 ) -> RegisteredCommand:
     """Register a new command.
 
@@ -195,7 +205,7 @@ def run(
     timeout_override: Optional[int] = None,
     log_output: bool = False,
     log_dir: Optional[Path] = None,
-    track_history: bool = True
+    track_history: bool = True,
 ) -> RunResult:
     """Run a command.
 
@@ -227,7 +237,9 @@ def run(
         # Handle dependencies
         if command.depends_on and not dry_run:
             if verbose:
-                print(f"[VERBOSE] Running dependencies: {', '.join(command.depends_on)}")
+                print(
+                    f"[VERBOSE] Running dependencies: {', '.join(command.depends_on)}"
+                )
             for dep in command.depends_on:
                 dep_result = run(dep, verbose=verbose, track_history=False)
                 if dep_result.returncode != 0:
@@ -250,7 +262,7 @@ def run(
             env=merged_env if command.env else None,
             timeout=timeout,
             dry_run=dry_run,
-            verbose=verbose
+            verbose=verbose,
         )
 
         result = execute_plan(plan, capture_output=capture_output or log_output)
@@ -269,7 +281,7 @@ def run(
                 returncode=result.returncode,
                 executed_at=datetime.now(),
                 duration=result.duration or 0.0,
-                cwd=os.getcwd()
+                cwd=os.getcwd(),
             )
             add_history_entry(entry)
 
@@ -282,7 +294,7 @@ def run(
             target=name,
             args=args,
             dry_run=dry_run,
-            verbose=verbose
+            verbose=verbose,
         )
 
         result = execute_plan(plan, capture_output=capture_output or log_output)
@@ -301,7 +313,7 @@ def run(
                 returncode=result.returncode,
                 executed_at=datetime.now(),
                 duration=result.duration or 0.0,
-                cwd=os.getcwd()
+                cwd=os.getcwd(),
             )
             add_history_entry(entry)
 
@@ -313,8 +325,8 @@ def run(
         if suggestions:
             raise UnknownCommandError(
                 f"Unknown command: {name}\n"
-                f"Did you mean one of these?\n" +
-                "\n".join(f"  - {s}" for s in suggestions)
+                f"Did you mean one of these?\n"
+                + "\n".join(f"  - {s}" for s in suggestions)
             )
         else:
             raise UnknownCommandError(f"Unknown command: {name}")

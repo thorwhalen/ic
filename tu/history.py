@@ -21,7 +21,9 @@ def get_history_path() -> Path:
     return data_dir / "history.json"
 
 
-def load_history(path: Optional[Path] = None, limit: Optional[int] = None) -> list[HistoryEntry]:
+def load_history(
+    path: Optional[Path] = None, limit: Optional[int] = None
+) -> list[HistoryEntry]:
     """Load command execution history.
 
     Args:
@@ -69,9 +71,7 @@ def save_history(entries: list[HistoryEntry], path: Optional[Path] = None) -> No
     # Ensure directory exists
     path.parent.mkdir(parents=True, exist_ok=True)
 
-    data = {
-        "entries": [entry.to_dict() for entry in entries]
-    }
+    data = {"entries": [entry.to_dict() for entry in entries]}
 
     # Atomic write
     temp_path = path.with_suffix(".tmp")
@@ -103,8 +103,7 @@ def add_history_entry(entry: HistoryEntry, max_entries: int = 1000) -> None:
 
 
 def get_command_history(
-    command_name: str,
-    limit: Optional[int] = None
+    command_name: str, limit: Optional[int] = None
 ) -> list[HistoryEntry]:
     """Get history for a specific command.
 

@@ -81,7 +81,7 @@ tu --timeout-override 600 long-task
 tu.register_command(
     target="./script.sh",
     name="task",
-    timeout=300  # 5 minutes
+    timeout=300,  # 5 minutes
 )
 
 # Override when running
@@ -150,11 +150,7 @@ tu t        # Also works - all run the same command
 
 **Python API**:
 ```python
-tu.register_command(
-    target="pytest tests/",
-    name="pytest",
-    aliases=["test", "t"]
-)
+tu.register_command(target="pytest tests/", name="pytest", aliases=["test", "t"])
 
 # Run using any name
 tu.run("test")
@@ -189,11 +185,7 @@ tu deploy
 
 **Python API**:
 ```python
-tu.register_command(
-    target="./deploy.sh",
-    name="deploy",
-    depends_on=["test", "lint"]
-)
+tu.register_command(target="./deploy.sh", name="deploy", depends_on=["test", "lint"])
 
 tu.run("deploy")  # Runs dependencies first
 ```
@@ -227,11 +219,7 @@ tu --register --name prod-deploy \
 tu.register_command(
     target="./deploy.sh",
     name="prod-deploy",
-    env={
-        "ENV": "production",
-        "DEBUG": "false",
-        "LOG_LEVEL": "info"
-    }
+    env={"ENV": "production", "DEBUG": "false", "LOG_LEVEL": "info"},
 )
 ```
 
@@ -317,7 +305,7 @@ from pathlib import Path
 result = tu.run(
     "build",
     log_output=True,
-    log_dir=Path("/custom/log/dir")  # Optional
+    log_dir=Path("/custom/log/dir"),  # Optional
 )
 
 # View recent logs

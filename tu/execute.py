@@ -19,7 +19,7 @@ def execute_shell(
     capture_output: bool = False,
     timeout: Optional[int] = None,
     dry_run: bool = False,
-    verbose: bool = False
+    verbose: bool = False,
 ) -> RunResult:
     """Execute a shell command.
 
@@ -89,19 +89,21 @@ def execute_shell(
             env=env,
             capture_output=capture_output,
             text=True,
-            timeout=timeout
+            timeout=timeout,
         )
 
         duration = time.time() - start_time
 
         if verbose:
-            print(f"[VERBOSE] Completed in {duration:.2f}s with exit code {result.returncode}")
+            print(
+                f"[VERBOSE] Completed in {duration:.2f}s with exit code {result.returncode}"
+            )
 
         return RunResult(
             returncode=result.returncode,
             stdout=result.stdout if capture_output else None,
             stderr=result.stderr if capture_output else None,
-            duration=duration
+            duration=duration,
         )
 
     except subprocess.TimeoutExpired:
@@ -110,13 +112,9 @@ def execute_shell(
             f"Command timed out after {timeout}s: {cmd_for_display}"
         )
     except FileNotFoundError:
-        raise CommandExecutionError(
-            f"Command not found: {target}"
-        )
+        raise CommandExecutionError(f"Command not found: {target}")
     except Exception as e:
-        raise CommandExecutionError(
-            f"Failed to execute shell command: {e}"
-        )
+        raise CommandExecutionError(f"Failed to execute shell command: {e}")
 
 
 def execute_python_module(
@@ -127,7 +125,7 @@ def execute_python_module(
     capture_output: bool = False,
     timeout: Optional[int] = None,
     dry_run: bool = False,
-    verbose: bool = False
+    verbose: bool = False,
 ) -> RunResult:
     """Execute a Python module using python -m.
 
@@ -178,19 +176,21 @@ def execute_python_module(
             env=env,
             capture_output=capture_output,
             text=True,
-            timeout=timeout
+            timeout=timeout,
         )
 
         duration = time.time() - start_time
 
         if verbose:
-            print(f"[VERBOSE] Completed in {duration:.2f}s with exit code {result.returncode}")
+            print(
+                f"[VERBOSE] Completed in {duration:.2f}s with exit code {result.returncode}"
+            )
 
         return RunResult(
             returncode=result.returncode,
             stdout=result.stdout if capture_output else None,
             stderr=result.stderr if capture_output else None,
-            duration=duration
+            duration=duration,
         )
 
     except subprocess.TimeoutExpired:
@@ -199,9 +199,7 @@ def execute_python_module(
             f"Command timed out after {timeout}s: {cmd_for_display}"
         )
     except Exception as e:
-        raise CommandExecutionError(
-            f"Failed to execute Python module '{module}': {e}"
-        )
+        raise CommandExecutionError(f"Failed to execute Python module '{module}': {e}")
 
 
 def execute_python_callable(
@@ -212,7 +210,7 @@ def execute_python_callable(
     capture_output: bool = False,
     timeout: Optional[int] = None,
     dry_run: bool = False,
-    verbose: bool = False
+    verbose: bool = False,
 ) -> RunResult:
     """Execute a Python callable.
 
@@ -234,8 +232,7 @@ def execute_python_callable(
     """
     if ":" not in target:
         raise CommandExecutionError(
-            f"Invalid callable target '{target}'. "
-            "Expected format: module:function"
+            f"Invalid callable target '{target}'. Expected format: module:function"
         )
 
     module_path, function_name = target.rsplit(":", 1)
@@ -260,9 +257,7 @@ def execute_python_callable(
         try:
             module = importlib.import_module(module_path)
         except ImportError as e:
-            raise CommandExecutionError(
-                f"Failed to import module '{module_path}': {e}"
-            )
+            raise CommandExecutionError(f"Failed to import module '{module_path}': {e}")
 
         # Get the function
         if not hasattr(module, function_name):
@@ -273,9 +268,7 @@ def execute_python_callable(
         func = getattr(module, function_name)
 
         if not callable(func):
-            raise CommandExecutionError(
-                f"'{target}' is not callable"
-            )
+            raise CommandExecutionError(f"'{target}' is not callable")
 
         # Handle cwd and env if needed
         old_cwd = None
@@ -323,13 +316,15 @@ def execute_python_callable(
                 returncode = 0  # Treat non-integer returns as success
 
             if verbose:
-                print(f"[VERBOSE] Completed in {duration:.2f}s with exit code {returncode}")
+                print(
+                    f"[VERBOSE] Completed in {duration:.2f}s with exit code {returncode}"
+                )
 
             return RunResult(
                 returncode=returncode,
                 stdout=stdout_str,
                 stderr=stderr_str,
-                duration=duration
+                duration=duration,
             )
 
         finally:
@@ -347,9 +342,9 @@ def execute_python_callable(
         raise
     except Exception as e:
         import traceback
+
         raise CommandExecutionError(
-            f"Failed to execute callable '{target}': {e}\n"
-            f"{traceback.format_exc()}"
+            f"Failed to execute callable '{target}': {e}\n{traceback.format_exc()}"
         )
 
 
@@ -372,7 +367,7 @@ def execute_plan(plan: ExecutionPlan, capture_output: bool = False) -> RunResult
             capture_output=capture_output,
             timeout=plan.timeout,
             dry_run=plan.dry_run,
-            verbose=plan.verbose
+            verbose=plan.verbose,
         )
     elif plan.command_type == "python_module":
         return execute_python_module(
@@ -383,7 +378,7 @@ def execute_plan(plan: ExecutionPlan, capture_output: bool = False) -> RunResult
             capture_output=capture_output,
             timeout=plan.timeout,
             dry_run=plan.dry_run,
-            verbose=plan.verbose
+            verbose=plan.verbose,
         )
     elif plan.command_type == "python_callable":
         return execute_python_callable(
@@ -394,9 +389,7 @@ def execute_plan(plan: ExecutionPlan, capture_output: bool = False) -> RunResult
             capture_output=capture_output,
             timeout=plan.timeout,
             dry_run=plan.dry_run,
-            verbose=plan.verbose
+            verbose=plan.verbose,
         )
     else:
-        raise CommandExecutionError(
-            f"Unknown command type: {plan.command_type}"
-        )
+        raise CommandExecutionError(f"Unknown command type: {plan.command_type}")

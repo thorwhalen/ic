@@ -57,7 +57,9 @@ def validate_name(name: str) -> None:
     # Check for invalid characters
     # Allow: alphanumeric, underscore, dash, dot, colon
     # Colon is used for namespace separators
-    valid_chars = set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-.:")
+    valid_chars = set(
+        "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-.:"
+    )
     if not all(c in valid_chars for c in name):
         raise InvalidNameError(
             f"Invalid command name '{name}'. "
@@ -67,8 +69,7 @@ def validate_name(name: str) -> None:
     # Check for consecutive colons
     if "::" in name:
         raise InvalidNameError(
-            f"Invalid command name '{name}'. "
-            "Double colons are not allowed."
+            f"Invalid command name '{name}'. Double colons are not allowed."
         )
 
     # Check for leading/trailing colons
@@ -136,6 +137,7 @@ def infer_default_name(target: str, command_type: CommandType) -> str:
         # If it's a path, use basename
         if "/" in target or "\\" in target:
             import os
+
             return os.path.basename(target)
         # If it's a simple command, use as-is
         return target.split()[0] if " " in target else target
@@ -187,10 +189,7 @@ def suggest_commands(name: str, max_suggestions: int = 5) -> list[str]:
 
     # Use difflib to find close matches
     suggestions = difflib.get_close_matches(
-        name,
-        all_names,
-        n=max_suggestions,
-        cutoff=0.6
+        name, all_names, n=max_suggestions, cutoff=0.6
     )
 
     return suggestions

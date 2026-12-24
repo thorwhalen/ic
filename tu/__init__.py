@@ -20,7 +20,13 @@ from .exceptions import (
     TuError,
     UnknownCommandError,
 )
-from .models import CommandType, ExecutionPlan, HistoryEntry, RegisteredCommand, RunResult
+from .models import (
+    CommandType,
+    ExecutionPlan,
+    HistoryEntry,
+    RegisteredCommand,
+    RunResult,
+)
 
 __version__ = "0.0.1"
 

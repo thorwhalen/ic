@@ -6,10 +6,14 @@ from .models import ExecutionPlan
 
 
 # Type for global option transformers
-GlobalOptionTransformer = Callable[[ExecutionPlan, list[str]], tuple[ExecutionPlan, list[str]]]
+GlobalOptionTransformer = Callable[
+    [ExecutionPlan, list[str]], tuple[ExecutionPlan, list[str]]
+]
 
 
-def subshell_option(plan: ExecutionPlan, remaining_args: list[str]) -> tuple[ExecutionPlan, list[str]]:
+def subshell_option(
+    plan: ExecutionPlan, remaining_args: list[str]
+) -> tuple[ExecutionPlan, list[str]]:
     """Transform execution plan to run in a subdirectory.
 
     Args:
@@ -31,7 +35,7 @@ def subshell_option(plan: ExecutionPlan, remaining_args: list[str]) -> tuple[Exe
         target=plan.target,
         args=plan.args,
         cwd=directory,
-        env=plan.env
+        env=plan.env,
     )
 
     return new_plan, remaining_args
@@ -44,8 +48,7 @@ GLOBAL_OPTIONS: dict[str, GlobalOptionTransformer] = {
 
 
 def apply_global_options(
-    plan: ExecutionPlan,
-    options: dict[str, list[str]]
+    plan: ExecutionPlan, options: dict[str, list[str]]
 ) -> ExecutionPlan:
     """Apply global options to an execution plan.
 

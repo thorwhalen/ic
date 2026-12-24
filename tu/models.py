@@ -25,6 +25,7 @@ class RegisteredCommand:
         env: Environment variables to set when running this command
         timeout: Timeout in seconds for command execution
     """
+
     name: str
     type: CommandType
     target: str
@@ -67,8 +68,12 @@ class RegisteredCommand:
             target=data["target"],
             description=data.get("description"),
             tags=data.get("tags", []),
-            created_at=datetime.fromisoformat(data.get("created_at", datetime.now().isoformat())),
-            updated_at=datetime.fromisoformat(data.get("updated_at", datetime.now().isoformat())),
+            created_at=datetime.fromisoformat(
+                data.get("created_at", datetime.now().isoformat())
+            ),
+            updated_at=datetime.fromisoformat(
+                data.get("updated_at", datetime.now().isoformat())
+            ),
             aliases=data.get("aliases", []),
             depends_on=data.get("depends_on", []),
             env=data.get("env", {}),
@@ -86,6 +91,7 @@ class RunResult:
         stderr: Captured stderr (if requested)
         duration: Execution duration in seconds
     """
+
     returncode: int
     stdout: Optional[str] = None
     stderr: Optional[str] = None
@@ -109,6 +115,7 @@ class ExecutionPlan:
         dry_run: If True, show what would execute without running
         verbose: If True, show detailed execution information
     """
+
     command_type: CommandType
     target: str
     args: list[str] = field(default_factory=list)
@@ -131,6 +138,7 @@ class HistoryEntry:
         duration: Execution duration in seconds
         cwd: Working directory at execution time
     """
+
     command_name: str
     args: list[str]
     returncode: int

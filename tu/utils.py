@@ -24,9 +24,7 @@ def export_registry(output_path: Path, registry_path: Optional[Path] = None) -> 
 
 
 def import_registry(
-    input_path: Path,
-    merge: bool = False,
-    registry_path: Optional[Path] = None
+    input_path: Path, merge: bool = False, registry_path: Optional[Path] = None
 ) -> None:
     """Import a registry from a file.
 
@@ -97,6 +95,7 @@ def validate_command(command: RegisteredCommand) -> tuple[bool, Optional[str]]:
                 return False, f"Not a file: {cmd}"
             # On Unix, check if executable
             import os
+
             if os.name != "nt" and not os.access(cmd, os.X_OK):
                 return False, f"File not executable: {cmd}"
             return True, None
@@ -109,6 +108,7 @@ def validate_command(command: RegisteredCommand) -> tuple[bool, Optional[str]]:
     elif command.type == "python_module":
         # Try to import the module
         import importlib
+
         try:
             importlib.import_module(command.target)
             return True, None
@@ -123,6 +123,7 @@ def validate_command(command: RegisteredCommand) -> tuple[bool, Optional[str]]:
         module_path, function_name = command.target.rsplit(":", 1)
 
         import importlib
+
         try:
             module = importlib.import_module(module_path)
         except ImportError as e:
@@ -140,7 +141,9 @@ def validate_command(command: RegisteredCommand) -> tuple[bool, Optional[str]]:
     return True, None
 
 
-def validate_all_commands(registry_path: Optional[Path] = None) -> dict[str, Optional[str]]:
+def validate_all_commands(
+    registry_path: Optional[Path] = None,
+) -> dict[str, Optional[str]]:
     """Validate all commands in the registry.
 
     Args:

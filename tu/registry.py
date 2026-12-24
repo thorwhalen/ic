@@ -95,8 +95,7 @@ def load_registry(path: Optional[Path] = None) -> dict[str, RegisteredCommand]:
         )
     except Exception as e:
         raise RegistryCorruptedError(
-            f"Failed to load registry: {e}. "
-            "Please check your registry file."
+            f"Failed to load registry: {e}. Please check your registry file."
         )
 
 
@@ -127,8 +126,7 @@ def load_layered_registry() -> dict[str, RegisteredCommand]:
 
 
 def save_registry(
-    commands: dict[str, RegisteredCommand],
-    path: Optional[Path] = None
+    commands: dict[str, RegisteredCommand], path: Optional[Path] = None
 ) -> None:
     """Save the registry to disk.
 
@@ -145,10 +143,7 @@ def save_registry(
     # Build registry structure
     data = {
         "version": 1,
-        "commands": {
-            name: cmd.to_dict()
-            for name, cmd in commands.items()
-        }
+        "commands": {name: cmd.to_dict() for name, cmd in commands.items()},
     }
 
     # Atomic write: write to temp file, then rename
@@ -163,10 +158,7 @@ def save_registry(
         raise
 
 
-def add_command(
-    command: RegisteredCommand,
-    path: Optional[Path] = None
-) -> None:
+def add_command(command: RegisteredCommand, path: Optional[Path] = None) -> None:
     """Add a command to the registry.
 
     Args:
@@ -202,19 +194,13 @@ def remove_command(name: str, path: Optional[Path] = None) -> None:
     commands = load_registry(path)
 
     if name not in commands:
-        raise UnknownCommandError(
-            f"Command '{name}' not found in registry."
-        )
+        raise UnknownCommandError(f"Command '{name}' not found in registry.")
 
     del commands[name]
     save_registry(commands, path)
 
 
-def rename_command(
-    old_name: str,
-    new_name: str,
-    path: Optional[Path] = None
-) -> None:
+def rename_command(old_name: str, new_name: str, path: Optional[Path] = None) -> None:
     """Rename a command in the registry.
 
     Args:
@@ -229,9 +215,7 @@ def rename_command(
     commands = load_registry(path)
 
     if old_name not in commands:
-        raise UnknownCommandError(
-            f"Command '{old_name}' not found in registry."
-        )
+        raise UnknownCommandError(f"Command '{old_name}' not found in registry.")
 
     if new_name in commands:
         raise NameCollisionError(
@@ -266,8 +250,7 @@ def get_command(name: str, path: Optional[Path] = None) -> Optional[RegisteredCo
 
 
 def list_commands(
-    pattern: Optional[str] = None,
-    path: Optional[Path] = None
+    pattern: Optional[str] = None, path: Optional[Path] = None
 ) -> list[RegisteredCommand]:
     """List all commands in the registry.
 
@@ -287,5 +270,5 @@ def list_commands(
     pattern_lower = pattern.lower()
     return sorted(
         [c for c in commands.values() if pattern_lower in c.name.lower()],
-        key=lambda c: c.name
+        key=lambda c: c.name,
     )

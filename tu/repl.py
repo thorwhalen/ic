@@ -177,9 +177,11 @@ def handle_history(args: list[str]) -> None:
 
     for entry in entries:
         args_str = " ".join(entry.args) if entry.args else ""
-        print(f"  {entry.executed_at.strftime('%Y-%m-%d %H:%M:%S')} - "
-              f"{entry.command_name} {args_str} "
-              f"(exit={entry.returncode}, {entry.duration:.2f}s)")
+        print(
+            f"  {entry.executed_at.strftime('%Y-%m-%d %H:%M:%S')} - "
+            f"{entry.command_name} {args_str} "
+            f"(exit={entry.returncode}, {entry.duration:.2f}s)"
+        )
 
 
 def handle_stats(args: list[str]) -> None:
@@ -191,14 +193,14 @@ def handle_stats(args: list[str]) -> None:
 
     print(f"\nTotal commands: {stats['total_commands']}")
     print(f"\nBy type:")
-    for cmd_type, count in stats['by_type'].items():
+    for cmd_type, count in stats["by_type"].items():
         print(f"  {cmd_type}: {count}")
 
     print(f"\nBy namespace:")
-    for namespace, count in stats['by_namespace'].items():
+    for namespace, count in stats["by_namespace"].items():
         print(f"  {namespace}: {count}")
 
-    if stats['unique_tags'] > 0:
+    if stats["unique_tags"] > 0:
         print(f"\nUnique tags: {stats['unique_tags']}")
         print(f"Tags: {', '.join(stats['tags'])}")
 
@@ -307,6 +309,7 @@ def repl() -> int:
         except Exception as e:
             print(f"Error: {e}")
             import traceback
+
             traceback.print_exc()
 
     return 0

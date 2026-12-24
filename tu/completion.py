@@ -237,7 +237,11 @@ def get_completion_script(shell: str) -> str:
     Raises:
         ValueError: If shell is not supported.
     """
-    scripts = {"bash": BASH_COMPLETION_SCRIPT, "zsh": ZSH_COMPLETION_SCRIPT, "fish": FISH_COMPLETION_SCRIPT}
+    scripts = {
+        "bash": BASH_COMPLETION_SCRIPT,
+        "zsh": ZSH_COMPLETION_SCRIPT,
+        "fish": FISH_COMPLETION_SCRIPT,
+    }
     if shell not in scripts:
         raise ValueError(f"Unsupported shell: {shell}. Supported: {', '.join(scripts)}")
     return scripts[shell]
@@ -246,6 +250,7 @@ def get_completion_script(shell: str) -> str:
 # ---------------------------------------------------------------------------
 # Completion installation
 # ---------------------------------------------------------------------------
+
 
 def _detect_shell() -> str:
     """Detect the current shell."""
@@ -353,7 +358,9 @@ def install_completion(shell: str, yes: bool = False) -> str:
     if shell == "zsh":
         # Check if the dir is in fpath (via oh-my-zsh or manual config)
         omz_dir = Path.home() / ".oh-my-zsh"
-        if not omz_dir.is_dir() and "~/.zsh/completion" not in os.environ.get("FPATH", ""):
+        if not omz_dir.is_dir() and "~/.zsh/completion" not in os.environ.get(
+            "FPATH", ""
+        ):
             extra = (
                 "\n\nNote: You may need to add this to your ~/.zshrc:\n"
                 "    fpath=(~/.zsh/completion $fpath)\n"
@@ -383,6 +390,7 @@ def check_completion_hint() -> Optional[str]:
     stamp = Path.home() / ".config" / "tu" / ".completion_hint_stamp"
     if stamp.is_file():
         import time
+
         age = time.time() - stamp.stat().st_mtime
         if age < 86400:  # 24 hours
             return None

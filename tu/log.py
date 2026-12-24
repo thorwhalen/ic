@@ -23,7 +23,7 @@ def write_log(
     command_name: str,
     result: RunResult,
     args: list[str],
-    log_dir: Optional[Path] = None
+    log_dir: Optional[Path] = None,
 ) -> Path:
     """Write command output to a log file.
 
