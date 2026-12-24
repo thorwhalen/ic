@@ -97,8 +97,7 @@ def load_registry(path: Optional[Path] = None) -> dict[str, RegisteredCommand]:
         )
     except Exception as e:
         raise RegistryCorruptedError(
-            f"Failed to load registry {path}: {e}. "
-            "Please check your registry file."
+            f"Failed to load registry {path}: {e}. Please check your registry file."
         )
 
 
@@ -133,7 +132,9 @@ def _hidden_name_warning(name: str) -> Optional[str]:
         return f"Warning: {e}"
     if path is None:
         return None
-    return f"Warning: Here, '{name}' runs the project's command of that name, in {path}."
+    return (
+        f"Warning: Here, '{name}' runs the project's command of that name, in {path}."
+    )
 
 
 def load_layered_registry() -> dict[str, RegisteredCommand]:
