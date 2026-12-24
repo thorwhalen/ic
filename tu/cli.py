@@ -22,7 +22,7 @@ from .exceptions import (
 from .execute import execute_plan
 from .models import ExecutionPlan
 from .options import apply_global_options
-from .registry import get_command, get_registry_path, load_layered_registry
+from .registry import _hidden_name_warning, get_registry_path, load_layered_registry
 from .resolve import is_dotted_name, resolve_command, suggest_commands
 from .utils import (
     export_registry,
@@ -155,6 +155,8 @@ def register_command_cli(args: argparse.Namespace) -> int:
         )
 
         print(f"Registered command '{cmd.name}' ({cmd.type}): {cmd.target}")
+        if warning := _hidden_name_warning(cmd.name):
+            print(warning, file=sys.stderr)
         return 0
 
     except (NameCollisionError, InvalidNameError) as e:
@@ -185,6 +187,8 @@ def rename_command_cli(args: argparse.Namespace) -> int:
     try:
         api.rename_command(args.old_name, args.new_name)
         print(f"Renamed command '{args.old_name}' to '{args.new_name}'.")
+        if warning := _hidden_name_warning(args.new_name):
+            print(warning, file=sys.stderr)
         return 0
 
     except (UnknownCommandError, NameCollisionError, InvalidNameError) as e:
@@ -330,8 +334,8 @@ def validate_cli(args: argparse.Namespace) -> int:
     """Handle the --validate command."""
     try:
         if args.validate_name:
-            # Validate a specific command
-            cmd = get_command(args.validate_name)
+            # Validate a specific command: the one that runs
+            cmd, _ = resolve_command(args.validate_name)
             if cmd is None:
                 print_error(f"Command '{args.validate_name}' not found.")
                 return 1
