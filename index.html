@@ -320,6 +320,7 @@ where arguments are inserted:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="o">(</span><span class="nb">cd</span><span class="w"> </span>/path/to/project<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>tu<span class="w"> </span>build<span class="o">)</span>
 </span></code></pre></div>
 </div>
+<p>so the project’s own commands (<code class="docutils literal notranslate"><span class="pre">.tu/registry.json</span></code>) are those of that directory.</p>
 </section>
 </section>
 <section id="shell-completion">
@@ -383,6 +384,7 @@ prefer to install it manually.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="nb">export</span><span class="w"> </span><span class="nv">IC_REGISTERED_SCRIPTS_JSON_FILE</span><span class="o">=</span>/custom/path/registry.json
 </span></code></pre></div>
 </div>
+<p>A project can have commands of its own, in a <code class="docutils literal notranslate"><span class="pre">.tu/registry.json</span></code> file at its root. In the project’s folders they come before the global ones of the same name. <code class="docutils literal notranslate"><span class="pre">--register</span></code>, <code class="docutils literal notranslate"><span class="pre">--unregister</span></code> and <code class="docutils literal notranslate"><span class="pre">--rename</span></code> change the global registry only: a command of the project is changed in its file.</p>
 <section id="registry-format">
 <h3>Registry Format<a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#registry-format" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#registry-format'">¶</a></h3>
 <div class="highlight-json notranslate"><div class="highlight"><pre><span></span><code><span id="line-1"><span class="p">{</span>
@@ -527,7 +529,7 @@ prefer to install it manually.</p>
 
 </section>
 </section>
-<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-24 08:25 UTC from <a href="https://github.com/thorwhalen/tu/commit/a16e2d1a99ca5286abd893e58dd2172a7e414bb3">a16e2d1</a> (main) · tu 0.1.1 · <a href="about-this-build.html">about this build</a></p>
+<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-24 08:32 UTC from <a href="https://github.com/thorwhalen/tu/commit/f5faa1b1af6034343d730400c7e39131989c6b1b">f5faa1b</a> (main) · tu 0.1.1 · <a href="about-this-build.html">about this build</a></p>
 </div></div><aside class="hidden text-sm xl:block" id="right-sidebar">
 <div class="sticky top-16 -mt-10 max-h-[calc(100vh-5rem)] h-full overflow-y-auto pt-6 space-y-2"><p class="font-medium">On this page</p>
 <ul>

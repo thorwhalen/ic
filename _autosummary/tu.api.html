@@ -141,13 +141,13 @@
 <td><p>Register a new command.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#tu.api.rename_command" title="tu.api.rename_command"><code class="xref py py-obj docutils literal notranslate"><span class="pre">rename_command</span></code></a>(old_name, new_name)</p></td>
-<td><p>Rename a command.</p></td>
+<td><p>Rename a command of the global registry.</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#tu.api.run" title="tu.api.run"><code class="xref py py-obj docutils literal notranslate"><span class="pre">run</span></code></a>(name[, args, capture_output, dry_run, ...])</p></td>
 <td><p>Run a command.</p></td>
 </tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#tu.api.unregister_command" title="tu.api.unregister_command"><code class="xref py py-obj docutils literal notranslate"><span class="pre">unregister_command</span></code></a>(name)</p></td>
-<td><p>Unregister a command.</p></td>
+<td><p>Unregister a command of the global registry.</p></td>
 </tr>
 </tbody>
 </table>
@@ -225,7 +225,7 @@
 <dl class="py function">
 <dt class="sig sig-object py" id="tu.api.rename_command">
 <span class="sig-prename descclassname"><span class="pre">tu.api.</span></span><span class="sig-name descname"><span class="pre">rename_command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">old_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/tu/api.html#rename_command"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#tu.api.rename_command" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#tu.api.rename_command'">¶</a></dt>
-<dd><p>Rename a command.</p>
+<dd><p>Rename a command of the global registry.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -235,7 +235,7 @@
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
 <dd class="field-even"><ul class="simple">
-<li><p><a class="reference internal" href="tu.html#tu.UnknownCommandError" title="tu.UnknownCommandError"><strong>UnknownCommandError</strong></a> – If the old command doesn’t exist.</p></li>
+<li><p><a class="reference internal" href="tu.html#tu.UnknownCommandError" title="tu.UnknownCommandError"><strong>UnknownCommandError</strong></a> – If the old command doesn’t exist, or is the project’s.</p></li>
 <li><p><a class="reference internal" href="tu.html#tu.NameCollisionError" title="tu.NameCollisionError"><strong>NameCollisionError</strong></a> – If the new name already exists.</p></li>
 <li><p><a class="reference internal" href="tu.html#tu.InvalidNameError" title="tu.InvalidNameError"><strong>InvalidNameError</strong></a> – If the new name is invalid.</p></li>
 </ul>
@@ -280,13 +280,13 @@
 <dl class="py function">
 <dt class="sig sig-object py" id="tu.api.unregister_command">
 <span class="sig-prename descclassname"><span class="pre">tu.api.</span></span><span class="sig-name descname"><span class="pre">unregister_command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/tu/api.html#unregister_command"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a @click.prevent="window.navigator.clipboard.writeText($el.href); $el.setAttribute('data-tooltip', 'Copied!'); setTimeout(() =&gt; $el.setAttribute('data-tooltip', 'Copy link to this element'), 2000)" aria-label="Copy link to this element" class="headerlink" data-tooltip="Copy link to this element" href="#tu.api.unregister_command" x-intersect.margin.0%.0%.-70%.0%="activeSection = '#tu.api.unregister_command'">¶</a></dt>
-<dd><p>Unregister a command.</p>
+<dd><p>Unregister a command of the global registry.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>name</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" rel="nofollow noopener" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code><svg fill="currentColor" height="1em" stroke="none" viewbox="0 96 960 960" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M188 868q-11-11-11-28t11-28l436-436H400q-17 0-28.5-11.5T360 336q0-17 11.5-28.5T400 296h320q17 0 28.5 11.5T760 336v320q0 17-11.5 28.5T720 696q-17 0-28.5-11.5T680 656V432L244 868q-11 11-28 11t-28-11Z"></path></svg></a></span>) – Command name to unregister.</p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference internal" href="tu.html#tu.UnknownCommandError" title="tu.UnknownCommandError"><strong>UnknownCommandError</strong></a> – If the command doesn’t exist.</p>
+<dd class="field-even"><p><a class="reference internal" href="tu.html#tu.UnknownCommandError" title="tu.UnknownCommandError"><strong>UnknownCommandError</strong></a> – If the command doesn’t exist, or is the project’s.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><span class="highlight sphinx_autodoc_typehints-value"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" rel="nofollow noopener" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="kc"><span class="pre">None</span></span></code><svg fill="currentColor" height="1em" stroke="none" viewbox="0 96 960 960" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M188 868q-11-11-11-28t11-28l436-436H400q-17 0-28.5-11.5T360 336q0-17 11.5-28.5T400 296h320q17 0 28.5 11.5T760 336v320q0 17-11.5 28.5T720 696q-17 0-28.5-11.5T680 656V432L244 868q-11 11-28 11t-28-11Z"></path></svg></a></span></span></p>

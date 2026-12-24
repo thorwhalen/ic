@@ -181,213 +181,222 @@
 </span><span id="line-6"><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Optional</span>
 </span><span id="line-7">
 </span><span id="line-8"><span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">RegisteredCommand</span>
-</span><span id="line-9"><span class="kn">from</span><span class="w"> </span><span class="nn">.registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_registry_path</span><span class="p">,</span> <span class="n">load_registry</span><span class="p">,</span> <span class="n">save_registry</span>
-</span><span id="line-10">
-</span><span id="line-11">
+</span><span id="line-9"><span class="kn">from</span><span class="w"> </span><span class="nn">.registry</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="line-10">    <span class="n">get_registry_path</span><span class="p">,</span>
+</span><span id="line-11">    <span class="n">load_layered_registry</span><span class="p">,</span>
+</span><span id="line-12">    <span class="n">load_registry</span><span class="p">,</span>
+</span><span id="line-13">    <span class="n">save_registry</span><span class="p">,</span>
+</span><span id="line-14"><span class="p">)</span>
+</span><span id="line-15">
+</span><span id="line-16">
 <div class="viewcode-block" id="export_registry">
 <a class="viewcode-back" href="../../_autosummary/tu.utils.html#tu.utils.export_registry">[docs]</a>
-</span><span id="line-12"><span class="k">def</span><span class="w"> </span><span class="nf">export_registry</span><span class="p">(</span><span class="n">output_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">registry_path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="line-13"><span class="w">    </span><span class="sd">"""Export the registry to a file.</span>
-</span><span id="line-14">
-</span><span id="line-15"><span class="sd">    Args:</span>
-</span><span id="line-16"><span class="sd">        output_path: Path to export the registry to.</span>
-</span><span id="line-17"><span class="sd">        registry_path: Optional path to source registry file.</span>
-</span><span id="line-18"><span class="sd">    """</span>
-</span><span id="line-19">    <span class="k">if</span> <span class="n">registry_path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="line-20">        <span class="n">registry_path</span> <span class="o">=</span> <span class="n">get_registry_path</span><span class="p">()</span>
-</span><span id="line-21">
-</span><span id="line-22">    <span class="c1"># Simply copy the registry file</span>
-</span><span id="line-23">    <span class="n">shutil</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">registry_path</span><span class="p">,</span> <span class="n">output_path</span><span class="p">)</span></div>
+</span><span id="line-17"><span class="k">def</span><span class="w"> </span><span class="nf">export_registry</span><span class="p">(</span><span class="n">output_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">registry_path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="line-18"><span class="w">    </span><span class="sd">"""Export the registry to a file.</span>
+</span><span id="line-19">
+</span><span id="line-20"><span class="sd">    Args:</span>
+</span><span id="line-21"><span class="sd">        output_path: Path to export the registry to.</span>
+</span><span id="line-22"><span class="sd">        registry_path: Optional path to source registry file.</span>
+</span><span id="line-23"><span class="sd">    """</span>
+</span><span id="line-24">    <span class="k">if</span> <span class="n">registry_path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="line-25">        <span class="n">registry_path</span> <span class="o">=</span> <span class="n">get_registry_path</span><span class="p">()</span>
+</span><span id="line-26">
+</span><span id="line-27">    <span class="c1"># Simply copy the registry file</span>
+</span><span id="line-28">    <span class="n">shutil</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">registry_path</span><span class="p">,</span> <span class="n">output_path</span><span class="p">)</span></div>
 
-</span><span id="line-24">
-</span><span id="line-25">
+</span><span id="line-29">
+</span><span id="line-30">
 <div class="viewcode-block" id="import_registry">
 <a class="viewcode-back" href="../../_autosummary/tu.utils.html#tu.utils.import_registry">[docs]</a>
-</span><span id="line-26"><span class="k">def</span><span class="w"> </span><span class="nf">import_registry</span><span class="p">(</span>
-</span><span id="line-27">    <span class="n">input_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">merge</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">registry_path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
-</span><span id="line-28"><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="line-29"><span class="w">    </span><span class="sd">"""Import a registry from a file.</span>
-</span><span id="line-30">
-</span><span id="line-31"><span class="sd">    Args:</span>
-</span><span id="line-32"><span class="sd">        input_path: Path to import the registry from.</span>
-</span><span id="line-33"><span class="sd">        merge: If True, merge with existing registry. If False, replace.</span>
-</span><span id="line-34"><span class="sd">        registry_path: Optional path to target registry file.</span>
+</span><span id="line-31"><span class="k">def</span><span class="w"> </span><span class="nf">import_registry</span><span class="p">(</span>
+</span><span id="line-32">    <span class="n">input_path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">merge</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">registry_path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+</span><span id="line-33"><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="line-34"><span class="w">    </span><span class="sd">"""Import a registry from a file.</span>
 </span><span id="line-35">
-</span><span id="line-36"><span class="sd">    Raises:</span>
-</span><span id="line-37"><span class="sd">        ValueError: If merge=True and there are naming conflicts.</span>
-</span><span id="line-38"><span class="sd">    """</span>
-</span><span id="line-39">    <span class="k">if</span> <span class="n">registry_path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="line-40">        <span class="n">registry_path</span> <span class="o">=</span> <span class="n">get_registry_path</span><span class="p">()</span>
-</span><span id="line-41">
-</span><span id="line-42">    <span class="c1"># Load the import data</span>
-</span><span id="line-43">    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">input_path</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
-</span><span id="line-44">        <span class="n">import_data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
-</span><span id="line-45">
-</span><span id="line-46">    <span class="k">if</span> <span class="ow">not</span> <span class="n">merge</span><span class="p">:</span>
-</span><span id="line-47">        <span class="c1"># Simple replacement</span>
-</span><span id="line-48">        <span class="n">shutil</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">input_path</span><span class="p">,</span> <span class="n">registry_path</span><span class="p">)</span>
-</span><span id="line-49">        <span class="k">return</span>
+</span><span id="line-36"><span class="sd">    Args:</span>
+</span><span id="line-37"><span class="sd">        input_path: Path to import the registry from.</span>
+</span><span id="line-38"><span class="sd">        merge: If True, merge with existing registry. If False, replace.</span>
+</span><span id="line-39"><span class="sd">        registry_path: Optional path to target registry file.</span>
+</span><span id="line-40">
+</span><span id="line-41"><span class="sd">    Raises:</span>
+</span><span id="line-42"><span class="sd">        ValueError: If merge=True and there are naming conflicts.</span>
+</span><span id="line-43"><span class="sd">    """</span>
+</span><span id="line-44">    <span class="k">if</span> <span class="n">registry_path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="line-45">        <span class="n">registry_path</span> <span class="o">=</span> <span class="n">get_registry_path</span><span class="p">()</span>
+</span><span id="line-46">
+</span><span id="line-47">    <span class="c1"># Load the import data</span>
+</span><span id="line-48">    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">input_path</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+</span><span id="line-49">        <span class="n">import_data</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
 </span><span id="line-50">
-</span><span id="line-51">    <span class="c1"># Merge mode - load both registries</span>
-</span><span id="line-52">    <span class="n">existing_commands</span> <span class="o">=</span> <span class="n">load_registry</span><span class="p">(</span><span class="n">registry_path</span><span class="p">)</span>
-</span><span id="line-53">    <span class="n">import_commands</span> <span class="o">=</span> <span class="p">{}</span>
-</span><span id="line-54">
-</span><span id="line-55">    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">cmd_data</span> <span class="ow">in</span> <span class="n">import_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"commands"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-</span><span id="line-56">        <span class="n">import_commands</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">RegisteredCommand</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">cmd_data</span><span class="p">)</span>
-</span><span id="line-57">
-</span><span id="line-58">    <span class="c1"># Check for conflicts</span>
-</span><span id="line-59">    <span class="n">conflicts</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">existing_commands</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span> <span class="o">&amp;</span> <span class="nb">set</span><span class="p">(</span><span class="n">import_commands</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
-</span><span id="line-60">    <span class="k">if</span> <span class="n">conflicts</span><span class="p">:</span>
-</span><span id="line-61">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
-</span><span id="line-62">            <span class="sa">f</span><span class="s2">"Cannot merge: the following commands already exist: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">conflicts</span><span class="p">)</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
-</span><span id="line-63">            <span class="s2">"Either rename or remove these commands first, or import without --merge to replace."</span>
-</span><span id="line-64">        <span class="p">)</span>
-</span><span id="line-65">
-</span><span id="line-66">    <span class="c1"># Merge and save</span>
-</span><span id="line-67">    <span class="n">existing_commands</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">import_commands</span><span class="p">)</span>
-</span><span id="line-68">    <span class="n">save_registry</span><span class="p">(</span><span class="n">existing_commands</span><span class="p">,</span> <span class="n">registry_path</span><span class="p">)</span></div>
-
-</span><span id="line-69">
+</span><span id="line-51">    <span class="k">if</span> <span class="ow">not</span> <span class="n">merge</span><span class="p">:</span>
+</span><span id="line-52">        <span class="c1"># Simple replacement</span>
+</span><span id="line-53">        <span class="n">shutil</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">input_path</span><span class="p">,</span> <span class="n">registry_path</span><span class="p">)</span>
+</span><span id="line-54">        <span class="k">return</span>
+</span><span id="line-55">
+</span><span id="line-56">    <span class="c1"># Merge mode - load both registries</span>
+</span><span id="line-57">    <span class="n">existing_commands</span> <span class="o">=</span> <span class="n">load_registry</span><span class="p">(</span><span class="n">registry_path</span><span class="p">)</span>
+</span><span id="line-58">    <span class="n">import_commands</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span id="line-59">
+</span><span id="line-60">    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">cmd_data</span> <span class="ow">in</span> <span class="n">import_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"commands"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span id="line-61">        <span class="n">import_commands</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">RegisteredCommand</span><span class="o">.</span><span class="n">from_dict</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">cmd_data</span><span class="p">)</span>
+</span><span id="line-62">
+</span><span id="line-63">    <span class="c1"># Check for conflicts</span>
+</span><span id="line-64">    <span class="n">conflicts</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">existing_commands</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span> <span class="o">&amp;</span> <span class="nb">set</span><span class="p">(</span><span class="n">import_commands</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
+</span><span id="line-65">    <span class="k">if</span> <span class="n">conflicts</span><span class="p">:</span>
+</span><span id="line-66">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+</span><span id="line-67">            <span class="sa">f</span><span class="s2">"Cannot merge: the following commands already exist: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">conflicts</span><span class="p">)</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
+</span><span id="line-68">            <span class="s2">"Either rename or remove these commands first, or import without --merge to replace."</span>
+</span><span id="line-69">        <span class="p">)</span>
 </span><span id="line-70">
+</span><span id="line-71">    <span class="c1"># Merge and save</span>
+</span><span id="line-72">    <span class="n">existing_commands</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">import_commands</span><span class="p">)</span>
+</span><span id="line-73">    <span class="n">save_registry</span><span class="p">(</span><span class="n">existing_commands</span><span class="p">,</span> <span class="n">registry_path</span><span class="p">)</span></div>
+
+</span><span id="line-74">
+</span><span id="line-75">
 <div class="viewcode-block" id="validate_command">
 <a class="viewcode-back" href="../../_autosummary/tu.utils.html#tu.utils.validate_command">[docs]</a>
-</span><span id="line-71"><span class="k">def</span><span class="w"> </span><span class="nf">validate_command</span><span class="p">(</span><span class="n">command</span><span class="p">:</span> <span class="n">RegisteredCommand</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
-</span><span id="line-72"><span class="w">    </span><span class="sd">"""Validate that a command's target exists and is executable.</span>
-</span><span id="line-73">
-</span><span id="line-74"><span class="sd">    Args:</span>
-</span><span id="line-75"><span class="sd">        command: RegisteredCommand to validate.</span>
-</span><span id="line-76">
-</span><span id="line-77"><span class="sd">    Returns:</span>
-</span><span id="line-78"><span class="sd">        Tuple of (is_valid, error_message).</span>
-</span><span id="line-79"><span class="sd">    """</span>
-</span><span id="line-80">    <span class="k">if</span> <span class="n">command</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"shell"</span><span class="p">:</span>
-</span><span id="line-81">        <span class="c1"># For shell commands, check if the command exists in PATH</span>
-</span><span id="line-82">        <span class="c1"># or if it's a path, check if the file exists</span>
-</span><span id="line-83">        <span class="n">target_parts</span> <span class="o">=</span> <span class="n">command</span><span class="o">.</span><span class="n">target</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
-</span><span id="line-84">        <span class="k">if</span> <span class="ow">not</span> <span class="n">target_parts</span><span class="p">:</span>
-</span><span id="line-85">            <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"Empty target"</span>
-</span><span id="line-86">
-</span><span id="line-87">        <span class="n">cmd</span> <span class="o">=</span> <span class="n">target_parts</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-</span><span id="line-88">
-</span><span id="line-89">        <span class="c1"># If it looks like a path, check if file exists</span>
-</span><span id="line-90">        <span class="k">if</span> <span class="s2">"/"</span> <span class="ow">in</span> <span class="n">cmd</span> <span class="ow">or</span> <span class="s2">"</span><span class="se">\\</span><span class="s2">"</span> <span class="ow">in</span> <span class="n">cmd</span><span class="p">:</span>
-</span><span id="line-91">            <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">cmd</span><span class="p">)</span>
-</span><span id="line-92">            <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
-</span><span id="line-93">                <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"File not found: </span><span class="si">{</span><span class="n">cmd</span><span class="si">}</span><span class="s2">"</span>
-</span><span id="line-94">            <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
-</span><span id="line-95">                <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Not a file: </span><span class="si">{</span><span class="n">cmd</span><span class="si">}</span><span class="s2">"</span>
-</span><span id="line-96">            <span class="c1"># On Unix, check if executable</span>
-</span><span id="line-97">            <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
-</span><span id="line-98">
-</span><span id="line-99">            <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">name</span> <span class="o">!=</span> <span class="s2">"nt"</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">access</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">X_OK</span><span class="p">):</span>
-</span><span id="line-100">                <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"File not executable: </span><span class="si">{</span><span class="n">cmd</span><span class="si">}</span><span class="s2">"</span>
-</span><span id="line-101">            <span class="k">return</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">None</span>
-</span><span id="line-102">        <span class="k">else</span><span class="p">:</span>
-</span><span id="line-103">            <span class="c1"># Check if command is in PATH</span>
-</span><span id="line-104">            <span class="k">if</span> <span class="n">shutil</span><span class="o">.</span><span class="n">which</span><span class="p">(</span><span class="n">cmd</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="line-105">                <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Command not found in PATH: </span><span class="si">{</span><span class="n">cmd</span><span class="si">}</span><span class="s2">"</span>
+</span><span id="line-76"><span class="k">def</span><span class="w"> </span><span class="nf">validate_command</span><span class="p">(</span><span class="n">command</span><span class="p">:</span> <span class="n">RegisteredCommand</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">bool</span><span class="p">,</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
+</span><span id="line-77"><span class="w">    </span><span class="sd">"""Validate that a command's target exists and is executable.</span>
+</span><span id="line-78">
+</span><span id="line-79"><span class="sd">    Args:</span>
+</span><span id="line-80"><span class="sd">        command: RegisteredCommand to validate.</span>
+</span><span id="line-81">
+</span><span id="line-82"><span class="sd">    Returns:</span>
+</span><span id="line-83"><span class="sd">        Tuple of (is_valid, error_message).</span>
+</span><span id="line-84"><span class="sd">    """</span>
+</span><span id="line-85">    <span class="k">if</span> <span class="n">command</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"shell"</span><span class="p">:</span>
+</span><span id="line-86">        <span class="c1"># For shell commands, check if the command exists in PATH</span>
+</span><span id="line-87">        <span class="c1"># or if it's a path, check if the file exists</span>
+</span><span id="line-88">        <span class="n">target_parts</span> <span class="o">=</span> <span class="n">command</span><span class="o">.</span><span class="n">target</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
+</span><span id="line-89">        <span class="k">if</span> <span class="ow">not</span> <span class="n">target_parts</span><span class="p">:</span>
+</span><span id="line-90">            <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"Empty target"</span>
+</span><span id="line-91">
+</span><span id="line-92">        <span class="n">cmd</span> <span class="o">=</span> <span class="n">target_parts</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+</span><span id="line-93">
+</span><span id="line-94">        <span class="c1"># If it looks like a path, check if file exists</span>
+</span><span id="line-95">        <span class="k">if</span> <span class="s2">"/"</span> <span class="ow">in</span> <span class="n">cmd</span> <span class="ow">or</span> <span class="s2">"</span><span class="se">\\</span><span class="s2">"</span> <span class="ow">in</span> <span class="n">cmd</span><span class="p">:</span>
+</span><span id="line-96">            <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">cmd</span><span class="p">)</span>
+</span><span id="line-97">            <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+</span><span id="line-98">                <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"File not found: </span><span class="si">{</span><span class="n">cmd</span><span class="si">}</span><span class="s2">"</span>
+</span><span id="line-99">            <span class="k">if</span> <span class="ow">not</span> <span class="n">path</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+</span><span id="line-100">                <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Not a file: </span><span class="si">{</span><span class="n">cmd</span><span class="si">}</span><span class="s2">"</span>
+</span><span id="line-101">            <span class="c1"># On Unix, check if executable</span>
+</span><span id="line-102">            <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+</span><span id="line-103">
+</span><span id="line-104">            <span class="k">if</span> <span class="n">os</span><span class="o">.</span><span class="n">name</span> <span class="o">!=</span> <span class="s2">"nt"</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">access</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">os</span><span class="o">.</span><span class="n">X_OK</span><span class="p">):</span>
+</span><span id="line-105">                <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"File not executable: </span><span class="si">{</span><span class="n">cmd</span><span class="si">}</span><span class="s2">"</span>
 </span><span id="line-106">            <span class="k">return</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">None</span>
-</span><span id="line-107">
-</span><span id="line-108">    <span class="k">elif</span> <span class="n">command</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"python_module"</span><span class="p">:</span>
-</span><span id="line-109">        <span class="c1"># Try to import the module</span>
-</span><span id="line-110">        <span class="kn">import</span><span class="w"> </span><span class="nn">importlib</span>
-</span><span id="line-111">
-</span><span id="line-112">        <span class="k">try</span><span class="p">:</span>
-</span><span id="line-113">            <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">command</span><span class="o">.</span><span class="n">target</span><span class="p">)</span>
-</span><span id="line-114">            <span class="k">return</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">None</span>
-</span><span id="line-115">        <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-</span><span id="line-116">            <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Cannot import module: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span>
-</span><span id="line-117">
-</span><span id="line-118">    <span class="k">elif</span> <span class="n">command</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"python_callable"</span><span class="p">:</span>
-</span><span id="line-119">        <span class="c1"># Parse and validate callable</span>
-</span><span id="line-120">        <span class="k">if</span> <span class="s2">":"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">command</span><span class="o">.</span><span class="n">target</span><span class="p">:</span>
-</span><span id="line-121">            <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"Invalid callable format (expected module:function)"</span>
+</span><span id="line-107">        <span class="k">else</span><span class="p">:</span>
+</span><span id="line-108">            <span class="c1"># Check if command is in PATH</span>
+</span><span id="line-109">            <span class="k">if</span> <span class="n">shutil</span><span class="o">.</span><span class="n">which</span><span class="p">(</span><span class="n">cmd</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="line-110">                <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Command not found in PATH: </span><span class="si">{</span><span class="n">cmd</span><span class="si">}</span><span class="s2">"</span>
+</span><span id="line-111">            <span class="k">return</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">None</span>
+</span><span id="line-112">
+</span><span id="line-113">    <span class="k">elif</span> <span class="n">command</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"python_module"</span><span class="p">:</span>
+</span><span id="line-114">        <span class="c1"># Try to import the module</span>
+</span><span id="line-115">        <span class="kn">import</span><span class="w"> </span><span class="nn">importlib</span>
+</span><span id="line-116">
+</span><span id="line-117">        <span class="k">try</span><span class="p">:</span>
+</span><span id="line-118">            <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">command</span><span class="o">.</span><span class="n">target</span><span class="p">)</span>
+</span><span id="line-119">            <span class="k">return</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">None</span>
+</span><span id="line-120">        <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span id="line-121">            <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Cannot import module: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span>
 </span><span id="line-122">
-</span><span id="line-123">        <span class="n">module_path</span><span class="p">,</span> <span class="n">function_name</span> <span class="o">=</span> <span class="n">command</span><span class="o">.</span><span class="n">target</span><span class="o">.</span><span class="n">rsplit</span><span class="p">(</span><span class="s2">":"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-</span><span id="line-124">
-</span><span id="line-125">        <span class="kn">import</span><span class="w"> </span><span class="nn">importlib</span>
-</span><span id="line-126">
-</span><span id="line-127">        <span class="k">try</span><span class="p">:</span>
-</span><span id="line-128">            <span class="n">module</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">module_path</span><span class="p">)</span>
-</span><span id="line-129">        <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-</span><span id="line-130">            <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Cannot import module '</span><span class="si">{</span><span class="n">module_path</span><span class="si">}</span><span class="s2">': </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span>
+</span><span id="line-123">    <span class="k">elif</span> <span class="n">command</span><span class="o">.</span><span class="n">type</span> <span class="o">==</span> <span class="s2">"python_callable"</span><span class="p">:</span>
+</span><span id="line-124">        <span class="c1"># Parse and validate callable</span>
+</span><span id="line-125">        <span class="k">if</span> <span class="s2">":"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">command</span><span class="o">.</span><span class="n">target</span><span class="p">:</span>
+</span><span id="line-126">            <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"Invalid callable format (expected module:function)"</span>
+</span><span id="line-127">
+</span><span id="line-128">        <span class="n">module_path</span><span class="p">,</span> <span class="n">function_name</span> <span class="o">=</span> <span class="n">command</span><span class="o">.</span><span class="n">target</span><span class="o">.</span><span class="n">rsplit</span><span class="p">(</span><span class="s2">":"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+</span><span id="line-129">
+</span><span id="line-130">        <span class="kn">import</span><span class="w"> </span><span class="nn">importlib</span>
 </span><span id="line-131">
-</span><span id="line-132">        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="n">function_name</span><span class="p">):</span>
-</span><span id="line-133">            <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Module '</span><span class="si">{</span><span class="n">module_path</span><span class="si">}</span><span class="s2">' has no attribute '</span><span class="si">{</span><span class="n">function_name</span><span class="si">}</span><span class="s2">'"</span>
-</span><span id="line-134">
-</span><span id="line-135">        <span class="n">func</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="n">function_name</span><span class="p">)</span>
-</span><span id="line-136">        <span class="k">if</span> <span class="ow">not</span> <span class="nb">callable</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
-</span><span id="line-137">            <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">command</span><span class="o">.</span><span class="n">target</span><span class="si">}</span><span class="s2">' is not callable"</span>
-</span><span id="line-138">
-</span><span id="line-139">        <span class="k">return</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">None</span>
-</span><span id="line-140">
-</span><span id="line-141">    <span class="k">return</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">None</span></div>
-
-</span><span id="line-142">
+</span><span id="line-132">        <span class="k">try</span><span class="p">:</span>
+</span><span id="line-133">            <span class="n">module</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="n">module_path</span><span class="p">)</span>
+</span><span id="line-134">        <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+</span><span id="line-135">            <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Cannot import module '</span><span class="si">{</span><span class="n">module_path</span><span class="si">}</span><span class="s2">': </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span>
+</span><span id="line-136">
+</span><span id="line-137">        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="n">function_name</span><span class="p">):</span>
+</span><span id="line-138">            <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"Module '</span><span class="si">{</span><span class="n">module_path</span><span class="si">}</span><span class="s2">' has no attribute '</span><span class="si">{</span><span class="n">function_name</span><span class="si">}</span><span class="s2">'"</span>
+</span><span id="line-139">
+</span><span id="line-140">        <span class="n">func</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">module</span><span class="p">,</span> <span class="n">function_name</span><span class="p">)</span>
+</span><span id="line-141">        <span class="k">if</span> <span class="ow">not</span> <span class="nb">callable</span><span class="p">(</span><span class="n">func</span><span class="p">):</span>
+</span><span id="line-142">            <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">command</span><span class="o">.</span><span class="n">target</span><span class="si">}</span><span class="s2">' is not callable"</span>
 </span><span id="line-143">
+</span><span id="line-144">        <span class="k">return</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">None</span>
+</span><span id="line-145">
+</span><span id="line-146">    <span class="k">return</span> <span class="kc">True</span><span class="p">,</span> <span class="kc">None</span></div>
+
+</span><span id="line-147">
+</span><span id="line-148">
 <div class="viewcode-block" id="validate_all_commands">
 <a class="viewcode-back" href="../../_autosummary/tu.utils.html#tu.utils.validate_all_commands">[docs]</a>
-</span><span id="line-144"><span class="k">def</span><span class="w"> </span><span class="nf">validate_all_commands</span><span class="p">(</span>
-</span><span id="line-145">    <span class="n">registry_path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="line-146"><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
-</span><span id="line-147"><span class="w">    </span><span class="sd">"""Validate all commands in the registry.</span>
-</span><span id="line-148">
-</span><span id="line-149"><span class="sd">    Args:</span>
-</span><span id="line-150"><span class="sd">        registry_path: Optional path to registry file.</span>
-</span><span id="line-151">
-</span><span id="line-152"><span class="sd">    Returns:</span>
-</span><span id="line-153"><span class="sd">        Dictionary mapping command names to error messages (None if valid).</span>
-</span><span id="line-154"><span class="sd">    """</span>
-</span><span id="line-155">    <span class="n">commands</span> <span class="o">=</span> <span class="n">load_registry</span><span class="p">(</span><span class="n">registry_path</span><span class="p">)</span>
-</span><span id="line-156">    <span class="n">results</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span id="line-149"><span class="k">def</span><span class="w"> </span><span class="nf">validate_all_commands</span><span class="p">(</span>
+</span><span id="line-150">    <span class="n">registry_path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="line-151"><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]]:</span>
+</span><span id="line-152"><span class="w">    </span><span class="sd">"""Validate all commands in the registry.</span>
+</span><span id="line-153">
+</span><span id="line-154"><span class="sd">    Args:</span>
+</span><span id="line-155"><span class="sd">        registry_path: Optional path to registry file. If None, the commands that run</span>
+</span><span id="line-156"><span class="sd">            here: the project's over the global ones.</span>
 </span><span id="line-157">
-</span><span id="line-158">    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">command</span> <span class="ow">in</span> <span class="n">commands</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-</span><span id="line-159">        <span class="n">is_valid</span><span class="p">,</span> <span class="n">error</span> <span class="o">=</span> <span class="n">validate_command</span><span class="p">(</span><span class="n">command</span><span class="p">)</span>
-</span><span id="line-160">        <span class="n">results</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">error</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">is_valid</span> <span class="k">else</span> <span class="kc">None</span>
-</span><span id="line-161">
-</span><span id="line-162">    <span class="k">return</span> <span class="n">results</span></div>
+</span><span id="line-158"><span class="sd">    Returns:</span>
+</span><span id="line-159"><span class="sd">        Dictionary mapping command names to error messages (None if valid).</span>
+</span><span id="line-160"><span class="sd">    """</span>
+</span><span id="line-161">    <span class="k">if</span> <span class="n">registry_path</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="line-162">        <span class="n">commands</span> <span class="o">=</span> <span class="n">load_layered_registry</span><span class="p">()</span>
+</span><span id="line-163">    <span class="k">else</span><span class="p">:</span>
+</span><span id="line-164">        <span class="n">commands</span> <span class="o">=</span> <span class="n">load_registry</span><span class="p">(</span><span class="n">registry_path</span><span class="p">)</span>
+</span><span id="line-165">    <span class="n">results</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span id="line-166">
+</span><span id="line-167">    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">command</span> <span class="ow">in</span> <span class="n">commands</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+</span><span id="line-168">        <span class="n">is_valid</span><span class="p">,</span> <span class="n">error</span> <span class="o">=</span> <span class="n">validate_command</span><span class="p">(</span><span class="n">command</span><span class="p">)</span>
+</span><span id="line-169">        <span class="n">results</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">error</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">is_valid</span> <span class="k">else</span> <span class="kc">None</span>
+</span><span id="line-170">
+</span><span id="line-171">    <span class="k">return</span> <span class="n">results</span></div>
 
-</span><span id="line-163">
-</span><span id="line-164">
+</span><span id="line-172">
+</span><span id="line-173">
 <div class="viewcode-block" id="get_registry_stats">
 <a class="viewcode-back" href="../../_autosummary/tu.utils.html#tu.utils.get_registry_stats">[docs]</a>
-</span><span id="line-165"><span class="k">def</span><span class="w"> </span><span class="nf">get_registry_stats</span><span class="p">(</span><span class="n">registry_path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-</span><span id="line-166"><span class="w">    </span><span class="sd">"""Get statistics about the registry.</span>
-</span><span id="line-167">
-</span><span id="line-168"><span class="sd">    Args:</span>
-</span><span id="line-169"><span class="sd">        registry_path: Optional path to registry file.</span>
-</span><span id="line-170">
-</span><span id="line-171"><span class="sd">    Returns:</span>
-</span><span id="line-172"><span class="sd">        Dictionary with registry statistics.</span>
-</span><span id="line-173"><span class="sd">    """</span>
-</span><span id="line-174">    <span class="n">commands</span> <span class="o">=</span> <span class="n">load_registry</span><span class="p">(</span><span class="n">registry_path</span><span class="p">)</span>
-</span><span id="line-175">
-</span><span id="line-176">    <span class="c1"># Count by type</span>
-</span><span id="line-177">    <span class="n">type_counts</span> <span class="o">=</span> <span class="p">{}</span>
-</span><span id="line-178">    <span class="k">for</span> <span class="n">cmd</span> <span class="ow">in</span> <span class="n">commands</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
-</span><span id="line-179">        <span class="n">type_counts</span><span class="p">[</span><span class="n">cmd</span><span class="o">.</span><span class="n">type</span><span class="p">]</span> <span class="o">=</span> <span class="n">type_counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">cmd</span><span class="o">.</span><span class="n">type</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
-</span><span id="line-180">
-</span><span id="line-181">    <span class="c1"># Count by namespace</span>
-</span><span id="line-182">    <span class="n">namespace_counts</span> <span class="o">=</span> <span class="p">{}</span>
-</span><span id="line-183">    <span class="k">for</span> <span class="n">cmd</span> <span class="ow">in</span> <span class="n">commands</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
-</span><span id="line-184">        <span class="k">if</span> <span class="s2">":"</span> <span class="ow">in</span> <span class="n">cmd</span><span class="o">.</span><span class="n">name</span><span class="p">:</span>
-</span><span id="line-185">            <span class="n">namespace</span> <span class="o">=</span> <span class="n">cmd</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">":"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
-</span><span id="line-186">        <span class="k">else</span><span class="p">:</span>
-</span><span id="line-187">            <span class="n">namespace</span> <span class="o">=</span> <span class="s2">"(root)"</span>
-</span><span id="line-188">        <span class="n">namespace_counts</span><span class="p">[</span><span class="n">namespace</span><span class="p">]</span> <span class="o">=</span> <span class="n">namespace_counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">namespace</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+</span><span id="line-174"><span class="k">def</span><span class="w"> </span><span class="nf">get_registry_stats</span><span class="p">(</span><span class="n">registry_path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Path</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+</span><span id="line-175"><span class="w">    </span><span class="sd">"""Get statistics about the registry.</span>
+</span><span id="line-176">
+</span><span id="line-177"><span class="sd">    Args:</span>
+</span><span id="line-178"><span class="sd">        registry_path: Optional path to registry file.</span>
+</span><span id="line-179">
+</span><span id="line-180"><span class="sd">    Returns:</span>
+</span><span id="line-181"><span class="sd">        Dictionary with registry statistics.</span>
+</span><span id="line-182"><span class="sd">    """</span>
+</span><span id="line-183">    <span class="n">commands</span> <span class="o">=</span> <span class="n">load_registry</span><span class="p">(</span><span class="n">registry_path</span><span class="p">)</span>
+</span><span id="line-184">
+</span><span id="line-185">    <span class="c1"># Count by type</span>
+</span><span id="line-186">    <span class="n">type_counts</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span id="line-187">    <span class="k">for</span> <span class="n">cmd</span> <span class="ow">in</span> <span class="n">commands</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+</span><span id="line-188">        <span class="n">type_counts</span><span class="p">[</span><span class="n">cmd</span><span class="o">.</span><span class="n">type</span><span class="p">]</span> <span class="o">=</span> <span class="n">type_counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">cmd</span><span class="o">.</span><span class="n">type</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
 </span><span id="line-189">
-</span><span id="line-190">    <span class="c1"># Collect all tags</span>
-</span><span id="line-191">    <span class="n">all_tags</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+</span><span id="line-190">    <span class="c1"># Count by namespace</span>
+</span><span id="line-191">    <span class="n">namespace_counts</span> <span class="o">=</span> <span class="p">{}</span>
 </span><span id="line-192">    <span class="k">for</span> <span class="n">cmd</span> <span class="ow">in</span> <span class="n">commands</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
-</span><span id="line-193">        <span class="n">all_tags</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">cmd</span><span class="o">.</span><span class="n">tags</span><span class="p">)</span>
-</span><span id="line-194">
-</span><span id="line-195">    <span class="k">return</span> <span class="p">{</span>
-</span><span id="line-196">        <span class="s2">"total_commands"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">commands</span><span class="p">),</span>
-</span><span id="line-197">        <span class="s2">"by_type"</span><span class="p">:</span> <span class="n">type_counts</span><span class="p">,</span>
-</span><span id="line-198">        <span class="s2">"by_namespace"</span><span class="p">:</span> <span class="n">namespace_counts</span><span class="p">,</span>
-</span><span id="line-199">        <span class="s2">"unique_tags"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">all_tags</span><span class="p">),</span>
-</span><span id="line-200">        <span class="s2">"tags"</span><span class="p">:</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">all_tags</span><span class="p">),</span>
-</span><span id="line-201">    <span class="p">}</span></div>
+</span><span id="line-193">        <span class="k">if</span> <span class="s2">":"</span> <span class="ow">in</span> <span class="n">cmd</span><span class="o">.</span><span class="n">name</span><span class="p">:</span>
+</span><span id="line-194">            <span class="n">namespace</span> <span class="o">=</span> <span class="n">cmd</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">":"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+</span><span id="line-195">        <span class="k">else</span><span class="p">:</span>
+</span><span id="line-196">            <span class="n">namespace</span> <span class="o">=</span> <span class="s2">"(root)"</span>
+</span><span id="line-197">        <span class="n">namespace_counts</span><span class="p">[</span><span class="n">namespace</span><span class="p">]</span> <span class="o">=</span> <span class="n">namespace_counts</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">namespace</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+</span><span id="line-198">
+</span><span id="line-199">    <span class="c1"># Collect all tags</span>
+</span><span id="line-200">    <span class="n">all_tags</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+</span><span id="line-201">    <span class="k">for</span> <span class="n">cmd</span> <span class="ow">in</span> <span class="n">commands</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+</span><span id="line-202">        <span class="n">all_tags</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">cmd</span><span class="o">.</span><span class="n">tags</span><span class="p">)</span>
+</span><span id="line-203">
+</span><span id="line-204">    <span class="k">return</span> <span class="p">{</span>
+</span><span id="line-205">        <span class="s2">"total_commands"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">commands</span><span class="p">),</span>
+</span><span id="line-206">        <span class="s2">"by_type"</span><span class="p">:</span> <span class="n">type_counts</span><span class="p">,</span>
+</span><span id="line-207">        <span class="s2">"by_namespace"</span><span class="p">:</span> <span class="n">namespace_counts</span><span class="p">,</span>
+</span><span id="line-208">        <span class="s2">"unique_tags"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">all_tags</span><span class="p">),</span>
+</span><span id="line-209">        <span class="s2">"tags"</span><span class="p">:</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">all_tags</span><span class="p">),</span>
+</span><span id="line-210">    <span class="p">}</span></div>
 
 </span></code></pre></div>
     </div></div>

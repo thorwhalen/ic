@@ -1,4 +1,4 @@
-> built 2026-12-24 08:25 UTC from a16e2d1 (main) · tu 0.1.1. Details: build_info.json
+> built 2026-12-24 08:32 UTC from f5faa1b (main) · tu 0.1.1. Details: build_info.json
 
 # index.html.md
 
@@ -226,6 +226,8 @@ This is equivalent to:
 (cd /path/to/project && tu build)
 ```
 
+so the project’s own commands (`.tu/registry.json`) are those of that directory.
+
 ## Shell Completion
 
 `tu` supports tab completion for command names and flags. Install it with one command:
@@ -295,6 +297,8 @@ You can override this location with the `IC_REGISTERED_SCRIPTS_JSON_FILE` enviro
 ```bash
 export IC_REGISTERED_SCRIPTS_JSON_FILE=/custom/path/registry.json
 ```
+
+A project can have commands of its own, in a `.tu/registry.json` file at its root. In the project’s folders they come before the global ones of the same name. `--register`, `--unregister` and `--rename` change the global registry only: a command of the project is changed in its file.
 
 ### Registry Format
 
@@ -453,13 +457,13 @@ A unified entry point for running scripts and commands with a hierarchical names
 
 ### Functions
 
-| [`list_commands`](_autosummary/tu.html.md#tu.list_commands)([pattern, use_layered])           | List all registered commands.               |
-|--------------------------------------------------------------------------------------------------|---------------------------------------------|
-| [`get_command_info`](_autosummary/tu.html.md#tu.get_command_info)(name[, use_layered])           | Get information about a registered command. |
-| [`register_command`](_autosummary/tu.html.md#tu.register_command)(target, \*[, name, type, ...]) | Register a new command.                     |
-| [`unregister_command`](_autosummary/tu.html.md#tu.unregister_command)(name)                        | Unregister a command.                       |
-| [`rename_command`](_autosummary/tu.html.md#tu.rename_command)(old_name, new_name)              | Rename a command.                           |
-| [`run`](_autosummary/tu.html.md#tu.run)(name[, args, capture_output, dry_run, ...]) | Run a command.                              |
+| [`list_commands`](_autosummary/tu.html.md#tu.list_commands)([pattern, use_layered])           | List all registered commands.                |
+|--------------------------------------------------------------------------------------------------|----------------------------------------------|
+| [`get_command_info`](_autosummary/tu.html.md#tu.get_command_info)(name[, use_layered])           | Get information about a registered command.  |
+| [`register_command`](_autosummary/tu.html.md#tu.register_command)(target, \*[, name, type, ...]) | Register a new command.                      |
+| [`unregister_command`](_autosummary/tu.html.md#tu.unregister_command)(name)                        | Unregister a command of the global registry. |
+| [`rename_command`](_autosummary/tu.html.md#tu.rename_command)(old_name, new_name)              | Rename a command of the global registry.     |
+| [`run`](_autosummary/tu.html.md#tu.run)(name[, args, capture_output, dry_run, ...]) | Run a command.                               |
 
 ### Classes
 
@@ -829,13 +833,13 @@ Register a new command.
 
 ### tu.rename_command(old_name, new_name)
 
-Rename a command.
+Rename a command of the global registry.
 
 * **Parameters:**
   * **old_name** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – Current name of the command.
   * **new_name** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – New name for the command.
 * **Raises:**
-  * [**UnknownCommandError**](_autosummary/tu.html.md#tu.UnknownCommandError) – If the old command doesn’t exist.
+  * [**UnknownCommandError**](_autosummary/tu.html.md#tu.UnknownCommandError) – If the old command doesn’t exist, or is the project’s.
   * [**NameCollisionError**](_autosummary/tu.html.md#tu.NameCollisionError) – If the new name already exists.
   * [**InvalidNameError**](_autosummary/tu.html.md#tu.InvalidNameError) – If the new name is invalid.
 * **Return type:**
@@ -865,12 +869,12 @@ Run a command.
 
 ### tu.unregister_command(name)
 
-Unregister a command.
+Unregister a command of the global registry.
 
 * **Parameters:**
   **name** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – Command name to unregister.
 * **Raises:**
-  [**UnknownCommandError**](_autosummary/tu.html.md#tu.UnknownCommandError) – If the command doesn’t exist.
+  [**UnknownCommandError**](_autosummary/tu.html.md#tu.UnknownCommandError) – If the command doesn’t exist, or is the project’s.
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
@@ -904,9 +908,9 @@ Python API for tu package.
 |--------------------------------------------------------------------------------------------------|-----------------------------------------------|
 | [`list_commands`](_autosummary/tu.api.html.md#tu.api.list_commands)([pattern, use_layered])           | List all registered commands.                 |
 | [`register_command`](_autosummary/tu.api.html.md#tu.api.register_command)(target, \*[, name, type, ...]) | Register a new command.                       |
-| [`rename_command`](_autosummary/tu.api.html.md#tu.api.rename_command)(old_name, new_name)              | Rename a command.                             |
+| [`rename_command`](_autosummary/tu.api.html.md#tu.api.rename_command)(old_name, new_name)              | Rename a command of the global registry.      |
 | [`run`](_autosummary/tu.api.html.md#tu.api.run)(name[, args, capture_output, dry_run, ...]) | Run a command.                                |
-| [`unregister_command`](_autosummary/tu.api.html.md#tu.api.unregister_command)(name)                        | Unregister a command.                         |
+| [`unregister_command`](_autosummary/tu.api.html.md#tu.api.unregister_command)(name)                        | Unregister a command of the global registry.  |
 
 ### tu.api.get_command_info(name, use_layered=True)
 
@@ -957,13 +961,13 @@ Register a new command.
 
 ### tu.api.rename_command(old_name, new_name)
 
-Rename a command.
+Rename a command of the global registry.
 
 * **Parameters:**
   * **old_name** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – Current name of the command.
   * **new_name** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – New name for the command.
 * **Raises:**
-  * [**UnknownCommandError**](_autosummary/tu.html.md#tu.UnknownCommandError) – If the old command doesn’t exist.
+  * [**UnknownCommandError**](_autosummary/tu.html.md#tu.UnknownCommandError) – If the old command doesn’t exist, or is the project’s.
   * [**NameCollisionError**](_autosummary/tu.html.md#tu.NameCollisionError) – If the new name already exists.
   * [**InvalidNameError**](_autosummary/tu.html.md#tu.InvalidNameError) – If the new name is invalid.
 * **Return type:**
@@ -993,12 +997,12 @@ Run a command.
 
 ### tu.api.unregister_command(name)
 
-Unregister a command.
+Unregister a command of the global registry.
 
 * **Parameters:**
   **name** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – Command name to unregister.
 * **Raises:**
-  [**UnknownCommandError**](_autosummary/tu.html.md#tu.UnknownCommandError) – If the command doesn’t exist.
+  [**UnknownCommandError**](_autosummary/tu.html.md#tu.UnknownCommandError) – If the command doesn’t exist, or is the project’s.
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
@@ -2248,7 +2252,8 @@ Import a registry from a file.
 Validate all commands in the registry.
 
 * **Parameters:**
-  **registry_path** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path)]) – Optional path to registry file.
+  **registry_path** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`Path`](https://docs.python.org/3/library/pathlib.html#pathlib.Path)]) – Optional path to registry file. If None, the commands that run
+  here: the project’s over the global ones.
 * **Return type:**
   [`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str), [`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]]
 * **Returns:**
@@ -2270,7 +2275,7 @@ Validate that a command’s target exists and is executable.
 
 # About this build
 
-This documentation was built on **2026-12-24 08:25 UTC** from commit a16e2d1 on branch main, for **tu 0.1.1** (from pyproject.toml).
+This documentation was built on **2026-12-24 08:32 UTC** from commit f5faa1b on branch main, for **tu 0.1.1** (from pyproject.toml).
 
 #### NOTE
 Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
@@ -2279,9 +2284,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | a16e2d1a99ca5286abd893e58dd2172a7e414bb3 |
+| Commit              | f5faa1b1af6034343d730400c7e39131989c6b1b |
 | Branch              | main                                     |
-| Tags at this commit | 0.1.1                                    |
+| Tags at this commit | none                                     |
 | Working tree        | clean                                    |
 | Remote              | https://github.com/thorwhalen/tu         |
 
@@ -2290,9 +2295,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | thorwhalen/tu                                                                 |
-| Run          | 51544906519                                                                   |
+| Run          | 51546104483                                                                   |
 | Ref          | refs/heads/main                                                               |
-| Event commit | e068b44808cae4348b8e4baef01c3b1f1e559af4 (in the history of the built commit) |
+| Event commit | f5faa1b1af6034343d730400c7e39131989c6b1b (in the history of the built commit) |
 
 ## Tools
 
@@ -2323,7 +2328,7 @@ Latest release: 0.1.1, the same as the documented version.
 
 ```bash
 git clone https://github.com/thorwhalen/tu && cd tu
-git checkout a16e2d1a99ca5286abd893e58dd2172a7e414bb3
+git checkout f5faa1b1af6034343d730400c7e39131989c6b1b
 pip install "epythet==0.2.32"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```

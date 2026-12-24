@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "built_at": "2026-12-24T08:25:28Z",
+  "built_at": "2026-12-24T08:32:25Z",
   "package": {
     "name": "tu",
     "version": "0.1.1",
@@ -9,26 +9,24 @@
   },
   "git": {
     "available": true,
-    "commit": "a16e2d1a99ca5286abd893e58dd2172a7e414bb3",
-    "short_commit": "a16e2d1",
+    "commit": "f5faa1b1af6034343d730400c7e39131989c6b1b",
+    "short_commit": "f5faa1b",
     "branch": "main",
-    "tags": [
-      "0.1.1"
-    ],
+    "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/thorwhalen/tu",
-    "commit_url": "https://github.com/thorwhalen/tu/commit/a16e2d1a99ca5286abd893e58dd2172a7e414bb3",
+    "commit_url": "https://github.com/thorwhalen/tu/commit/f5faa1b1af6034343d730400c7e39131989c6b1b",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "thorwhalen/tu",
-    "sha": "e068b44808cae4348b8e4baef01c3b1f1e559af4",
+    "sha": "f5faa1b1af6034343d730400c7e39131989c6b1b",
     "sha_in_history": true,
     "ref": "refs/heads/main",
     "ref_name": "main",
-    "run_id": "51544906519",
-    "run_url": "https://github.com/thorwhalen/tu/actions/runs/51544906519",
+    "run_id": "51546104483",
+    "run_url": "https://github.com/thorwhalen/tu/actions/runs/51546104483",
     "server_url": "https://github.com"
   },
   "tools": {
@@ -66,7 +64,7 @@
     "relation": "same",
     "error": null
   },
-  "reproduce": "git clone https://github.com/thorwhalen/tu && cd tu\ngit checkout a16e2d1a99ca5286abd893e58dd2172a7e414bb3\npip install \"epythet==0.2.32\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/thorwhalen/tu && cd tu\ngit checkout f5faa1b1af6034343d730400c7e39131989c6b1b\npip install \"epythet==0.2.32\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
     "aligned": true,

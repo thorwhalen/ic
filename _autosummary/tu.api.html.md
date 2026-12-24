@@ -8,9 +8,9 @@ Python API for tu package.
 |--------------------------------------------------------------------------------------------------|-----------------------------------------------|
 | [`list_commands`](#tu.api.list_commands)([pattern, use_layered])           | List all registered commands.                 |
 | [`register_command`](#tu.api.register_command)(target, \*[, name, type, ...]) | Register a new command.                       |
-| [`rename_command`](#tu.api.rename_command)(old_name, new_name)              | Rename a command.                             |
+| [`rename_command`](#tu.api.rename_command)(old_name, new_name)              | Rename a command of the global registry.      |
 | [`run`](#tu.api.run)(name[, args, capture_output, dry_run, ...]) | Run a command.                                |
-| [`unregister_command`](#tu.api.unregister_command)(name)                        | Unregister a command.                         |
+| [`unregister_command`](#tu.api.unregister_command)(name)                        | Unregister a command of the global registry.  |
 
 ### tu.api.get_command_info(name, use_layered=True)
 
@@ -61,13 +61,13 @@ Register a new command.
 
 ### tu.api.rename_command(old_name, new_name)
 
-Rename a command.
+Rename a command of the global registry.
 
 * **Parameters:**
   * **old_name** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – Current name of the command.
   * **new_name** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – New name for the command.
 * **Raises:**
-  * [**UnknownCommandError**](tu.html.md#tu.UnknownCommandError) – If the old command doesn’t exist.
+  * [**UnknownCommandError**](tu.html.md#tu.UnknownCommandError) – If the old command doesn’t exist, or is the project’s.
   * [**NameCollisionError**](tu.html.md#tu.NameCollisionError) – If the new name already exists.
   * [**InvalidNameError**](tu.html.md#tu.InvalidNameError) – If the new name is invalid.
 * **Return type:**
@@ -97,11 +97,11 @@ Run a command.
 
 ### tu.api.unregister_command(name)
 
-Unregister a command.
+Unregister a command of the global registry.
 
 * **Parameters:**
   **name** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – Command name to unregister.
 * **Raises:**
-  [**UnknownCommandError**](tu.html.md#tu.UnknownCommandError) – If the command doesn’t exist.
+  [**UnknownCommandError**](tu.html.md#tu.UnknownCommandError) – If the command doesn’t exist, or is the project’s.
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)

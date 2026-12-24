@@ -6,13 +6,13 @@ A unified entry point for running scripts and commands with a hierarchical names
 
 ### Functions
 
-| [`list_commands`](#tu.list_commands)([pattern, use_layered])           | List all registered commands.               |
-|--------------------------------------------------------------------------------------------------|---------------------------------------------|
-| [`get_command_info`](#tu.get_command_info)(name[, use_layered])           | Get information about a registered command. |
-| [`register_command`](#tu.register_command)(target, \*[, name, type, ...]) | Register a new command.                     |
-| [`unregister_command`](#tu.unregister_command)(name)                        | Unregister a command.                       |
-| [`rename_command`](#tu.rename_command)(old_name, new_name)              | Rename a command.                           |
-| [`run`](#tu.run)(name[, args, capture_output, dry_run, ...]) | Run a command.                              |
+| [`list_commands`](#tu.list_commands)([pattern, use_layered])           | List all registered commands.                |
+|--------------------------------------------------------------------------------------------------|----------------------------------------------|
+| [`get_command_info`](#tu.get_command_info)(name[, use_layered])           | Get information about a registered command.  |
+| [`register_command`](#tu.register_command)(target, \*[, name, type, ...]) | Register a new command.                      |
+| [`unregister_command`](#tu.unregister_command)(name)                        | Unregister a command of the global registry. |
+| [`rename_command`](#tu.rename_command)(old_name, new_name)              | Rename a command of the global registry.     |
+| [`run`](#tu.run)(name[, args, capture_output, dry_run, ...]) | Run a command.                               |
 
 ### Classes
 
@@ -382,13 +382,13 @@ Register a new command.
 
 ### tu.rename_command(old_name, new_name)
 
-Rename a command.
+Rename a command of the global registry.
 
 * **Parameters:**
   * **old_name** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – Current name of the command.
   * **new_name** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – New name for the command.
 * **Raises:**
-  * [**UnknownCommandError**](#tu.UnknownCommandError) – If the old command doesn’t exist.
+  * [**UnknownCommandError**](#tu.UnknownCommandError) – If the old command doesn’t exist, or is the project’s.
   * [**NameCollisionError**](#tu.NameCollisionError) – If the new name already exists.
   * [**InvalidNameError**](#tu.InvalidNameError) – If the new name is invalid.
 * **Return type:**
@@ -418,12 +418,12 @@ Run a command.
 
 ### tu.unregister_command(name)
 
-Unregister a command.
+Unregister a command of the global registry.
 
 * **Parameters:**
   **name** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – Command name to unregister.
 * **Raises:**
-  [**UnknownCommandError**](#tu.UnknownCommandError) – If the command doesn’t exist.
+  [**UnknownCommandError**](#tu.UnknownCommandError) – If the command doesn’t exist, or is the project’s.
 * **Return type:**
   [`None`](https://docs.python.org/3/builtins/constants.html#None)
 
