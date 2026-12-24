@@ -20,7 +20,7 @@
 - [tu.repl](_autosummary/tu.repl.html.md): Interactive REPL mode for tu.
 - [tu.resolve](_autosummary/tu.resolve.html.md): Command name resolution for tu.
 - [tu.utils](_autosummary/tu.utils.html.md): Utility functions for tu.
-- [About this build](about-this-build.html.md): This documentation was built on 2026-12-23 16:34 UTC from commit 591fc6f on branch main, for tu 0.0....
+- [About this build](about-this-build.html.md): This documentation was built on 2026-12-24 08:25 UTC from commit a16e2d1 on branch main, for tu 0.1....
 
 ## Optional
 

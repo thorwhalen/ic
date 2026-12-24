@@ -259,7 +259,7 @@ tu.register_command(
     target="myapp.deploy",
     name="deploy",
     description="Deploy the application",
-    tags=["deployment", "production"]
+    tags=["deployment", "production"],
 )
 
 # Get command info

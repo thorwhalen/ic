@@ -420,173 +420,181 @@
 </span><span id="line-237"><span class="sd">    Raises:</span>
 </span><span id="line-238"><span class="sd">        ValueError: If shell is not supported.</span>
 </span><span id="line-239"><span class="sd">    """</span>
-</span><span id="line-240">    <span class="n">scripts</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"bash"</span><span class="p">:</span> <span class="n">BASH_COMPLETION_SCRIPT</span><span class="p">,</span> <span class="s2">"zsh"</span><span class="p">:</span> <span class="n">ZSH_COMPLETION_SCRIPT</span><span class="p">,</span> <span class="s2">"fish"</span><span class="p">:</span> <span class="n">FISH_COMPLETION_SCRIPT</span><span class="p">}</span>
-</span><span id="line-241">    <span class="k">if</span> <span class="n">shell</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">scripts</span><span class="p">:</span>
-</span><span id="line-242">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported shell: </span><span class="si">{</span><span class="n">shell</span><span class="si">}</span><span class="s2">. Supported: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">scripts</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</span><span id="line-243">    <span class="k">return</span> <span class="n">scripts</span><span class="p">[</span><span class="n">shell</span><span class="p">]</span></div>
+</span><span id="line-240">    <span class="n">scripts</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="line-241">        <span class="s2">"bash"</span><span class="p">:</span> <span class="n">BASH_COMPLETION_SCRIPT</span><span class="p">,</span>
+</span><span id="line-242">        <span class="s2">"zsh"</span><span class="p">:</span> <span class="n">ZSH_COMPLETION_SCRIPT</span><span class="p">,</span>
+</span><span id="line-243">        <span class="s2">"fish"</span><span class="p">:</span> <span class="n">FISH_COMPLETION_SCRIPT</span><span class="p">,</span>
+</span><span id="line-244">    <span class="p">}</span>
+</span><span id="line-245">    <span class="k">if</span> <span class="n">shell</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">scripts</span><span class="p">:</span>
+</span><span id="line-246">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported shell: </span><span class="si">{</span><span class="n">shell</span><span class="si">}</span><span class="s2">. Supported: </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">scripts</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="line-247">    <span class="k">return</span> <span class="n">scripts</span><span class="p">[</span><span class="n">shell</span><span class="p">]</span></div>
 
-</span><span id="line-244">
-</span><span id="line-245">
-</span><span id="line-246"><span class="c1"># ---------------------------------------------------------------------------</span>
-</span><span id="line-247"><span class="c1"># Completion installation</span>
-</span><span id="line-248"><span class="c1"># ---------------------------------------------------------------------------</span>
+</span><span id="line-248">
 </span><span id="line-249">
-</span><span id="line-250"><span class="k">def</span><span class="w"> </span><span class="nf">_detect_shell</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-</span><span id="line-251"><span class="w">    </span><span class="sd">"""Detect the current shell."""</span>
-</span><span id="line-252">    <span class="n">shell</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"SHELL"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
-</span><span id="line-253">    <span class="k">if</span> <span class="s2">"zsh"</span> <span class="ow">in</span> <span class="n">shell</span><span class="p">:</span>
-</span><span id="line-254">        <span class="k">return</span> <span class="s2">"zsh"</span>
-</span><span id="line-255">    <span class="k">elif</span> <span class="s2">"fish"</span> <span class="ow">in</span> <span class="n">shell</span><span class="p">:</span>
-</span><span id="line-256">        <span class="k">return</span> <span class="s2">"fish"</span>
-</span><span id="line-257">    <span class="k">elif</span> <span class="s2">"bash"</span> <span class="ow">in</span> <span class="n">shell</span><span class="p">:</span>
-</span><span id="line-258">        <span class="k">return</span> <span class="s2">"bash"</span>
-</span><span id="line-259">    <span class="k">return</span> <span class="s2">"zsh"</span>  <span class="c1"># default on macOS</span>
-</span><span id="line-260">
-</span><span id="line-261">
-</span><span id="line-262"><span class="k">def</span><span class="w"> </span><span class="nf">_find_zsh_completion_dir</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
-</span><span id="line-263"><span class="w">    </span><span class="sd">"""Find the best directory to install zsh completions.</span>
-</span><span id="line-264">
-</span><span id="line-265"><span class="sd">    Checks (in order):</span>
-</span><span id="line-266"><span class="sd">    1. oh-my-zsh completions dir</span>
-</span><span id="line-267"><span class="sd">    2. ~/.zsh/completion (conventional user dir)</span>
-</span><span id="line-268"><span class="sd">    3. /usr/local/share/zsh/site-functions (system, may need sudo)</span>
-</span><span id="line-269"><span class="sd">    """</span>
-</span><span id="line-270">    <span class="c1"># oh-my-zsh</span>
-</span><span id="line-271">    <span class="n">omz</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".oh-my-zsh"</span> <span class="o">/</span> <span class="s2">"completions"</span>
-</span><span id="line-272">    <span class="k">if</span> <span class="n">omz</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
-</span><span id="line-273">        <span class="k">return</span> <span class="n">omz</span>
-</span><span id="line-274">
-</span><span id="line-275">    <span class="c1"># User-local conventional dir</span>
-</span><span id="line-276">    <span class="k">return</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".zsh"</span> <span class="o">/</span> <span class="s2">"completion"</span>
-</span><span id="line-277">
-</span><span id="line-278">
-</span><span id="line-279"><span class="k">def</span><span class="w"> </span><span class="nf">_find_bash_completion_dir</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
-</span><span id="line-280"><span class="w">    </span><span class="sd">"""Find directory for bash completions."""</span>
-</span><span id="line-281">    <span class="c1"># Check common locations</span>
-</span><span id="line-282">    <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="p">[</span>
-</span><span id="line-283">        <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".bash_completion.d"</span><span class="p">,</span>
-</span><span id="line-284">        <span class="n">Path</span><span class="p">(</span><span class="s2">"/etc/bash_completion.d"</span><span class="p">),</span>
-</span><span id="line-285">        <span class="n">Path</span><span class="p">(</span><span class="s2">"/usr/local/etc/bash_completion.d"</span><span class="p">),</span>
-</span><span id="line-286">    <span class="p">]:</span>
-</span><span id="line-287">        <span class="k">if</span> <span class="n">d</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
-</span><span id="line-288">            <span class="k">return</span> <span class="n">d</span>
-</span><span id="line-289">    <span class="k">return</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".bash_completion.d"</span>
-</span><span id="line-290">
-</span><span id="line-291">
-</span><span id="line-292"><span class="k">def</span><span class="w"> </span><span class="nf">_find_fish_completion_dir</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
-</span><span id="line-293"><span class="w">    </span><span class="sd">"""Find directory for fish completions."""</span>
-</span><span id="line-294">    <span class="k">return</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".config"</span> <span class="o">/</span> <span class="s2">"fish"</span> <span class="o">/</span> <span class="s2">"completions"</span>
+</span><span id="line-250"><span class="c1"># ---------------------------------------------------------------------------</span>
+</span><span id="line-251"><span class="c1"># Completion installation</span>
+</span><span id="line-252"><span class="c1"># ---------------------------------------------------------------------------</span>
+</span><span id="line-253">
+</span><span id="line-254">
+</span><span id="line-255"><span class="k">def</span><span class="w"> </span><span class="nf">_detect_shell</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="line-256"><span class="w">    </span><span class="sd">"""Detect the current shell."""</span>
+</span><span id="line-257">    <span class="n">shell</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"SHELL"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+</span><span id="line-258">    <span class="k">if</span> <span class="s2">"zsh"</span> <span class="ow">in</span> <span class="n">shell</span><span class="p">:</span>
+</span><span id="line-259">        <span class="k">return</span> <span class="s2">"zsh"</span>
+</span><span id="line-260">    <span class="k">elif</span> <span class="s2">"fish"</span> <span class="ow">in</span> <span class="n">shell</span><span class="p">:</span>
+</span><span id="line-261">        <span class="k">return</span> <span class="s2">"fish"</span>
+</span><span id="line-262">    <span class="k">elif</span> <span class="s2">"bash"</span> <span class="ow">in</span> <span class="n">shell</span><span class="p">:</span>
+</span><span id="line-263">        <span class="k">return</span> <span class="s2">"bash"</span>
+</span><span id="line-264">    <span class="k">return</span> <span class="s2">"zsh"</span>  <span class="c1"># default on macOS</span>
+</span><span id="line-265">
+</span><span id="line-266">
+</span><span id="line-267"><span class="k">def</span><span class="w"> </span><span class="nf">_find_zsh_completion_dir</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+</span><span id="line-268"><span class="w">    </span><span class="sd">"""Find the best directory to install zsh completions.</span>
+</span><span id="line-269">
+</span><span id="line-270"><span class="sd">    Checks (in order):</span>
+</span><span id="line-271"><span class="sd">    1. oh-my-zsh completions dir</span>
+</span><span id="line-272"><span class="sd">    2. ~/.zsh/completion (conventional user dir)</span>
+</span><span id="line-273"><span class="sd">    3. /usr/local/share/zsh/site-functions (system, may need sudo)</span>
+</span><span id="line-274"><span class="sd">    """</span>
+</span><span id="line-275">    <span class="c1"># oh-my-zsh</span>
+</span><span id="line-276">    <span class="n">omz</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".oh-my-zsh"</span> <span class="o">/</span> <span class="s2">"completions"</span>
+</span><span id="line-277">    <span class="k">if</span> <span class="n">omz</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+</span><span id="line-278">        <span class="k">return</span> <span class="n">omz</span>
+</span><span id="line-279">
+</span><span id="line-280">    <span class="c1"># User-local conventional dir</span>
+</span><span id="line-281">    <span class="k">return</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".zsh"</span> <span class="o">/</span> <span class="s2">"completion"</span>
+</span><span id="line-282">
+</span><span id="line-283">
+</span><span id="line-284"><span class="k">def</span><span class="w"> </span><span class="nf">_find_bash_completion_dir</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+</span><span id="line-285"><span class="w">    </span><span class="sd">"""Find directory for bash completions."""</span>
+</span><span id="line-286">    <span class="c1"># Check common locations</span>
+</span><span id="line-287">    <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="p">[</span>
+</span><span id="line-288">        <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".bash_completion.d"</span><span class="p">,</span>
+</span><span id="line-289">        <span class="n">Path</span><span class="p">(</span><span class="s2">"/etc/bash_completion.d"</span><span class="p">),</span>
+</span><span id="line-290">        <span class="n">Path</span><span class="p">(</span><span class="s2">"/usr/local/etc/bash_completion.d"</span><span class="p">),</span>
+</span><span id="line-291">    <span class="p">]:</span>
+</span><span id="line-292">        <span class="k">if</span> <span class="n">d</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+</span><span id="line-293">            <span class="k">return</span> <span class="n">d</span>
+</span><span id="line-294">    <span class="k">return</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".bash_completion.d"</span>
 </span><span id="line-295">
 </span><span id="line-296">
-</span><span id="line-297"><span class="k">def</span><span class="w"> </span><span class="nf">_get_completion_install_path</span><span class="p">(</span><span class="n">shell</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
-</span><span id="line-298"><span class="w">    </span><span class="sd">"""Get the target path for installing completion for a given shell."""</span>
-</span><span id="line-299">    <span class="k">if</span> <span class="n">shell</span> <span class="o">==</span> <span class="s2">"zsh"</span><span class="p">:</span>
-</span><span id="line-300">        <span class="k">return</span> <span class="n">_find_zsh_completion_dir</span><span class="p">()</span> <span class="o">/</span> <span class="s2">"_tu"</span>
-</span><span id="line-301">    <span class="k">elif</span> <span class="n">shell</span> <span class="o">==</span> <span class="s2">"bash"</span><span class="p">:</span>
-</span><span id="line-302">        <span class="k">return</span> <span class="n">_find_bash_completion_dir</span><span class="p">()</span> <span class="o">/</span> <span class="s2">"tu"</span>
-</span><span id="line-303">    <span class="k">elif</span> <span class="n">shell</span> <span class="o">==</span> <span class="s2">"fish"</span><span class="p">:</span>
-</span><span id="line-304">        <span class="k">return</span> <span class="n">_find_fish_completion_dir</span><span class="p">()</span> <span class="o">/</span> <span class="s2">"tu.fish"</span>
-</span><span id="line-305">    <span class="k">else</span><span class="p">:</span>
-</span><span id="line-306">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported shell: </span><span class="si">{</span><span class="n">shell</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</span><span id="line-307">
-</span><span id="line-308">
+</span><span id="line-297"><span class="k">def</span><span class="w"> </span><span class="nf">_find_fish_completion_dir</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+</span><span id="line-298"><span class="w">    </span><span class="sd">"""Find directory for fish completions."""</span>
+</span><span id="line-299">    <span class="k">return</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".config"</span> <span class="o">/</span> <span class="s2">"fish"</span> <span class="o">/</span> <span class="s2">"completions"</span>
+</span><span id="line-300">
+</span><span id="line-301">
+</span><span id="line-302"><span class="k">def</span><span class="w"> </span><span class="nf">_get_completion_install_path</span><span class="p">(</span><span class="n">shell</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+</span><span id="line-303"><span class="w">    </span><span class="sd">"""Get the target path for installing completion for a given shell."""</span>
+</span><span id="line-304">    <span class="k">if</span> <span class="n">shell</span> <span class="o">==</span> <span class="s2">"zsh"</span><span class="p">:</span>
+</span><span id="line-305">        <span class="k">return</span> <span class="n">_find_zsh_completion_dir</span><span class="p">()</span> <span class="o">/</span> <span class="s2">"_tu"</span>
+</span><span id="line-306">    <span class="k">elif</span> <span class="n">shell</span> <span class="o">==</span> <span class="s2">"bash"</span><span class="p">:</span>
+</span><span id="line-307">        <span class="k">return</span> <span class="n">_find_bash_completion_dir</span><span class="p">()</span> <span class="o">/</span> <span class="s2">"tu"</span>
+</span><span id="line-308">    <span class="k">elif</span> <span class="n">shell</span> <span class="o">==</span> <span class="s2">"fish"</span><span class="p">:</span>
+</span><span id="line-309">        <span class="k">return</span> <span class="n">_find_fish_completion_dir</span><span class="p">()</span> <span class="o">/</span> <span class="s2">"tu.fish"</span>
+</span><span id="line-310">    <span class="k">else</span><span class="p">:</span>
+</span><span id="line-311">        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported shell: </span><span class="si">{</span><span class="n">shell</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="line-312">
+</span><span id="line-313">
 <div class="viewcode-block" id="is_completion_installed">
 <a class="viewcode-back" href="../../_autosummary/tu.completion.html#tu.completion.is_completion_installed">[docs]</a>
-</span><span id="line-309"><span class="k">def</span><span class="w"> </span><span class="nf">is_completion_installed</span><span class="p">(</span><span class="n">shell</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
-</span><span id="line-310"><span class="w">    </span><span class="sd">"""Check whether the tu completion script is installed for the given shell."""</span>
-</span><span id="line-311">    <span class="k">if</span> <span class="n">shell</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="line-312">        <span class="n">shell</span> <span class="o">=</span> <span class="n">_detect_shell</span><span class="p">()</span>
-</span><span id="line-313">    <span class="k">try</span><span class="p">:</span>
-</span><span id="line-314">        <span class="n">path</span> <span class="o">=</span> <span class="n">_get_completion_install_path</span><span class="p">(</span><span class="n">shell</span><span class="p">)</span>
-</span><span id="line-315">        <span class="k">return</span> <span class="n">path</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span>
-</span><span id="line-316">    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
-</span><span id="line-317">        <span class="k">return</span> <span class="kc">False</span></div>
+</span><span id="line-314"><span class="k">def</span><span class="w"> </span><span class="nf">is_completion_installed</span><span class="p">(</span><span class="n">shell</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+</span><span id="line-315"><span class="w">    </span><span class="sd">"""Check whether the tu completion script is installed for the given shell."""</span>
+</span><span id="line-316">    <span class="k">if</span> <span class="n">shell</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="line-317">        <span class="n">shell</span> <span class="o">=</span> <span class="n">_detect_shell</span><span class="p">()</span>
+</span><span id="line-318">    <span class="k">try</span><span class="p">:</span>
+</span><span id="line-319">        <span class="n">path</span> <span class="o">=</span> <span class="n">_get_completion_install_path</span><span class="p">(</span><span class="n">shell</span><span class="p">)</span>
+</span><span id="line-320">        <span class="k">return</span> <span class="n">path</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span>
+</span><span id="line-321">    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+</span><span id="line-322">        <span class="k">return</span> <span class="kc">False</span></div>
 
-</span><span id="line-318">
-</span><span id="line-319">
+</span><span id="line-323">
+</span><span id="line-324">
 <div class="viewcode-block" id="install_completion">
 <a class="viewcode-back" href="../../_autosummary/tu.completion.html#tu.completion.install_completion">[docs]</a>
-</span><span id="line-320"><span class="k">def</span><span class="w"> </span><span class="nf">install_completion</span><span class="p">(</span><span class="n">shell</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">yes</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-</span><span id="line-321"><span class="w">    </span><span class="sd">"""Install the completion script for the given shell.</span>
-</span><span id="line-322">
-</span><span id="line-323"><span class="sd">    Finds the appropriate directory, asks for confirmation, writes the file.</span>
-</span><span id="line-324">
-</span><span id="line-325"><span class="sd">    Args:</span>
-</span><span id="line-326"><span class="sd">        shell: Shell name (bash, zsh, fish).</span>
-</span><span id="line-327"><span class="sd">        yes: Skip confirmation prompt.</span>
-</span><span id="line-328">
-</span><span id="line-329"><span class="sd">    Returns:</span>
-</span><span id="line-330"><span class="sd">        Status message describing what was done.</span>
-</span><span id="line-331"><span class="sd">    """</span>
-</span><span id="line-332">    <span class="n">script</span> <span class="o">=</span> <span class="n">get_completion_script</span><span class="p">(</span><span class="n">shell</span><span class="p">)</span>
-</span><span id="line-333">    <span class="n">target</span> <span class="o">=</span> <span class="n">_get_completion_install_path</span><span class="p">(</span><span class="n">shell</span><span class="p">)</span>
-</span><span id="line-334">
-</span><span id="line-335">    <span class="c1"># Show what we're about to do</span>
-</span><span id="line-336">    <span class="n">action</span> <span class="o">=</span> <span class="s2">"Overwrite"</span> <span class="k">if</span> <span class="n">target</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"Create"</span>
-</span><span id="line-337">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">action</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-</span><span id="line-338">
-</span><span id="line-339">    <span class="k">if</span> <span class="ow">not</span> <span class="n">yes</span><span class="p">:</span>
-</span><span id="line-340">        <span class="k">try</span><span class="p">:</span>
-</span><span id="line-341">            <span class="n">response</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Proceed? [Y/n] "</span><span class="p">)</span>
-</span><span id="line-342">        <span class="k">except</span> <span class="p">(</span><span class="ne">EOFError</span><span class="p">,</span> <span class="ne">KeyboardInterrupt</span><span class="p">):</span>
-</span><span id="line-343">            <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">Installation cancelled."</span>
-</span><span id="line-344">        <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"n"</span><span class="p">,</span> <span class="s2">"no"</span><span class="p">):</span>
-</span><span id="line-345">            <span class="k">return</span> <span class="s2">"Installation cancelled."</span>
-</span><span id="line-346">
-</span><span id="line-347">    <span class="c1"># Write the file</span>
-</span><span id="line-348">    <span class="n">target</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-</span><span id="line-349">    <span class="n">target</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">script</span><span class="p">)</span>
-</span><span id="line-350">
-</span><span id="line-351">    <span class="c1"># Shell-specific post-install notes</span>
-</span><span id="line-352">    <span class="n">extra</span> <span class="o">=</span> <span class="s2">""</span>
-</span><span id="line-353">    <span class="k">if</span> <span class="n">shell</span> <span class="o">==</span> <span class="s2">"zsh"</span><span class="p">:</span>
-</span><span id="line-354">        <span class="c1"># Check if the dir is in fpath (via oh-my-zsh or manual config)</span>
-</span><span id="line-355">        <span class="n">omz_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".oh-my-zsh"</span>
-</span><span id="line-356">        <span class="k">if</span> <span class="ow">not</span> <span class="n">omz_dir</span><span class="o">.</span><span class="n">is_dir</span><span class="p">()</span> <span class="ow">and</span> <span class="s2">"~/.zsh/completion"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"FPATH"</span><span class="p">,</span> <span class="s2">""</span><span class="p">):</span>
-</span><span id="line-357">            <span class="n">extra</span> <span class="o">=</span> <span class="p">(</span>
-</span><span id="line-358">                <span class="s2">"</span><span class="se">\n\n</span><span class="s2">Note: You may need to add this to your ~/.zshrc:</span><span class="se">\n</span><span class="s2">"</span>
-</span><span id="line-359">                <span class="s2">"    fpath=(~/.zsh/completion $fpath)</span><span class="se">\n</span><span class="s2">"</span>
-</span><span id="line-360">                <span class="s2">"    autoload -Uz compinit &amp;&amp; compinit"</span>
-</span><span id="line-361">            <span class="p">)</span>
-</span><span id="line-362">        <span class="n">extra</span> <span class="o">+=</span> <span class="s2">"</span><span class="se">\n\n</span><span class="s2">Restart your shell or run: exec zsh"</span>
-</span><span id="line-363">    <span class="k">elif</span> <span class="n">shell</span> <span class="o">==</span> <span class="s2">"bash"</span><span class="p">:</span>
-</span><span id="line-364">        <span class="n">extra</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n\n</span><span class="s2">Restart your shell or run: source ~/.bashrc"</span>
-</span><span id="line-365">    <span class="k">elif</span> <span class="n">shell</span> <span class="o">==</span> <span class="s2">"fish"</span><span class="p">:</span>
-</span><span id="line-366">        <span class="n">extra</span> <span class="o">=</span> <span class="s2">""</span>  <span class="c1"># fish auto-loads from completions dir</span>
-</span><span id="line-367">
-</span><span id="line-368">    <span class="k">return</span> <span class="sa">f</span><span class="s2">"Completion installed to </span><span class="si">{</span><span class="n">target</span><span class="si">}{</span><span class="n">extra</span><span class="si">}</span><span class="s2">"</span></div>
+</span><span id="line-325"><span class="k">def</span><span class="w"> </span><span class="nf">install_completion</span><span class="p">(</span><span class="n">shell</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">yes</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="line-326"><span class="w">    </span><span class="sd">"""Install the completion script for the given shell.</span>
+</span><span id="line-327">
+</span><span id="line-328"><span class="sd">    Finds the appropriate directory, asks for confirmation, writes the file.</span>
+</span><span id="line-329">
+</span><span id="line-330"><span class="sd">    Args:</span>
+</span><span id="line-331"><span class="sd">        shell: Shell name (bash, zsh, fish).</span>
+</span><span id="line-332"><span class="sd">        yes: Skip confirmation prompt.</span>
+</span><span id="line-333">
+</span><span id="line-334"><span class="sd">    Returns:</span>
+</span><span id="line-335"><span class="sd">        Status message describing what was done.</span>
+</span><span id="line-336"><span class="sd">    """</span>
+</span><span id="line-337">    <span class="n">script</span> <span class="o">=</span> <span class="n">get_completion_script</span><span class="p">(</span><span class="n">shell</span><span class="p">)</span>
+</span><span id="line-338">    <span class="n">target</span> <span class="o">=</span> <span class="n">_get_completion_install_path</span><span class="p">(</span><span class="n">shell</span><span class="p">)</span>
+</span><span id="line-339">
+</span><span id="line-340">    <span class="c1"># Show what we're about to do</span>
+</span><span id="line-341">    <span class="n">action</span> <span class="o">=</span> <span class="s2">"Overwrite"</span> <span class="k">if</span> <span class="n">target</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"Create"</span>
+</span><span id="line-342">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">action</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">target</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</span><span id="line-343">
+</span><span id="line-344">    <span class="k">if</span> <span class="ow">not</span> <span class="n">yes</span><span class="p">:</span>
+</span><span id="line-345">        <span class="k">try</span><span class="p">:</span>
+</span><span id="line-346">            <span class="n">response</span> <span class="o">=</span> <span class="nb">input</span><span class="p">(</span><span class="s2">"Proceed? [Y/n] "</span><span class="p">)</span>
+</span><span id="line-347">        <span class="k">except</span> <span class="p">(</span><span class="ne">EOFError</span><span class="p">,</span> <span class="ne">KeyboardInterrupt</span><span class="p">):</span>
+</span><span id="line-348">            <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">Installation cancelled."</span>
+</span><span id="line-349">        <span class="k">if</span> <span class="n">response</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"n"</span><span class="p">,</span> <span class="s2">"no"</span><span class="p">):</span>
+</span><span id="line-350">            <span class="k">return</span> <span class="s2">"Installation cancelled."</span>
+</span><span id="line-351">
+</span><span id="line-352">    <span class="c1"># Write the file</span>
+</span><span id="line-353">    <span class="n">target</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="line-354">    <span class="n">target</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">script</span><span class="p">)</span>
+</span><span id="line-355">
+</span><span id="line-356">    <span class="c1"># Shell-specific post-install notes</span>
+</span><span id="line-357">    <span class="n">extra</span> <span class="o">=</span> <span class="s2">""</span>
+</span><span id="line-358">    <span class="k">if</span> <span class="n">shell</span> <span class="o">==</span> <span class="s2">"zsh"</span><span class="p">:</span>
+</span><span id="line-359">        <span class="c1"># Check if the dir is in fpath (via oh-my-zsh or manual config)</span>
+</span><span id="line-360">        <span class="n">omz_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".oh-my-zsh"</span>
+</span><span id="line-361">        <span class="k">if</span> <span class="ow">not</span> <span class="n">omz_dir</span><span class="o">.</span><span class="n">is_dir</span><span class="p">()</span> <span class="ow">and</span> <span class="s2">"~/.zsh/completion"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
+</span><span id="line-362">            <span class="s2">"FPATH"</span><span class="p">,</span> <span class="s2">""</span>
+</span><span id="line-363">        <span class="p">):</span>
+</span><span id="line-364">            <span class="n">extra</span> <span class="o">=</span> <span class="p">(</span>
+</span><span id="line-365">                <span class="s2">"</span><span class="se">\n\n</span><span class="s2">Note: You may need to add this to your ~/.zshrc:</span><span class="se">\n</span><span class="s2">"</span>
+</span><span id="line-366">                <span class="s2">"    fpath=(~/.zsh/completion $fpath)</span><span class="se">\n</span><span class="s2">"</span>
+</span><span id="line-367">                <span class="s2">"    autoload -Uz compinit &amp;&amp; compinit"</span>
+</span><span id="line-368">            <span class="p">)</span>
+</span><span id="line-369">        <span class="n">extra</span> <span class="o">+=</span> <span class="s2">"</span><span class="se">\n\n</span><span class="s2">Restart your shell or run: exec zsh"</span>
+</span><span id="line-370">    <span class="k">elif</span> <span class="n">shell</span> <span class="o">==</span> <span class="s2">"bash"</span><span class="p">:</span>
+</span><span id="line-371">        <span class="n">extra</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n\n</span><span class="s2">Restart your shell or run: source ~/.bashrc"</span>
+</span><span id="line-372">    <span class="k">elif</span> <span class="n">shell</span> <span class="o">==</span> <span class="s2">"fish"</span><span class="p">:</span>
+</span><span id="line-373">        <span class="n">extra</span> <span class="o">=</span> <span class="s2">""</span>  <span class="c1"># fish auto-loads from completions dir</span>
+</span><span id="line-374">
+</span><span id="line-375">    <span class="k">return</span> <span class="sa">f</span><span class="s2">"Completion installed to </span><span class="si">{</span><span class="n">target</span><span class="si">}{</span><span class="n">extra</span><span class="si">}</span><span class="s2">"</span></div>
 
-</span><span id="line-369">
-</span><span id="line-370">
+</span><span id="line-376">
+</span><span id="line-377">
 <div class="viewcode-block" id="check_completion_hint">
 <a class="viewcode-back" href="../../_autosummary/tu.completion.html#tu.completion.check_completion_hint">[docs]</a>
-</span><span id="line-371"><span class="k">def</span><span class="w"> </span><span class="nf">check_completion_hint</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-</span><span id="line-372"><span class="w">    </span><span class="sd">"""Return a hint string if completion is not installed, else None.</span>
-</span><span id="line-373">
-</span><span id="line-374"><span class="sd">    Uses a stamp file to avoid nagging on every invocation — shows the hint</span>
-</span><span id="line-375"><span class="sd">    at most once per day.</span>
-</span><span id="line-376"><span class="sd">    """</span>
-</span><span id="line-377">    <span class="n">shell</span> <span class="o">=</span> <span class="n">_detect_shell</span><span class="p">()</span>
-</span><span id="line-378">
-</span><span id="line-379">    <span class="k">if</span> <span class="n">is_completion_installed</span><span class="p">(</span><span class="n">shell</span><span class="p">):</span>
-</span><span id="line-380">        <span class="k">return</span> <span class="kc">None</span>
-</span><span id="line-381">
-</span><span id="line-382">    <span class="c1"># Rate-limit: check at most once per day using a stamp file</span>
-</span><span id="line-383">    <span class="n">stamp</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".config"</span> <span class="o">/</span> <span class="s2">"tu"</span> <span class="o">/</span> <span class="s2">".completion_hint_stamp"</span>
-</span><span id="line-384">    <span class="k">if</span> <span class="n">stamp</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
-</span><span id="line-385">        <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
-</span><span id="line-386">        <span class="n">age</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">stamp</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_mtime</span>
-</span><span id="line-387">        <span class="k">if</span> <span class="n">age</span> <span class="o">&lt;</span> <span class="mi">86400</span><span class="p">:</span>  <span class="c1"># 24 hours</span>
-</span><span id="line-388">            <span class="k">return</span> <span class="kc">None</span>
-</span><span id="line-389">
-</span><span id="line-390">    <span class="c1"># Update stamp</span>
-</span><span id="line-391">    <span class="n">stamp</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-</span><span id="line-392">    <span class="n">stamp</span><span class="o">.</span><span class="n">touch</span><span class="p">()</span>
+</span><span id="line-378"><span class="k">def</span><span class="w"> </span><span class="nf">check_completion_hint</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+</span><span id="line-379"><span class="w">    </span><span class="sd">"""Return a hint string if completion is not installed, else None.</span>
+</span><span id="line-380">
+</span><span id="line-381"><span class="sd">    Uses a stamp file to avoid nagging on every invocation — shows the hint</span>
+</span><span id="line-382"><span class="sd">    at most once per day.</span>
+</span><span id="line-383"><span class="sd">    """</span>
+</span><span id="line-384">    <span class="n">shell</span> <span class="o">=</span> <span class="n">_detect_shell</span><span class="p">()</span>
+</span><span id="line-385">
+</span><span id="line-386">    <span class="k">if</span> <span class="n">is_completion_installed</span><span class="p">(</span><span class="n">shell</span><span class="p">):</span>
+</span><span id="line-387">        <span class="k">return</span> <span class="kc">None</span>
+</span><span id="line-388">
+</span><span id="line-389">    <span class="c1"># Rate-limit: check at most once per day using a stamp file</span>
+</span><span id="line-390">    <span class="n">stamp</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">".config"</span> <span class="o">/</span> <span class="s2">"tu"</span> <span class="o">/</span> <span class="s2">".completion_hint_stamp"</span>
+</span><span id="line-391">    <span class="k">if</span> <span class="n">stamp</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+</span><span id="line-392">        <span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 </span><span id="line-393">
-</span><span id="line-394">    <span class="k">return</span> <span class="p">(</span>
-</span><span id="line-395">        <span class="sa">f</span><span class="s2">"Tip: Enable tab-completion for tu by running:</span><span class="se">\n</span><span class="s2">"</span>
-</span><span id="line-396">        <span class="sa">f</span><span class="s2">"    tu --install-completion </span><span class="si">{</span><span class="n">shell</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
-</span><span id="line-397">    <span class="p">)</span></div>
+</span><span id="line-394">        <span class="n">age</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">stamp</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_mtime</span>
+</span><span id="line-395">        <span class="k">if</span> <span class="n">age</span> <span class="o">&lt;</span> <span class="mi">86400</span><span class="p">:</span>  <span class="c1"># 24 hours</span>
+</span><span id="line-396">            <span class="k">return</span> <span class="kc">None</span>
+</span><span id="line-397">
+</span><span id="line-398">    <span class="c1"># Update stamp</span>
+</span><span id="line-399">    <span class="n">stamp</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="line-400">    <span class="n">stamp</span><span class="o">.</span><span class="n">touch</span><span class="p">()</span>
+</span><span id="line-401">
+</span><span id="line-402">    <span class="k">return</span> <span class="p">(</span>
+</span><span id="line-403">        <span class="sa">f</span><span class="s2">"Tip: Enable tab-completion for tu by running:</span><span class="se">\n</span><span class="s2">"</span>
+</span><span id="line-404">        <span class="sa">f</span><span class="s2">"    tu --install-completion </span><span class="si">{</span><span class="n">shell</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
+</span><span id="line-405">    <span class="p">)</span></div>
 
 </span></code></pre></div>
     </div></div>
@@ -601,7 +609,7 @@
 </footer>
     </div>
     
-    <script src="../../_static/documentation_options.js?v=d45e8c67"></script>
+    <script src="../../_static/documentation_options.js?v=a58bc63e"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>

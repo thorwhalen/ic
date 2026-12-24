@@ -1,4 +1,4 @@
-> built 2026-12-23 16:34 UTC from 591fc6f (main) · tu 0.0.1. Details: build_info.json
+> built 2026-12-24 08:25 UTC from a16e2d1 (main) · tu 0.1.1. Details: build_info.json
 
 # index.html.md
 
@@ -263,7 +263,7 @@ tu.register_command(
     target="myapp.deploy",
     name="deploy",
     description="Deploy the application",
-    tags=["deployment", "production"]
+    tags=["deployment", "production"],
 )
 
 # Get command info
@@ -2270,20 +2270,18 @@ Validate that a command’s target exists and is executable.
 
 # About this build
 
-This documentation was built on **2026-12-23 16:34 UTC** from commit 591fc6f on branch main, for **tu 0.0.1** (from pyproject.toml).
+This documentation was built on **2026-12-24 08:25 UTC** from commit a16e2d1 on branch main, for **tu 0.1.1** (from pyproject.toml).
 
-#### WARNING
-The documentation and the package may be misaligned:
-
-- The documented version (0.0.1) is behind the latest release on PyPI (0.0.7): `pip install tu` gives newer code than these docs describe.
+#### NOTE
+Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
 
 ## Source
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | 591fc6f5c6e4e1250dc9b5118fa5e8342cf33278 |
+| Commit              | a16e2d1a99ca5286abd893e58dd2172a7e414bb3 |
 | Branch              | main                                     |
-| Tags at this commit | none                                     |
+| Tags at this commit | 0.1.1                                    |
 | Working tree        | clean                                    |
 | Remote              | https://github.com/thorwhalen/tu         |
 
@@ -2292,15 +2290,15 @@ The documentation and the package may be misaligned:
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | thorwhalen/tu                                                                 |
-| Run          | 51382836378                                                                   |
+| Run          | 51544906519                                                                   |
 | Ref          | refs/heads/main                                                               |
-| Event commit | 591fc6f5c6e4e1250dc9b5118fa5e8342cf33278 (in the history of the built commit) |
+| Event commit | e068b44808cae4348b8e4baef01c3b1f1e559af4 (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.28  |
+| epythet  | 0.2.32  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
 | Python   | 3.12.16 |
@@ -2319,14 +2317,14 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: 0.0.7, newer than the documented version (0.0.1).
+Latest release: 0.1.1, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/thorwhalen/tu && cd tu
-git checkout 591fc6f5c6e4e1250dc9b5118fa5e8342cf33278
-pip install "epythet==0.2.28"
+git checkout a16e2d1a99ca5286abd893e58dd2172a7e414bb3
+pip install "epythet==0.2.32"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 
